@@ -782,3 +782,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--c-accent);box-shadow:
 .mail-body a{color:#1d4ed8;text-decoration:underline;text-decoration-color:rgba(29,78,216,.4);text-underline-offset:2px;word-break:break-all}
 .mail-body a:hover{text-decoration-color:#1d4ed8}.mail-body a:visited{color:#6d28d9}
 .mail-reload{margin:var(--s-3) 0 0}
+/* ── Abrechnungsliste (470) ── */
+.bill-groups{display:grid;gap:var(--s-3)}
+.bill-card{padding:var(--s-4)}.bill-card.is-done{opacity:.62}
+.bc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s-3)}.bc-head strong{display:block;font-size:var(--fs-m)}.bc-head small{display:block;color:var(--c-muted);font-size:var(--fs-xs)}
+.bc-sum{font-weight:750;font-size:var(--fs-l);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bc-lines{list-style:none;margin:var(--s-3) 0;padding:0;border-top:1px solid var(--c-line)}
+.bc-lines li{display:flex;justify-content:space-between;gap:var(--s-3);padding:8px 0;border-bottom:1px solid var(--c-line);font-size:var(--fs-s)}
+.bc-lines li.done{color:var(--c-muted);text-decoration:line-through;text-decoration-color:var(--c-line-2)}
+.bc-lines a.muted{font-size:var(--fs-xs)}
+.bc-amt{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;font-weight:650}.bc-amt small{display:block;font-weight:500;color:var(--c-muted);font-size:var(--fs-xs)}
+.bc-act{display:flex;align-items:center;gap:var(--s-2);justify-content:flex-end}

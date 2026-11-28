@@ -7,7 +7,8 @@ declare(strict_types=1);
 
 /** Zähler für die Seitenleiste: neue Anfragen, offene Mieter-Meldungen, ungelesene Benachrichtigungen. */
 function gszShellCounts(PDO $pdo):array {
- $c=['leads'=>0,'reports'=>0,'bell'=>0,'contracts'=>0,'offers'=>0,'keys'=>0];
+ $c=['leads'=>0,'reports'=>0,'bell'=>0,'contracts'=>0,'offers'=>0,'keys'=>0,'billing'=>0];
+ try{require_once __DIR__.'/billing.php';$b=gszBillingAttention($pdo);if($b&&preg_match('/: (\d+) Rechnung/',$b[0][1],$mm))$c['billing']=(int)$mm[1];}catch(Throwable $e){}
  try{$c['offers']=(int)$pdo->query("SELECT COUNT(*) FROM offers WHERE status='versendet' AND followup_on<=CURDATE()")->fetchColumn();}catch(Throwable $e){}
  try{$c['keys']=(int)$pdo->query("SELECT COUNT(*) FROM key_items WHERE state='ausgegeben'")->fetchColumn();}catch(Throwable $e){}
  try{$c['contracts']=(int)$pdo->query("SELECT COUNT(*) FROM property_contracts WHERE status='entwurf'")->fetchColumn();}catch(Throwable $e){}
@@ -33,7 +34,7 @@ const GSZ_COMMANDS=[
  ['Merkliste','notes.php','Seite','todo rechnungen einkauf'],['Abfallkalender','waste.php','Seite','tonnen müll abfuhr'],
  ['Helfer','workers.php','Seite','mitarbeiter helfer app'],['Website-Zahlen & Preisrechner','website.php','Seite','website aufrufe preisrechner'],
  ['Benachrichtigungen','benachrichtigungen.php','Seite','push glätte winterdienst wecker'],['Mail','mail.php','Seite','posteingang'],
- ['Immobilien','immobilien.php','Seite','miete konto häuser haus'],['Mieten & Kontoauszug','estate_bank.php','Seite','kontoauszug bank buchung zuordnen'],['Jahresübersicht Immobilien','jahresuebersicht.php','Seite','steuer steuerberater anlage v jahr'],['Angebote','angebote.php','Seite','angebot nachfassen preis'],['Schlüssel','schluessel.php','Seite','schlüssel quittung ausgabe'],['Verträge','vertraege.php','Seite','vertrag kündigung frist dienstleistungsvertrag'],['Bauprojekte','projects.php','Seite','bau sanierung'],
+ ['Immobilien','immobilien.php','Seite','miete konto häuser haus'],['Mieten & Kontoauszug','estate_bank.php','Seite','kontoauszug bank buchung zuordnen'],['Jahresübersicht Immobilien','jahresuebersicht.php','Seite','steuer steuerberater anlage v jahr'],['Abrechnung','abrechnung.php','Seite','rechnung lexware abrechnen monat'],['Angebote','angebote.php','Seite','angebot nachfassen preis'],['Schlüssel','schluessel.php','Seite','schlüssel quittung ausgabe'],['Verträge','vertraege.php','Seite','vertrag kündigung frist dienstleistungsvertrag'],['Bauprojekte','projects.php','Seite','bau sanierung'],
  ['Datensicherung','sicherung.php','Seite','backup sicherung herunterladen'],['Update','update.php','Seite','update version'],['Einstellungen','settings.php','Seite','einstellungen'],
 ];
 /** Globale Suche. Rückgabe: Liste [title, sub, url, group]. Max. 6 je Gruppe. */

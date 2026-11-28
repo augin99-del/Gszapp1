@@ -47,6 +47,16 @@ return array (
       6 => 'result_json',
       7 => 'last_error_code',
     ),
+    'billing_marks' => 
+    array (
+      0 => 'id',
+      1 => 'period',
+      2 => 'item_key',
+      3 => 'amount_cents',
+      4 => 'label',
+      5 => 'admin_id',
+      6 => 'done_at',
+    ),
     'customers' => 
     array (
       0 => 'id',
@@ -1192,5 +1202,6 @@ return array (
     24 => '440_push',
     25 => '450_vertraege',
     26 => '460_angebote',
+    27 => '470_abrechnung',
   ),
 );

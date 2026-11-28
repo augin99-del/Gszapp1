@@ -2,6 +2,11 @@
 
 
 
+
+## 28.11.2026 – Abrechnungsliste (Schema 470), Mail-Links
+- Abrechnung je Monat: aktive Verträge (monatlich, jährlich im Startmonat, je Einsatz × erledigte Regeltermine), einmalige Angebotsposten, „Rechnung offen“ inkl. Schlüsseldienst; je Kunde „In Lexware erstellt“ abhaken; CSV; Hinweise auf fehlende Preise/Verträge; Heute/Push vom 1. bis 15.
+- Mails: Links blau und anklickbar, Linkziele aus HTML-Mails bleiben erhalten, einzelne Mail neu vom Server laden.
+
 ## 28.11.2026 – Datensicherung, Angebote, Schlüssel (Schema 460)
 - Datensicherung automatisch jede Nacht (Wecker, ab 2 Uhr), 14 Stück aufbewahrt, Seite „Datensicherung“ mit Download; Hinweis auf Heute/Push, wenn 3 Tage keine Sicherung oder 30 Tage nicht heruntergeladen.
 - Angebote: aus Anfrage oder Objekt, Positionen mit Abrechnungsart, PDF, „Per E-Mail senden“ (Mail-Entwurf mit Anhang), Nachfassen nach 3 und 7 Tagen, Annahme legt Kunde, Objekt und Vertragsentwurf mit Preis an.

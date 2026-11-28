@@ -17,6 +17,7 @@ function gszNavSection(string $page):string {
 }
 function gszNavIcon(string $name):string {
  $paths=[
+  'euro'=>'M17 6.5A6.5 6.5 0 1 0 17 17.5 M4 10h9 M4 14h9',
   'send'=>'M22 2L11 13 M22 2l-7 20-4-9-9-4 20-7z',
   'key2'=>'M15 7a3 3 0 1 1 0 .01 M12.5 9.5L4 18v2h3v-2h2v-2h2l1.5-1.5',
   'doc'=>'M7 3h7l5 5v13H7z M14 3v5h5 M10 12h6 M10 16h6',
@@ -60,7 +61,7 @@ function gszLayoutDocument(string $html,string $page,string $csrf,?array $respon
  foreach(['app_error'=>'error','app_notice'=>'notice'] as $k=>$cls)if(isset($_SESSION[$k])){$banner.='<p class="'.$cls.' flash" role="'.($cls==='error'?'alert':'status').'">'.e((string)$_SESSION[$k]).'</p>';unset($_SESSION[$k]);}
  $quick=gszLayoutQuickNote($page,$csrf);
  $logout='<form class="logout" method="post" action="index.php"><input type="hidden" name="csrf" value="'.e($csrf).'"><input type="hidden" name="action" value="logout"><button class="logout-button">Abmelden</button></form>';
- return '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GSZ"><title>'.e($title).' · GSZ</title><link rel="icon" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="zentrale.css?v=405"><script src="zentrale.js?v=405" defer></script></head><body class="p-'.e(preg_replace('/[^a-z0-9_-]/','',basename($page,'.php'))).'">'
+ return '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GSZ"><title>'.e($title).' · GSZ</title><link rel="icon" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="zentrale.css?v=406"><script src="zentrale.js?v=406" defer></script></head><body class="p-'.e(preg_replace('/[^a-z0-9_-]/','',basename($page,'.php'))).'">'
   .'<div class="shell"><aside class="side" aria-label="Hauptnavigation"><a class="side-brand" href="index.php" aria-label="Zur Startseite"><img src="assets/gsz-logo-horizontal.webp" alt="Gebäudeservice Zentrum" width="200" height="59"></a>'
   .'<button type="button" class="side-search" data-cmdk>'.gszNavIcon('search').'<span>Suchen …</span><kbd>⌘K</kbd></button><nav class="side-nav">'.$side.'</nav>'.gszLayoutAreas($page).'<div class="side-foot">'.gszLayoutUser().$logout.'</div></aside>'
   .'<div class="main"><header class="top"><a class="top-mark" href="index.php" aria-label="Zur Startseite"><img src="assets/apple-touch-icon.png" alt="" width="34" height="34"></a><span class="top-title">'.e($title).'</span><a class="top-search" href="suche.php" data-cmdk aria-label="Suchen">'.gszNavIcon('search').'</a>'.($quick!==''?'<a class="top-add" href="notes.php#neu" data-quick-note aria-label="Schnell notieren"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Notieren</a>':'').$logout.'</header>'
@@ -80,8 +81,8 @@ function gszLayoutQuickNote(string $page,string $csrf):string {
 
 /** Zweite Ebene der Seitenleiste: die Bereiche fürs Tagesgeschäft, mit Zählern. */
 function gszLayoutAreas(string $page):string {
- $pdo=gszLayoutPdo();$c=['leads'=>0,'reports'=>0,'bell'=>0,'contracts'=>0,'offers'=>0,'keys'=>0];if($pdo instanceof PDO){try{require_once __DIR__.'/shell.php';$c=gszShellCounts($pdo);}catch(Throwable $e){}}
- $items=[['leads.php','Anfragen','inbox',$c['leads']],['meldungen.php','Mieter-Meldungen','tool',$c['reports']],['customers.php','Kunden','users',0],['angebote.php','Angebote','send',$c['offers']??0],['vertraege.php','Verträge','doc',$c['contracts']??0],['schluessel.php','Schlüssel','key2',$c['keys']??0],['einsaetze.php','Schlüsseldienst','key',0],['haeuser.php','Häuser: QR & Portal','qr',0],['website.php','Website','chart',0]];
+ $pdo=gszLayoutPdo();$c=['leads'=>0,'reports'=>0,'bell'=>0,'contracts'=>0,'offers'=>0,'keys'=>0,'billing'=>0];if($pdo instanceof PDO){try{require_once __DIR__.'/shell.php';$c=gszShellCounts($pdo);}catch(Throwable $e){}}
+ $items=[['leads.php','Anfragen','inbox',$c['leads']],['meldungen.php','Mieter-Meldungen','tool',$c['reports']],['customers.php','Kunden','users',0],['angebote.php','Angebote','send',$c['offers']??0],['abrechnung.php','Abrechnung','euro',$c['billing']??0],['vertraege.php','Verträge','doc',$c['contracts']??0],['schluessel.php','Schlüssel','key2',$c['keys']??0],['einsaetze.php','Schlüsseldienst','key',0],['haeuser.php','Häuser: QR & Portal','qr',0],['website.php','Website','chart',0]];
  $h='<p class="side-label">Bereiche</p><nav class="side-areas" aria-label="Bereiche">';
  foreach($items as [$u,$l,$i,$n])$h.='<a href="'.$u.'"'.($page===$u?' aria-current="page"':'').'>'.gszNavIcon($i).'<span>'.e($l).'</span>'.($n?'<span class="count-pill">'.(int)$n.'</span>':'').'</a>';
  return $h.'</nav>';
