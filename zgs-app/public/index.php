@@ -49,6 +49,7 @@ try{require_once dirname(__DIR__).'/private/backup_auto.php';foreach(gszBackupAt
 try{require_once dirname(__DIR__).'/private/lock_systems.php';foreach(gszLockOrderAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
 try{require_once dirname(__DIR__).'/private/lock_flow.php';foreach(gszLockAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
 try{require_once dirname(__DIR__).'/private/proof.php';foreach(gszProofAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
+try{require_once dirname(__DIR__).'/private/control.php';foreach(gszCtlAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
 try{require_once dirname(__DIR__).'/private/billing.php';foreach(gszBillingAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
 try{require_once dirname(__DIR__).'/private/offers.php';foreach(gszOfferAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
 try{require_once dirname(__DIR__).'/private/keys.php';foreach(gszKeyAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}

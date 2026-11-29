@@ -6,6 +6,15 @@
 
 
 
+## 29.11.2026 – Paket 4 Steuerung (keine Datenbank-Änderung, Schema bleibt 500)
+- Neue Seite „Steuerung“ (Bereiche → Steuerung, Suche „Rentabilität“, Mehr).
+- Kennzahlen je Monat mit Vorjahr: wiederkehrender Monatsumsatz aus aktiven Verträgen, Kunden, neue Verträge/Kündigungen, Angebotsquote, erfasste Stunden, erledigte Termine, Schlüsseldienst-Umsatz (abgeschlossene Einsätze), neue Anfragen, Reaktionszeit.
+- Rentabilität je Objekt (3 Monate): Vertragsumsatz ÷ (Helfer-App-Zeiten bzw. geplante Dauer + Fahrzeit je Einsatztag) = €/Stunde, Ampel gegen deine Untergrenze. Hinweis auf „Heute“ vom 1. bis 7., wenn Objekte darunter liegen.
+- Kapazität: verplante gegen verfügbare Stunden für 4 Wochen, Warnung ab 85 % / Überbuchung über 100 %.
+- Preis-Rechner: Minuten je Einsatz × Einsätze + Fahrt → Mindestpreis pro Monat bei deiner Untergrenze.
+- Reaktionszeit (Meldung eingegangen → übernommen/erledigt) je Hausverwaltung und als Zeile im Monatsbericht-PDF.
+- Annahmen einstellbar: Untergrenze €/h (sonst Stundensatz aus der Kalkulation), 15 Min. Fahrt je Einsatztag, 30 Min. Standarddauer, 40 Wochenstunden.
+
 ## 29.11.2026 – Paket 3 Schließanlagen & Mieterwechsel (Schema 500)
 - Je Objekt eine Schließanlage (Standard BKS): Anlagen-Nr., wo die Sicherungskarte liegt, Zylinder mit Maßen A/I, Schlüsselgruppen, Schließplan zum Ankreuzen, Schließplan als PDF.
 - Nachbestellung nur mit Auftraggeber und geprüfter Sicherungskarte: Bestellschein (PDF) für den Fachhandel, Status bestellt → geliefert → übergeben (Schlüsselanzahl wird erhöht), Hinweise auf „Heute“.

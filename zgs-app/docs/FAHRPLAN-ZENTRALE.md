@@ -58,7 +58,7 @@ und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt
 
 **Fertig, wenn:** eine HV „Mieterwechsel Whg. 3“ beauftragt und Angebot, Termine, Zylindertausch und Protokoll aus einer Aktion entstehen.
 
-## Paket 4 – Steuerung (Schema 510) · *wissen, was sich lohnt*
+## Paket 4 – Steuerung (ohne Datenbank-Änderung, Schema bleibt 500) · *wissen, was sich lohnt* · ✅ geliefert 29.11.2026
 
 | Baustein | Inhalt |
 |---|---|
@@ -68,6 +68,8 @@ und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt
 | Kapazität | verplante vs. freie Stunden je Woche, Warnung bei Überbuchung |
 
 **Fertig, wenn:** auf einer Seite sichtbar ist, welche Objekte unter der Untergrenze liegen und ob ein neuer Auftrag noch passt.
+
+*Umsetzung:* Seite „Steuerung“ (Kennzahlen mit Vorjahr, Rentabilität 3 Monate, Kapazität 4 Wochen, Preis-Rechner), Reaktionszeit im Monatsbericht-PDF, Hinweis auf „Heute“ (1.–7.) bei Objekten unter Untergrenze. Annahmen (Untergrenze €/h, Fahrzeit je Einsatztag 15 Min., Standarddauer 30 Min., 40 Wochenstunden) sind einstellbar.
 
 ## Paket 5 – Team (Schema 520) · *Betrieb ohne Inhaber*
 
