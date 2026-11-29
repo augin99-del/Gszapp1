@@ -57,6 +57,16 @@ return array (
       5 => 'admin_id',
       6 => 'done_at',
     ),
+    'checklist_items' => 
+    array (
+      0 => 'id',
+      1 => 'property_id',
+      2 => 'recurring_job_id',
+      3 => 'label',
+      4 => 'sort_order',
+      5 => 'active',
+      6 => 'created_at',
+    ),
     'customers' => 
     array (
       0 => 'id',
@@ -82,6 +92,9 @@ return array (
       8 => 'note_id',
       9 => 'handled_at',
       10 => 'created_at',
+      11 => 'source',
+      12 => 'worker_id',
+      13 => 'task_id',
     ),
     'documents' => 
     array (
@@ -709,6 +722,16 @@ return array (
       10 => 'sort_order',
       11 => 'row_version',
     ),
+    'proof_sends' => 
+    array (
+      0 => 'id',
+      1 => 'period',
+      2 => 'customer_id',
+      3 => 'draft_ids',
+      4 => 'properties',
+      5 => 'auto',
+      6 => 'created_at',
+    ),
     'properties' => 
     array (
       0 => 'id',
@@ -1061,6 +1084,28 @@ return array (
       2 => 'event',
       3 => 'hits',
     ),
+    'winter_logs' => 
+    array (
+      0 => 'id',
+      1 => 'property_id',
+      2 => 'task_id',
+      3 => 'work_log_id',
+      4 => 'worker_id',
+      5 => 'person',
+      6 => 'day',
+      7 => 'started_at',
+      8 => 'finished_at',
+      9 => 'cleared',
+      10 => 'gritted',
+      11 => 'material',
+      12 => 'areas',
+      13 => 'weather',
+      14 => 'deadline',
+      15 => 'late',
+      16 => 'note',
+      17 => 'admin_id',
+      18 => 'created_at',
+    ),
     'worker_accounts' => 
     array (
       0 => 'worker_id',
@@ -1085,6 +1130,15 @@ return array (
       8 => 'worker_id',
       9 => 'started_at',
       10 => 'ended_at',
+    ),
+    'work_log_checks' => 
+    array (
+      0 => 'id',
+      1 => 'work_log_id',
+      2 => 'item_id',
+      3 => 'label',
+      4 => 'done',
+      5 => 'checked_at',
     ),
     'work_log_photos' => 
     array (
@@ -1203,5 +1257,6 @@ return array (
     25 => '450_vertraege',
     26 => '460_angebote',
     27 => '470_abrechnung',
+    28 => '480_nachweis',
   ),
 );

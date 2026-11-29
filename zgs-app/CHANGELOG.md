@@ -3,6 +3,13 @@
 
 
 
+
+## 29.11.2026 – Paket 1 Einsatz-Nachweis (Schema 480)
+- Checklisten je Objekt (für jeden Einsatz oder je regelmäßiger Arbeit), abhakbar in der Helfer-App; nicht abgehakte Punkte stehen im Nachweis.
+- Helfer melden Mängel mit Foto direkt aus dem Einsatz (erscheint unter Meldungen und im Portal der Hausverwaltung).
+- Streuprotokoll: Winterdienst-Aufgaben in der Helfer-App mit geräumt/gestreut, Streumittel, Flächen, DWD-Warnung; Frist bis 06:00 (einstellbar), Einsätze ab 04:30; Einträge von Hand; PDF je Objekt und Saison.
+- Monatsbericht mit Checklisten und Streuprotokoll; Seite „Leistungsnachweise“: je Hausverwaltung eine Mail mit PDF je Objekt, am 1. des Monats automatisch vorbereitet (nie automatisch gesendet).
+
 ## 28.11.2026 – Abrechnungsliste (Schema 470), Mail-Links
 - Abrechnung je Monat: aktive Verträge (monatlich, jährlich im Startmonat, je Einsatz × erledigte Regeltermine), einmalige Angebotsposten, „Rechnung offen“ inkl. Schlüsseldienst; je Kunde „In Lexware erstellt“ abhaken; CSV; Hinweise auf fehlende Preise/Verträge; Heute/Push vom 1. bis 15.
 - Mails: Links blau und anklickbar, Linkziele aus HTML-Mails bleiben erhalten, einzelne Mail neu vom Server laden.

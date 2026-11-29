@@ -7,7 +7,7 @@ $dsn=getenv('GSZ_TEST_DSN')?:'';if(!preg_match('/^mysql:unix_socket=[^;]+;dbname
 $p=new PDO($dsn,'root','',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);if($p->query('SHOW TABLES')->fetchAll())throw new RuntimeException('Empty DB required.');
 $n=0;function pu(bool $v,string $s):void{global $n;$n++;if(!$v)throw new RuntimeException($s);}
 function puThrows(callable $f,string $s):void{try{$f();pu(false,$s);}catch(RuntimeException $e){pu(true,$s);}}
-$r=gszInstallFresh($p);pu($r['schema']==='470'&&$r['tables']===88&&gszPushReady($p)&&gszSchemaCurrent($p),'fresh install 440, 83 tables');
+$r=gszInstallFresh($p);pu($r['schema']==='480'&&$r['tables']===92&&gszPushReady($p)&&gszSchemaCurrent($p),'fresh install 440, 83 tables');
 $p->exec("INSERT INTO admins(email,password_hash) VALUES('owner@example.invalid','x')");
 // Simuliertes Handy: eigener Schlüssel + Entschlüsselung wie ein Browser (RFC 8291)
 $ua=openssl_pkey_new(['curve_name'=>'prime256v1','private_key_type'=>OPENSSL_KEYTYPE_EC]);$uaPub=gszEcRawPublic($ua);$auth=random_bytes(16);
@@ -58,7 +58,7 @@ pu(!gszWinterProperties($p),'no winter service objects yet');pu(gszWeatherPlan($
 $p->exec("INSERT INTO recurring_jobs(property_id,title,frequency,active,next_due_date) VALUES(1,'Winterdienst','seasonal',1,CURDATE())");
 pu(count(gszWinterProperties($p))===1,'object with rule „Winterdienst“ recognised');$p->exec("UPDATE weather_alerts SET planned_at=NULL");
 pu(gszWeatherPlan($p,1,'dwd-glaette-1')===1&&gszWeatherPlan($p,1,'dwd-glaette-1')===0,'winter service task planned once');
-$task=$p->query("SELECT * FROM tasks WHERE title LIKE 'Winterdienst%'")->fetch();pu((int)$task['property_id']===1&&$task['priority']==='urgent'&&$task['start_time']==='06:00:00'&&$task['due_date']===gszWeatherDay(gszWeatherAlert($p,'dwd-glaette-1'))&&str_contains($task['notes'],'DWD'),'urgent task at 06:00 on the warning day with DWD text');
+$task=$p->query("SELECT * FROM tasks WHERE title LIKE 'Winterdienst%'")->fetch();pu((int)$task['property_id']===1&&$task['priority']==='urgent'&&$task['start_time']==='04:30:00'&&$task['due_date']===gszWeatherDay(gszWeatherAlert($p,'dwd-glaette-1'))&&str_contains($task['notes'],'DWD'),'urgent task at 04:30 on the warning day with DWD text');
 // Winterdienst per Haken (ohne Regelaufgabe)
 pu(gszWinterSave($p,1,['2','999','x'])===1&&count(gszWinterProperties($p))===2,'tick list: object 2 added, unknown ids ignored, rule object kept');
 $p->exec("UPDATE weather_alerts SET planned_at=NULL");pu(gszWeatherPlan($p,1,'dwd-glaette-1')===1&&(int)$p->query("SELECT COUNT(*) FROM tasks WHERE property_id=2 AND title LIKE 'Winterdienst%'")->fetchColumn()===1,'ticked object planned too');

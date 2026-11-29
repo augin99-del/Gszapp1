@@ -74,3 +74,11 @@ input[type=file]{padding:10px;background:var(--bg)}button,.pub-btn{display:inlin
 .pub-done{padding:34px 20px}.pub-check{display:flex;align-items:center;justify-content:center;line-height:1}
 @media (prefers-color-scheme:dark){.pub-send-bar{background:linear-gradient(180deg,rgba(15,23,29,0),var(--bg) 35%)}.tile i{background:#173a2e;color:#c9f0b8}}
 .pub-two{display:grid;gap:0 12px;clear:both}@media(min-width:560px){.pub-two{grid-template-columns:1fr 1fr}}.pub-two .pub-label{margin-top:0}
+/* Helfer-App: Checkliste, Mangel melden, Streuprotokoll (480) */
+.wk-check{display:flex;flex-direction:column;gap:6px;margin:12px 0}.wk-check form{margin:0}
+.wk-ck{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 12px;border:1px solid #d2d2cd;border-radius:12px;background:#fff;color:#101113;font:inherit;text-align:left;cursor:pointer}
+.wk-ck span{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border:2px solid #b8bcb8;border-radius:8px;font-weight:800}
+.wk-ck.on{background:#eaf4e8;border-color:#2f8a2b}.wk-ck.on span{background:#2f8a2b;border-color:#2f8a2b;color:#fff}
+.wk-defect{margin:10px 0;padding:10px 12px;border:1px dashed #d2d2cd;border-radius:12px}.wk-defect summary{cursor:pointer;font-weight:650}
+.wk-winter{margin:10px 0;padding:10px 12px;border:1px solid #bfdbfe;border-radius:12px;background:#f0f7ff}.wk-winter legend{font-weight:700;padding:0 4px}
+.wk-inline{display:inline-flex!important;align-items:center;gap:6px;margin-right:16px}

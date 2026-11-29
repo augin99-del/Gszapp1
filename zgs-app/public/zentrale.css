@@ -793,3 +793,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--c-accent);box-shadow:
 .bc-lines a.muted{font-size:var(--fs-xs)}
 .bc-amt{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;font-weight:650}.bc-amt small{display:block;font-weight:500;color:var(--c-muted);font-size:var(--fs-xs)}
 .bc-act{display:flex;align-items:center;gap:var(--s-2);justify-content:flex-end}
+/* ── Einsatz-Nachweis (480) ── */
+.proof-row{flex-wrap:wrap}.proof-act{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.proof-act form.inline{margin:0}
+.winter-list .li{flex-wrap:wrap}.winter-list form.inline{margin:0}

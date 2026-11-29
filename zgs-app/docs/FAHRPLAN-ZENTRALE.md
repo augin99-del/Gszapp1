@@ -23,7 +23,7 @@ Bauprojekte, Mail mit anklickbaren Links.
 
 ---
 
-## Paket 1 – Einsatz-Nachweis (Schema 480) · *Qualität sichtbar machen*
+## Paket 1 – Einsatz-Nachweis (Schema 480) · *Qualität sichtbar machen* · ✅ geliefert 29.11.2026
 
 | Baustein | Inhalt |
 |---|---|
@@ -113,8 +113,7 @@ und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt
 
 ## Offene Entscheidungen (vor dem jeweiligen Paket)
 
-- **Paket 1:** Welche Streupflicht-Zeiten gelten laut Satzung der Gemeinden (Gütersloh, Rheda-Wiedenbrück)? → werden je Objekt hinterlegt, nicht geraten.
-- **Paket 1:** Nutzen alle Helfer die Helfer-App? (Sonst Nachweis nur für App-Nutzer.)
+- ~~Paket 1~~: entschieden – Winterdienst muss **bis 06:00 Uhr** erledigt sein (einstellbar), Einsätze werden für 04:30 eingeplant; Helfer-App vorhanden, Inhaber trägt eigene Einsätze von Hand ein.
 - **Paket 2:** Anfahrtspreis außerhalb 15 km (pro km oder Stufen?).
 - **Paket 3:** Mit welchen Schließanlagen-Herstellern wird gearbeitet (für Nachbestellformulare)?
 - **Paket 5:** Grundsatz: Inhaber wird Unternehmer mit Team (Bereitschaft, Objektleitung, Büro).
