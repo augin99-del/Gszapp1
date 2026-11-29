@@ -7,7 +7,7 @@ $dsn=getenv('GSZ_TEST_DSN')?:'';if(!preg_match('/^mysql:unix_socket=[^;]+;dbname
 $p=new PDO($dsn,'root','',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);if($p->query('SHOW TABLES')->fetchAll())throw new RuntimeException('Empty DB required.');
 $n=0;function ok(bool $v,string $s):void{global $n;$n++;if(!$v)throw new RuntimeException($s);}
 function bad(callable $f,string $s):void{try{$f();ok(false,$s);}catch(RuntimeException|InvalidArgumentException $e){ok(true,$s);}}
-$r=gszInstallFresh($p);ok($r['schema']==='480'&&$r['tables']===92&&gszOffersReady($p)&&gszKeysReady($p)&&gszSchemaCurrent($p),'fresh install 460, 87 tables');
+$r=gszInstallFresh($p);ok($r['schema']==='490'&&$r['tables']===92&&gszOffersReady($p)&&gszKeysReady($p)&&gszSchemaCurrent($p),'fresh install 460, 87 tables');
 $p->exec("INSERT INTO admins(email,password_hash) VALUES('owner@example.invalid','x')");$a=(int)$p->lastInsertId();
 gszSettingSet($p,'company_address',"Teststraße 1\n33330 Gütersloh");
 // ---------- Angebote ----------

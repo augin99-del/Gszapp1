@@ -21,7 +21,10 @@ const GSZ_SETTING_DEFAULTS=['review_url'=>'https://share.google/xetYVdtG41vnkgIa
  // Datensicherung: letzte automatische Sicherung, letzter Download (UTC), Anzahl aufbewahrter automatischer Sicherungen
  'backup_last'=>'','backup_dl_last'=>'','backup_keep'=>'14',
  // 480: Winterdienst muss bis … erledigt sein; Leistungsnachweise am Monatsersten als Mail-Entwurf vorbereiten
- 'winter_deadline'=>'06:00','proof_auto'=>'1'];
+ 'winter_deadline'=>'06:00','proof_auto'=>'1',
+ // 490: Türöffnung – Preise wie auf der Website (Cent), Anfahrt außerhalb des Freiradius, Entfernungen ab Gütersloh (Richtwerte, bitte prüfen)
+ 'lock_price_day'=>'8000','lock_price_evening'=>'12000','lock_price_night'=>'15000','lock_price_weekend'=>'15000','lock_free_km'=>'15','lock_km_cents'=>'100',
+ 'lock_distances'=>"Gütersloh:0\nRheda-Wiedenbrück:12\nVerl:10\nHarsewinkel:14\nHerzebrock-Clarholz:15\nSteinhagen:15\nHalle (Westf.):20\nRietberg:16\nSchloß Holte-Stukenbrock:18\nVersmold:22\nWerther:22\nBorgholzhausen:24\nLangenberg:22\nBielefeld:20\nOelde:25\nHerford:35\nBeckum:35\nPaderborn:45"];
 
 function gszLeadsReady(PDO $pdo):bool {try{return (bool)$pdo->query("SELECT COUNT(*) FROM app_migrations WHERE version='420_anfragen'")->fetchColumn();}catch(Throwable $e){return false;}}
 function gszLText(mixed $v,int $max):string {return mb_substr(trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u','',(string)$v)??''),0,$max);}

@@ -105,3 +105,18 @@
   });
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
 })();
+/* Unterschrift per Finger/Maus (Türöffnung): canvas[data-sign-for=ID] füllt beim Absenden das versteckte Feld #ID als PNG. */
+(function(){
+  document.querySelectorAll('canvas[data-sign-for]').forEach(function(cv){
+    var target=document.getElementById(cv.getAttribute('data-sign-for'));if(!target)return;var ctx=cv.getContext('2d'),drawing=false,drawn=false,last=null;
+    function prep(){ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#101113';}
+    function clear(){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height);prep();drawn=false;target.value='';}
+    function pos(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};}
+    clear();
+    cv.addEventListener('pointerdown',function(e){e.preventDefault();drawing=true;last=pos(e);try{cv.setPointerCapture(e.pointerId);}catch(x){}});
+    cv.addEventListener('pointermove',function(e){if(!drawing)return;e.preventDefault();var p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;drawn=true;});
+    ['pointerup','pointercancel','pointerleave'].forEach(function(t){cv.addEventListener(t,function(){if(drawing&&drawn)target.value=cv.toDataURL('image/png');drawing=false;});});
+    var btn=document.querySelector('[data-sign-clear="'+cv.getAttribute('data-sign-for')+'"]');if(btn)btn.addEventListener('click',clear);
+    var form=cv.closest('form');if(form)form.addEventListener('submit',function(e){if(!drawn){e.preventDefault();e.stopImmediatePropagation();alert('Bitte den Kunden im Feld unterschreiben lassen.');return;}target.value=cv.toDataURL('image/png');},true);
+  });
+})();

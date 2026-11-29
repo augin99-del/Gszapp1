@@ -28,6 +28,7 @@ $form=function(array $j=[])use($csrf,$month,$now){$v=fn($k,$d='')=>e((string)($j
  <label>Notiz (optional)<input name="note" maxlength="1000" value="<?=$v('note')?>"></label><button class="primary">Speichern</button></form>
 <?php return ob_get_clean();};
 gszPageStart('Schlüsseldienst','Einsätze in 20 Sekunden erfassen – Umsatz je Monat, Ort und Kanal.');?>
+<p class="estate-actions"><a class="btn primary" href="tuer.php">Türöffnung: Anruf → Preis → Unterschrift → Quittung</a></p>
 <datalist id="lock-places"><?php foreach(GSZ_LOCK_PLACES as $pl):?><option value="<?=e($pl)?>"><?php endforeach?></datalist>
 <details class="card" id="neu"<?=$isNow||$prefill?' open':''?>><summary>Einsatz erfassen</summary><?=$form($prefill)?><p class="hint">Bei „Rechnung“ landet automatisch eine Erinnerung „Rechnung offen“ in der Merkliste – die Rechnung selbst schreibst du in Lexware.</p></details>
 <nav class="month-nav" aria-label="Monat"><a href="einsaetze.php?m=<?=e($prev)?>">‹</a><strong><?=e(['','Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][(int)substr($month,5)].' '.substr($month,0,4))?></strong><?php if(!$isNow):?><a href="einsaetze.php?m=<?=e($next)?>">›</a><?php else:?><span></span><?php endif?></nav>

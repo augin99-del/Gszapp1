@@ -796,3 +796,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--c-accent);box-shadow:
 /* ── Einsatz-Nachweis (480) ── */
 .proof-row{flex-wrap:wrap}.proof-act{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.proof-act form.inline{margin:0}
 .winter-list .li{flex-wrap:wrap}.winter-list form.inline{margin:0}
+/* ── Türöffnung (490) ── */
+.tuer-price{margin-top:var(--s-4);padding:var(--s-4);border-radius:var(--r-m);background:var(--c-accent-soft);border:1px solid #b9dcae}
+.tp-total{margin:0;font-size:2.2rem;font-weight:800;letter-spacing:-.02em;color:#1f5e1c}.tp-say{margin:var(--s-2) 0 0;font-size:var(--fs-m);line-height:1.5}
+.card-sub{margin-top:var(--s-4);padding-top:var(--s-4);border-top:1px solid var(--c-line)}
+.sign-box{margin:var(--s-3) 0}.sign-box canvas{display:block;width:100%;max-width:600px;height:auto;aspect-ratio:600/220;border:2px dashed var(--c-line-2);border-radius:var(--r-m);background:#fff;touch-action:none}
+.sign-box .muted{margin:0 0 6px;font-size:var(--fs-s)}.sign-box button{margin-top:6px}
+.tuer-done h2{color:#1f5e1c}

@@ -35,7 +35,7 @@ Bauprojekte, Mail mit anklickbaren Links.
 **Fertig, wenn:** ein Helfer einen Termin mit Checkliste und Foto abschließt, ein Winterdienst-Einsatz als Protokoll erscheint,
 und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt.
 
-## Paket 2 – Schlüsseldienst-Ablauf (Schema 490) · *häufigster Fall, rechtlich abgesichert*
+## Paket 2 – Schlüsseldienst-Ablauf (Schema 490) · *häufigster Fall, rechtlich abgesichert* · ✅ geliefert 29.11.2026
 
 | Baustein | Inhalt |
 |---|---|
@@ -114,7 +114,7 @@ und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt
 ## Offene Entscheidungen (vor dem jeweiligen Paket)
 
 - ~~Paket 1~~: entschieden – Winterdienst muss **bis 06:00 Uhr** erledigt sein (einstellbar), Einsätze werden für 04:30 eingeplant; Helfer-App vorhanden, Inhaber trägt eigene Einsätze von Hand ein.
-- **Paket 2:** Anfahrtspreis außerhalb 15 km (pro km oder Stufen?).
+- ~~Paket 2~~: Annahme bis zur Entscheidung des Inhabers – 1,00 €/km über 15 km, auf 5 € gerundet; in der Zentrale einstellbar. Entfernungstabelle sind Richtwerte zum Prüfen.
 - **Paket 3:** Mit welchen Schließanlagen-Herstellern wird gearbeitet (für Nachbestellformulare)?
 - **Paket 5:** Grundsatz: Inhaber wird Unternehmer mit Team (Bereitschaft, Objektleitung, Büro).
 - **Paket 8:** Woher holt die Zentrale Updates (z. B. GitHub-Release mit Signatur)?

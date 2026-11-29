@@ -4,6 +4,12 @@
 
 
 
+
+## 29.11.2026 – Paket 2 Türöffnung (Schema 490) + Website-Check
+- Türöffnung in 3 Schritten auf dem Handy: Preis am Telefon (Tarif nach Uhrzeit, Wochenende, NRW-Feiertag; Anfahrt außerhalb 15 km), vor Ort Berechtigung + Preis mit Unterschrift VOR Arbeitsbeginn, Abschluss mit Quittung (PDF-Link 90 Tage), WhatsApp mit Quittung und Bewertungsbitte, Mail-Entwurf.
+- Nachfassen „Sicherheits-Check“ nach 7 Tagen nur mit ausdrücklicher Einwilligung; Hinweis bei nicht abgeschlossenen Einsätzen.
+- Website: Paderborn, Herford, Beckum versprechen keine „30 Minuten“ mehr; Ortsauswahl entsprechend; Skript v3.
+
 ## 29.11.2026 – Paket 1 Einsatz-Nachweis (Schema 480)
 - Checklisten je Objekt (für jeden Einsatz oder je regelmäßiger Arbeit), abhakbar in der Helfer-App; nicht abgehakte Punkte stehen im Nachweis.
 - Helfer melden Mängel mit Foto direkt aus dem Einsatz (erscheint unter Meldungen und im Portal der Hausverwaltung).

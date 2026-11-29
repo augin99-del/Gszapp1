@@ -46,6 +46,7 @@ try{require_once dirname(__DIR__).'/private/estate_rent_match.php';$estate=estat
  if((int)date('n')>=10&&(int)$pdo->query("SELECT COUNT(*) FROM app_migrations WHERE version='320_estate_settlements'")->fetchColumn()){$py=(int)date('Y')-1;$q=$pdo->prepare('SELECT b.id,b.name FROM estate_buildings b WHERE EXISTS(SELECT 1 FROM estate_units u WHERE u.building_id=b.id) AND NOT EXISTS(SELECT 1 FROM estate_settlements s WHERE s.building_id=b.id AND s.period_from<=? AND s.period_to>=?) ORDER BY b.name LIMIT 5');$q->execute([$py.'-01-01',$py.'-12-31']);foreach($q->fetchAll() as $h)$attention[]=['estate_settlements.php?building='.(int)$h['id'].'&from='.$py.'-01-01&to='.$py.'-12-31','Nebenkostenabrechnung '.$py.' für '.$h['name'].' – Frist 31.12.'];}
 }catch(Throwable $e){}
 try{require_once dirname(__DIR__).'/private/backup_auto.php';foreach(gszBackupAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
+try{require_once dirname(__DIR__).'/private/lock_flow.php';foreach(gszLockAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
 try{require_once dirname(__DIR__).'/private/proof.php';foreach(gszProofAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
 try{require_once dirname(__DIR__).'/private/billing.php';foreach(gszBillingAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
 try{require_once dirname(__DIR__).'/private/offers.php';foreach(gszOfferAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
