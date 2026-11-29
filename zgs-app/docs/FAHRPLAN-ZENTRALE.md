@@ -86,7 +86,7 @@ und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt
 
 *Umsetzung:* Seite „Team“ (Übersicht, Bewerbungen, Abwesenheit, Bereitschaft), Mitarbeiter-Akte, Bewerbung mit Probetag im Kalender und Mail-Entwürfen; Website-Karriereformular landet als Bewerbung (keine Website-Änderung nötig). Abgesagte Bewerbungen werden nach 6 Monaten gelöscht. Push an Diensthabende nicht möglich (Push nur an Inhaber-Geräte) – stattdessen „Einsatz per WhatsApp weitergeben“ auf der Türöffnung.
 
-## Paket 6 – Vertrieb (Schema 520) · *systematisch Hausverwaltungen gewinnen*
+## Paket 6 – Vertrieb (Schema 520) · *systematisch Hausverwaltungen gewinnen* · ✅ geliefert 29.11.2026
 
 | Baustein | Inhalt |
 |---|---|
@@ -96,6 +96,8 @@ und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt
 | Empfehlungen | wer hat wen gebracht, Dankeschön-Erinnerung |
 
 **Fertig, wenn:** jede Woche auf „Heute“ steht, welche 2–3 Hausverwaltungen dran sind, und die Preisanpassung für alle Verträge mit einem Durchgang erledigt ist.
+
+*Umsetzung:* Seite „Vertrieb“ (Hausverwaltungen mit Import aus Excel, Wiedervorlage, Verlauf, 3 Mail-Vorlagen, Angebot → bei Annahme „Kunde“; Bewertungen; Preisanpassung; Empfehlungen). Die HV-Liste trägt der Inhaber selbst ein – keine Kontaktdaten aus fremden Quellen im Code. Preisanpassung nur für Unternehmer-Verträge mit Klausel (≥ 6 Wochen Vorlauf, Hinweis auf Kündigungsrecht ab > 5 %); Verbraucher-Verträge nur per neuem Angebot. Neue Preise trägt der Wecker am Stichtag ein.
 
 ## Paket 7 – Firma & Risiko (Schema 530)
 

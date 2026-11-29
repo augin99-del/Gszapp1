@@ -733,6 +733,27 @@ return array (
       8 => 'workdays_mask',
       9 => 'capacity_end_time',
     ),
+    'price_changes' => 
+    array (
+      0 => 'id',
+      1 => 'run_id',
+      2 => 'contract_id',
+      3 => 'old_cents',
+      4 => 'new_cents',
+      5 => 'draft_id',
+      6 => 'sent_on',
+      7 => 'skipped',
+      8 => 'applied_at',
+    ),
+    'price_runs' => 
+    array (
+      0 => 'id',
+      1 => 'effective_on',
+      2 => 'percent_bp',
+      3 => 'reason',
+      4 => 'created_at',
+      5 => 'applied_at',
+    ),
     'projects' => 
     array (
       0 => 'id',
@@ -889,6 +910,8 @@ return array (
       25 => 'row_version',
       26 => 'created_at',
       27 => 'updated_at',
+      28 => 'review_requested_at',
+      29 => 'review_skipped',
     ),
     'property_links' => 
     array (
@@ -897,6 +920,36 @@ return array (
       2 => 'portal_token',
       3 => 'report_since',
       4 => 'portal_since',
+    ),
+    'prospects' => 
+    array (
+      0 => 'id',
+      1 => 'kind',
+      2 => 'name',
+      3 => 'contact_name',
+      4 => 'phone',
+      5 => 'email',
+      6 => 'address',
+      7 => 'place',
+      8 => 'units',
+      9 => 'status',
+      10 => 'next_on',
+      11 => 'last_contact_on',
+      12 => 'customer_id',
+      13 => 'offer_id',
+      14 => 'source',
+      15 => 'note',
+      16 => 'row_version',
+      17 => 'created_at',
+      18 => 'updated_at',
+    ),
+    'prospect_events' => 
+    array (
+      0 => 'id',
+      1 => 'prospect_id',
+      2 => 'kind',
+      3 => 'text',
+      4 => 'created_at',
     ),
     'push_events' => 
     array (
@@ -972,6 +1025,19 @@ return array (
       17 => 'allowed_weekdays_mask',
       18 => 'last_completed_on',
       19 => 'completion_task_id',
+    ),
+    'referrals' => 
+    array (
+      0 => 'id',
+      1 => 'referrer_name',
+      2 => 'referrer_phone',
+      3 => 'referrer_customer_id',
+      4 => 'referred_name',
+      5 => 'lead_id',
+      6 => 'note',
+      7 => 'thanked_on',
+      8 => 'thanks_kind',
+      9 => 'created_at',
     ),
     'routing_cache' => 
     array (
@@ -1405,5 +1471,6 @@ return array (
     29 => '490_tueroeffnung',
     30 => '500_schliessanlagen',
     31 => '510_team',
+    32 => '520_vertrieb',
   ),
 );

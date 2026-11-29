@@ -838,3 +838,10 @@ ol.applicant-steps li.done{background:#e3f1e8;color:#1f5e1c}ol.applicant-steps l
 .check-list{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4)}.check-list legend{font-weight:600;margin-bottom:6px}
 .inline-del{margin-top:var(--s-2)}
 @media (max-width:560px){.rd-row{flex-direction:column;align-items:stretch}.rd-row select{max-width:none}}
+/* Vertrieb (Paket 6) */
+.sales-filter{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0 0 var(--s-3)}.sales-filter input{flex:1 1 200px}.sales-filter select{flex:0 1 220px}
+.review-acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}.review-acts form{margin:0}
+.thank-form{display:flex;gap:6px;align-items:center}.thank-form select{min-height:36px}
+.li.is-skipped .name{text-decoration:line-through;color:var(--c-muted)}
+.sales-log{list-style:none;padding:0;margin:0;display:grid;gap:var(--s-2)}.sales-log li{display:flex;flex-direction:column;gap:2px;padding-bottom:var(--s-2);border-bottom:1px solid var(--c-line)}
+@media (max-width:560px){.review-row,.list .li{flex-wrap:wrap}.review-acts{justify-content:flex-start}}

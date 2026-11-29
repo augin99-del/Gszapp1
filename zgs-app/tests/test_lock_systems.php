@@ -6,8 +6,8 @@ require dirname(__DIR__).'/private/install_core.php';require dirname(__DIR__).'/
 $dsn=getenv('GSZ_TEST_DSN')?:'';if(!preg_match('/^mysql:unix_socket=[^;]+;dbname=gsz_test_locksys_[a-z0-9_]+$/D',$dsn))throw new RuntimeException('Empty local test DB required.');
 $p=new PDO($dsn,'root','',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);if($p->query('SHOW TABLES')->fetchAll())throw new RuntimeException('Empty DB required.');
 $n=0;function ls(bool $v,string $s):void{global $n;$n++;if(!$v)throw new RuntimeException($s);}
-function lsBad(callable $f,string $s):void{try{$f();ls(false,$s);}catch(RuntimeException|InvalidArgumentException $e){ls(true,$s);}}
-$r=gszInstallFresh($p);ls($r['schema']==='510'&&$r['tables']===103&&gszLockSystemsReady($p)&&gszSchemaCurrent($p),'fresh install 500, 97 tables');
+function lsBad(callable $f,string $s):void{$ok=false;try{$f();}catch(RuntimeException|InvalidArgumentException $e){$ok=true;}ls($ok,$s);}
+$r=gszInstallFresh($p);ls($r['schema']==='520'&&$r['tables']===108&&gszLockSystemsReady($p)&&gszSchemaCurrent($p),'fresh install 500, 97 tables');
 $p->exec("INSERT INTO admins(email,password_hash) VALUES('owner@example.invalid','x')");$a=(int)$p->lastInsertId();
 $p->exec("INSERT INTO customers(name,email) VALUES('HV Alpha GmbH','hv@example.invalid')");$p->exec("INSERT INTO properties(customer_id,name,address) VALUES(1,'Haus A','A-Str. 1'),(1,'Haus B','B-Str. 2')");
 $sid=gszLockSystemSave($p,$a,1,['manufacturer'=>'','system_no'=>'12345-AB','card_holder'=>'hv','card_note'=>'Original bei HV']);$s=gszLockSystem($p,1);

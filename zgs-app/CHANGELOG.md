@@ -6,6 +6,15 @@
 
 
 
+## 29.11.2026 – Paket 6 Vertrieb (Schema 520)
+- Neue Seite „Vertrieb“ (Bereiche → Vertrieb).
+- Hausverwaltungen: Liste mit Ansprechpartner, Objektzahl, Status (neu → kontaktiert → Gespräch → Angebot → Kunde / kein Interesse), Wiedervorlage und Verlauf. Einfügen direkt aus Excel. „Diese Woche dran“ (fällige Wiedervorlagen, dann noch nie kontaktierte – größte zuerst) steht auch auf „Heute“.
+- Pro Eintrag: Anrufen/WhatsApp/Mail, Kontakt festhalten (nächste Wiedervorlage automatisch in 14 Tagen), Mail-Vorlagen „Vorstellung“, „Nachfassen“, „Nach dem Gespräch“ als Entwurf, Angebot erstellen – wird es angenommen, steht der Eintrag auf „Kunde“.
+- Bewertungen: 4 Wochen nach Vertragsbeginn erscheint der Kunde mit WhatsApp-/Mail-Bitte um eine Google-Bewertung.
+- Preisanpassung: Prozent, Stichtag (mind. 6 Wochen), Begründung → Schreiben je Vertrag als PDF und Mail-Entwurf; am Stichtag trägt der Wecker die neuen Preise in die Verträge ein. Nur Unternehmer-Verträge mit Preisklausel; Verbraucher bleiben außen vor.
+- Empfehlungen: wer hat wen empfohlen, Anfragen „über Empfehlung“ werden nachgefragt, Danke-Erinnerung mit WhatsApp-Text, Rangliste.
+- Tests: Prüfhilfen für „muss abgelehnt werden“ in fünf Testdateien korrigiert (hätten Fehler verschluckt) – alle weiterhin grün.
+
 ## 29.11.2026 – Paket 5 Team (Schema 510)
 - Neue Seite „Team“ (Bereiche → Team): Übersicht aller Mitarbeiter mit Einarbeitung, Unterweisungs-Stand, Abwesenheit und wer gerade Bereitschaft hat.
 - Bewerbungen: Das Karriere-Formular der Website landet automatisch als Bewerbung (nicht mehr als Anfrage; bisherige Karriere-Anfragen werden beim Update übernommen). Status neu → kontaktiert (Wiedervorlage) → Probetag (Termin im Kalender, Einladung als Mail-Entwurf) → eingestellt (legt Mitarbeiter/Subunternehmer an) oder abgesagt (Absage-Entwurf, Löschung nach 6 Monaten).
