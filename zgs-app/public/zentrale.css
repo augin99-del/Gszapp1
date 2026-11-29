@@ -845,3 +845,10 @@ ol.applicant-steps li.done{background:#e3f1e8;color:#1f5e1c}ol.applicant-steps l
 .li.is-skipped .name{text-decoration:line-through;color:var(--c-muted)}
 .sales-log{list-style:none;padding:0;margin:0;display:grid;gap:var(--s-2)}.sales-log li{display:flex;flex-direction:column;gap:2px;padding-bottom:var(--s-2);border-bottom:1px solid var(--c-line)}
 @media (max-width:560px){.review-row,.list .li{flex-wrap:wrap}.review-acts{justify-content:flex-start}}
+/* Firma (Paket 7) */
+.dl-presets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--s-3)}
+.chip{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:1px solid var(--c-line-2);border-radius:999px;text-decoration:none;color:var(--c-ink);font-size:var(--fs-s);background:var(--c-surface)}.chip.is-on{background:var(--c-accent);border-color:var(--c-accent);color:#fff}
+.dl-row>span:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.status-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--s-3);margin:0 0 var(--s-4)}
+.status-card{display:flex;align-items:center;gap:var(--s-3);text-decoration:none;color:inherit;margin:0}.status-card>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.status-card small{color:var(--c-muted)}
+.st-dot{flex:none;width:12px;height:12px;border-radius:50%;background:#2f9e44}.st-warn .st-dot{background:#d97706}.st-bad .st-dot{background:#c2410c}.st-bad{border-color:#f3c3b0}

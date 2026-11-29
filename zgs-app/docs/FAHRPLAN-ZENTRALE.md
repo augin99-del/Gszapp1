@@ -99,13 +99,15 @@ und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt
 
 *Umsetzung:* Seite „Vertrieb“ (Hausverwaltungen mit Import aus Excel, Wiedervorlage, Verlauf, 3 Mail-Vorlagen, Angebot → bei Annahme „Kunde“; Bewertungen; Preisanpassung; Empfehlungen). Die HV-Liste trägt der Inhaber selbst ein – keine Kontaktdaten aus fremden Quellen im Code. Preisanpassung nur für Unternehmer-Verträge mit Klausel (≥ 6 Wochen Vorlauf, Hinweis auf Kündigungsrecht ab > 5 %); Verbraucher-Verträge nur per neuem Angebot. Neue Preise trägt der Wecker am Stichtag ein.
 
-## Paket 7 – Firma & Risiko (Schema 530)
+## Paket 7 – Firma & Risiko (Schema 530) · ✅ geliefert 29.11.2026
 
 | Baustein | Inhalt |
 |---|---|
 | Fristen-Center | Versicherungen (inkl. Schlüsselverlust), TÜV/Inspektion, Leasing, Geräteprüfungen, Gewerbe – Erinnerung 30 Tage vorher, Dokumente |
 | AV-Vertrag | Vorlage Auftragsverarbeitung für HV (Mieterdaten/Schlüssel) |
 | Statusseite | Wecker, Mail, Push, Sicherung, Speicher – Ampel + Push bei Ausfall |
+
+*Umsetzung:* Seite „Firma“ (Fristen mit Vorlagen, Dokument, „Erledigt → nächste“, Erinnerung auf „Heute“ + Push „Fristen“; AV-Vertrag je Kunde als PDF/Mail-Entwurf mit Status; Statusseite mit Ampel, Push „Systemüberwachung“ einmal täglich bei Problemen). Prüf-Intervalle in den Vorlagen sind übliche Werte; AV-Vertrag ist ein Muster.
 
 ## Paket 8 – Technik
 

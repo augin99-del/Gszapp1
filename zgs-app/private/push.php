@@ -19,7 +19,8 @@ const GSZ_PUSH_KINDS=[
  'rent'=>['Mieten','Ab dem 6.: Mieten fehlen oder sind unvollständig','🏠'],
  'mail'=>['E-Mail','Neue Mails im Posteingang','✉️'],
  'offers'=>['Angebote, Verträge, Abrechnung','Angebot nachfassen, Kündigungsfrist naht, Rechnungen des Vormonats offen, Schlüssel zu lange unterwegs','📨'],
- 'system'=>['Systemüberwachung','Mail-Passwort abgelehnt oder Hintergrundaufgabe gestoppt','⚠️'],
+ 'deadlines'=>['Fristen','Versicherung, TÜV, Leasing, Prüfungen – rechtzeitig vor Ablauf','📌'],
+ 'system'=>['Systemüberwachung','Mail-Passwort abgelehnt, Hintergrundaufgabe gestoppt, Sicherung oder Mail-Abruf hängt','⚠️'],
  'test'=>['Test','Testnachricht','✅']];
 
 function gszPushReady(PDO $pdo):bool {try{return (bool)$pdo->query("SELECT COUNT(*) FROM app_migrations WHERE version='440_push'")->fetchColumn();}catch(Throwable $e){return false;}}

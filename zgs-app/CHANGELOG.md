@@ -6,6 +6,12 @@
 
 
 
+## 29.11.2026 – Paket 7 Firma & Risiko (Schema 530)
+- Neue Seite „Firma“ (Bereiche → Firma).
+- Fristen-Center: Versicherungen (Betriebshaftpflicht inkl. Schlüsselverlust, Kfz), HU/TÜV, Leasing-Ende, Prüfungen (Elektrogeräte, Leitern, Feuerlöscher), Berufsgenossenschaft, Kammer – Vorlagen mit üblichen Intervallen, Betrag, Policen-Nr., Dokument (PDF/Foto). „Erledigt → nächste“ rückt wiederkehrende Fristen weiter. Erinnerung auf „Heute“ und per Push „Fristen“ (beim Eintritt ins Erinnerungsfenster und am Fälligkeitstag).
+- AV-Vertrag (Art. 28 DSGVO) für Hausverwaltungen: Muster-PDF je Kunde mit den Maßnahmen, die die Zentrale tatsächlich umsetzt; per Mail-Entwurf verschicken, „unterschrieben zurück“ vermerken. Unterauftragsverarbeiter und Maßnahmen anpassbar.
+- Statusseite: Ampel für Wecker, Mail-Abruf, Push, Datensicherung, Speicher, Datenbank, DWD-Warnung. Bei Problemen mit Mail, Sicherung, Speicher oder Datenbank einmal täglich Push „Systemüberwachung“ und Hinweis auf „Heute“.
+
 ## 29.11.2026 – Paket 6 Vertrieb (Schema 520)
 - Neue Seite „Vertrieb“ (Bereiche → Vertrieb).
 - Hausverwaltungen: Liste mit Ansprechpartner, Objektzahl, Status (neu → kontaktiert → Gespräch → Angebot → Kunde / kein Interesse), Wiedervorlage und Verlauf. Einfügen direkt aus Excel. „Diese Woche dran“ (fällige Wiedervorlagen, dann noch nie kontaktierte – größte zuerst) steht auch auf „Heute“.

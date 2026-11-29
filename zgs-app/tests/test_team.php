@@ -8,7 +8,7 @@ $dsn=getenv('GSZ_TEST_DSN')?:'';if(!preg_match('/^mysql:unix_socket=[^;]+;dbname
 $p=new PDO($dsn,'root','',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);if($p->query('SHOW TABLES')->fetchAll())throw new RuntimeException('Empty DB required.');
 $n=0;function tm(bool $v,string $s):void{global $n;$n++;if(!$v)throw new RuntimeException($s);}
 function tmBad(callable $f,string $s):void{$ok=false;try{$f();}catch(RuntimeException|InvalidArgumentException $e){$ok=true;}tm($ok,$s);}
-$r=gszInstallFresh($p);tm($r['schema']==='520'&&$r['tables']===108&&gszTeamReady($p)&&gszSchemaCurrent($p),'fresh install 520, 108 tables: '.$r['tables']);
+$r=gszInstallFresh($p);tm($r['schema']==='530'&&$r['tables']===110&&gszTeamReady($p)&&gszSchemaCurrent($p),'fresh install 530, 110 tables: '.$r['tables']);
 $p->exec("INSERT INTO admins(email,password_hash) VALUES('owner@example.invalid','x')");$a=(int)$p->lastInsertId();
 // Bewerbung per Website-Mail
 $p->exec("INSERT INTO mail_folders(name) VALUES('INBOX')");$fid=(int)$p->lastInsertId();

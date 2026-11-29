@@ -90,6 +90,26 @@ return array (
       5 => 'active',
       6 => 'created_at',
     ),
+    'company_deadlines' => 
+    array (
+      0 => 'id',
+      1 => 'category',
+      2 => 'title',
+      3 => 'provider',
+      4 => 'ref_no',
+      5 => 'due_on',
+      6 => 'repeat_months',
+      7 => 'remind_days',
+      8 => 'amount_cents',
+      9 => 'note',
+      10 => 'file_stored',
+      11 => 'file_name',
+      12 => 'file_mime',
+      13 => 'last_done_on',
+      14 => 'active',
+      15 => 'row_version',
+      16 => 'created_at',
+    ),
     'customers' => 
     array (
       0 => 'id',
@@ -101,6 +121,13 @@ return array (
       6 => 'billing_address',
       7 => 'row_version',
       8 => 'archived_at',
+    ),
+    'customer_dpa' => 
+    array (
+      0 => 'customer_id',
+      1 => 'sent_on',
+      2 => 'signed_on',
+      3 => 'note',
     ),
     'defect_reports' => 
     array (
@@ -1472,5 +1499,6 @@ return array (
     30 => '500_schliessanlagen',
     31 => '510_team',
     32 => '520_vertrieb',
+    33 => '530_firma',
   ),
 );
