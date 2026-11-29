@@ -1,0 +1,126 @@
+# Fahrplan GSZ-Zentrale (Stand 29.11.2026)
+
+**Ziel:** Die Zentrale trägt einen Betrieb, der **ohne den Inhaber im Tagesgeschäft** läuft –
+erste Adresse für Hausverwaltungen im Kreis Gütersloh (Gebäudeservice + Schließtechnik aus einer Hand,
+rund um die Uhr, lückenloser Nachweis) und Schlüsseldienst mit Vertrauensvorsprung.
+
+**Erledigt bis Stand 470:** Objekte, Regelaufgaben, Woche/Heute, Helfer-App (Zeiten, Fotos), Abfall, QR-Meldungen +
+HV-Portal, Monatsbericht, Anfragen, Angebote (Nachfassen, Annahme → Vertrag), Verträge (PDF, Fristen),
+Abrechnungsliste (Lexware), Schlüssel, Push + Wecker, DWD-Winterwarnung, Datensicherung, Immobilien, Ferienwohnung,
+Bauprojekte, Mail mit anklickbaren Links.
+
+---
+
+## Spielregeln (gelten für jedes Paket)
+
+1. **Ein Paket nach dem anderen.** Nächstes Paket erst, wenn das vorige hochgeladen und kurz im Alltag benutzt wurde.
+2. Jedes Paket: PHP- und Browser-Tests grün, Screenshots, Release-Manifest, Commit, **ein ZIP mit allem seit dem letzten
+   hochgeladenen Stand** + LIESMICH. Datenbank-Änderungen nur additiv (eigene Migration), Update einmal über die Zentrale.
+3. Keine Finanzbuchhaltung in der Zentrale – Rechnungen bleiben in Lexware.
+4. Keine Zugangsdaten, Bank- oder echten Personendaten in Code, Tests oder Git. Fakten und Annahmen getrennt.
+5. Rechtliche Texte (Verträge, Protokolle, Belehrungen) sind Muster – vor Verwendung prüfen lassen.
+6. Gefundene Stolperfallen werden im laufenden Paket mit behoben.
+
+---
+
+## Paket 1 – Einsatz-Nachweis (Schema 480) · *Qualität sichtbar machen*
+
+| Baustein | Inhalt |
+|---|---|
+| Checklisten je Objekt | Punkte je Regelaufgabe („Geländer feucht“, „Kellerlicht prüfen“); Helfer hakt in der App ab |
+| Streuprotokoll | Winterdienst-Einsatz: Uhrzeit, Helfer, Flächen, Streumittel, Wetter (DWD), Foto; Saison-PDF je Objekt |
+| Mängel durch Helfer | Foto + Text in der App → Meldung im Objekt → auf Wunsch sofort als Mail-Entwurf an die HV |
+| Leistungsnachweis | Monats-PDF je Objekt/HV (Termine, Zeiten, Checklisten, Fotos, Mängel, Streuprotokoll) → Mail-Entwurf mit Anhang am 1. des Monats |
+
+**Fertig, wenn:** ein Helfer einen Termin mit Checkliste und Foto abschließt, ein Winterdienst-Einsatz als Protokoll erscheint,
+und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt.
+
+## Paket 2 – Schlüsseldienst-Ablauf (Schema 490) · *häufigster Fall, rechtlich abgesichert*
+
+| Baustein | Inhalt |
+|---|---|
+| Preis am Telefon | Ort + Art eingeben → Preis nach Uhrzeit/Wochenende/Feiertag (NRW) + Anfahrt > 15 km |
+| Vor Ort | Preisbestätigung mit Unterschrift auf dem Handy **vor** Arbeitsbeginn, Vermerk Berechtigung geprüft, Foto Tür |
+| Abschluss | Zahlart, Quittung als PDF per WhatsApp/Mail, Bewertungsbitte, Eintrag in Schlüsseldienst-Umsatz |
+| Nachfass-Angebot | 7 Tage später „Sicherheits-Check / Zylinder mit Ziehschutz“ (nur mit Einwilligung) |
+| Website-Check | Standortseiten (Paderborn, Bielefeld, Herford, Beckum, Oelde …): Anfahrtszeit/-preis ehrlich angeben |
+
+**Fertig, wenn:** ein kompletter Einsatz vom Anruf bis zur Quittung auf dem iPhone in unter einer Minute Tipparbeit läuft.
+
+## Paket 3 – Schließanlagen & Mieterwechsel (Schema 500) · *Alleinstellungsmerkmal*
+
+| Baustein | Inhalt |
+|---|---|
+| Schließplan je Objekt | Zylinder/Türen, Schlüssel je Wohnung, Sicherungskarten-Nr. (ohne Adresse am Schlüssel), Hersteller |
+| Nachbestellung | Schlüssel/Zylinder nachbestellen mit Berechtigungsnachweis der HV, Status bis Übergabe |
+| Mieterwechsel-Paket | Endreinigung + Zylindertausch + Übergabeprotokoll als Festpreis-Angebot, Termine automatisch |
+| HV-Komplettpaket | Angebotsvorlage „Rundum“ (Treppenhaus, Hausmeister, Winter, Tonnen, Schließanlage, 24/7-Notdienst für Mieter) |
+
+**Fertig, wenn:** eine HV „Mieterwechsel Whg. 3“ beauftragt und Angebot, Termine, Zylindertausch und Protokoll aus einer Aktion entstehen.
+
+## Paket 4 – Steuerung (Schema 510) · *wissen, was sich lohnt*
+
+| Baustein | Inhalt |
+|---|---|
+| Rentabilität je Objekt | Ist-Stunden (Helfer-App) + Fahrzeit gegen Vertragspreis → €/Stunde, Ampel, Untergrenze für Angebote |
+| Monats-Kennzahlen | wiederkehrender Monatsumsatz, Kunden, Kündigungen, Angebotsquote, Stunden, Schlüsseldienst-Umsatz, Vorjahr |
+| Reaktionszeit | Meldung eingegangen → erledigt, je HV/Objekt; als Zahl im Monatsbericht |
+| Kapazität | verplante vs. freie Stunden je Woche, Warnung bei Überbuchung |
+
+**Fertig, wenn:** auf einer Seite sichtbar ist, welche Objekte unter der Untergrenze liegen und ob ein neuer Auftrag noch passt.
+
+## Paket 5 – Team (Schema 520) · *Betrieb ohne Inhaber*
+
+| Baustein | Inhalt |
+|---|---|
+| Bewerbungen | Karriere-Formular → Zentrale, Status, Rückruf, Probetag-Termin |
+| Einarbeitung | Objektinfos für Helfer (Zugang, Besonderheiten, Fotos), Einarbeitungsliste |
+| Unterweisungen | Arbeitsschutz/Leiter/Maschinen je Mitarbeiter mit Wiederholungs-Erinnerung |
+| Stundenzettel | Monats-PDF je Helfer (Grundlage Lohnbüro) |
+| Abwesenheit | Urlaub/Krank → betroffene Termine + Vorschlag zur Umverteilung |
+| Bereitschaftsplan | Wer hat nachts/am Wochenende Schlüsseldienst-Bereitschaft; Website-Status, Push an Diensthabenden |
+
+**Fertig, wenn:** ein Helfer eine Woche ausfällt und alle seine Termine mit zwei Klicks umverteilt sind.
+
+## Paket 6 – Vertrieb (Schema 530) · *systematisch Hausverwaltungen gewinnen*
+
+| Baustein | Inhalt |
+|---|---|
+| HV-Liste | alle Hausverwaltungen im Kreis: Ansprechpartner, Objektzahl, Status, Wiedervorlage, Mail-Vorlagen |
+| Bewertungen Gebäudeservice | 4 Wochen nach Vertragsbeginn Erinnerung „Bewertung erbitten“ (WhatsApp/Mail) |
+| Preisanpassung | jährlich: Schreiben an alle Verträge mit Klausel, Frist laut Vertrag, neuer Preis in Vertrag/Abrechnung |
+| Empfehlungen | wer hat wen gebracht, Dankeschön-Erinnerung |
+
+**Fertig, wenn:** jede Woche auf „Heute“ steht, welche 2–3 Hausverwaltungen dran sind, und die Preisanpassung für alle Verträge mit einem Durchgang erledigt ist.
+
+## Paket 7 – Firma & Risiko (Schema 540)
+
+| Baustein | Inhalt |
+|---|---|
+| Fristen-Center | Versicherungen (inkl. Schlüsselverlust), TÜV/Inspektion, Leasing, Geräteprüfungen, Gewerbe – Erinnerung 30 Tage vorher, Dokumente |
+| AV-Vertrag | Vorlage Auftragsverarbeitung für HV (Mieterdaten/Schlüssel) |
+| Statusseite | Wecker, Mail, Push, Sicherung, Speicher – Ampel + Push bei Ausfall |
+
+## Paket 8 – Technik
+
+| Baustein | Inhalt |
+|---|---|
+| Update ohne Cyberduck | Zentrale lädt signierte Pakete selbst (Quelle vorher gemeinsam festlegen) |
+| Dateien sichern | monatliches ZIP der Fotos/Belege zum Herunterladen |
+| Helfer-App offline | Termine/Fotos ohne Netz (Keller), Übertragung später |
+
+---
+
+## Offene Entscheidungen (vor dem jeweiligen Paket)
+
+- **Paket 1:** Welche Streupflicht-Zeiten gelten laut Satzung der Gemeinden (Gütersloh, Rheda-Wiedenbrück)? → werden je Objekt hinterlegt, nicht geraten.
+- **Paket 1:** Nutzen alle Helfer die Helfer-App? (Sonst Nachweis nur für App-Nutzer.)
+- **Paket 2:** Anfahrtspreis außerhalb 15 km (pro km oder Stufen?).
+- **Paket 3:** Mit welchen Schließanlagen-Herstellern wird gearbeitet (für Nachbestellformulare)?
+- **Paket 5:** Grundsatz: Inhaber wird Unternehmer mit Team (Bereitschaft, Objektleitung, Büro).
+- **Paket 8:** Woher holt die Zentrale Updates (z. B. GitHub-Release mit Signatur)?
+
+## Reihenfolge und Takt
+
+1 → 2 → 3 → 4 → 5 → 6 → 7 → 8. Jedes Paket einzeln liefern. Dringendes aus dem Alltag (Fehler, Wünsche) hat immer Vorrang
+und kommt ins nächste Paket.
