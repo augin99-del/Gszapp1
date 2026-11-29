@@ -82,3 +82,4 @@ input[type=file]{padding:10px;background:var(--bg)}button,.pub-btn{display:inlin
 .wk-defect{margin:10px 0;padding:10px 12px;border:1px dashed #d2d2cd;border-radius:12px}.wk-defect summary{cursor:pointer;font-weight:650}
 .wk-winter{margin:10px 0;padding:10px 12px;border:1px solid #bfdbfe;border-radius:12px;background:#f0f7ff}.wk-winter legend{font-weight:700;padding:0 4px}
 .wk-inline{display:inline-flex!important;align-items:center;gap:6px;margin-right:16px}
+.wk-info{margin:8px 0;padding:10px 12px;border:1px solid #cfe5d8;border-radius:12px;background:#eef6f1}.wk-info summary{font-weight:700;cursor:pointer}.wk-info p{margin:6px 0 0}

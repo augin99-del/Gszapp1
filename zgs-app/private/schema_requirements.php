@@ -11,6 +11,29 @@ return array (
       2 => 'password_hash',
       3 => 'created_at',
     ),
+    'applicants' => 
+    array (
+      0 => 'id',
+      1 => 'status',
+      2 => 'source',
+      3 => 'role',
+      4 => 'name',
+      5 => 'phone',
+      6 => 'email',
+      7 => 'place',
+      8 => 'message',
+      9 => 'callback_on',
+      10 => 'trial_at',
+      11 => 'trial_appointment_id',
+      12 => 'note',
+      13 => 'worker_id',
+      14 => 'lead_id',
+      15 => 'mail_message_id',
+      16 => 'decided_at',
+      17 => 'row_version',
+      18 => 'created_at',
+      19 => 'updated_at',
+    ),
     'app_audit' => 
     array (
       0 => 'id',
@@ -639,6 +662,15 @@ return array (
       25 => 'created_at',
       26 => 'updated_at',
     ),
+    'oncall_shifts' => 
+    array (
+      0 => 'id',
+      1 => 'worker_id',
+      2 => 'starts_at',
+      3 => 'ends_at',
+      4 => 'note',
+      5 => 'created_at',
+    ),
     'operations_events' => 
     array (
       0 => 'id',
@@ -825,6 +857,7 @@ return array (
       10 => 'row_version',
       11 => 'waste_out_offset',
       12 => 'waste_in_offset',
+      13 => 'worker_info',
     ),
     'property_contracts' => 
     array (
@@ -1184,6 +1217,16 @@ return array (
       17 => 'admin_id',
       18 => 'created_at',
     ),
+    'worker_absences' => 
+    array (
+      0 => 'id',
+      1 => 'worker_id',
+      2 => 'kind',
+      3 => 'from_date',
+      4 => 'to_date',
+      5 => 'note',
+      6 => 'created_at',
+    ),
     'worker_accounts' => 
     array (
       0 => 'worker_id',
@@ -1193,6 +1236,29 @@ return array (
       4 => 'failed_logins',
       5 => 'locked_until',
       6 => 'last_login_at',
+      7 => 'created_at',
+    ),
+    'worker_onboarding' => 
+    array (
+      0 => 'worker_id',
+      1 => 'item_key',
+      2 => 'done_on',
+    ),
+    'worker_property_intro' => 
+    array (
+      0 => 'worker_id',
+      1 => 'property_id',
+      2 => 'done_on',
+    ),
+    'worker_trainings' => 
+    array (
+      0 => 'id',
+      1 => 'worker_id',
+      2 => 'topic',
+      3 => 'done_on',
+      4 => 'next_on',
+      5 => 'trainer',
+      6 => 'note',
       7 => 'created_at',
     ),
     'work_logs' => 
@@ -1338,5 +1404,6 @@ return array (
     28 => '480_nachweis',
     29 => '490_tueroeffnung',
     30 => '500_schliessanlagen',
+    31 => '510_team',
   ),
 );

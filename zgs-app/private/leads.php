@@ -24,7 +24,7 @@ const GSZ_SETTING_DEFAULTS=['review_url'=>'https://share.google/xetYVdtG41vnkgIa
  'winter_deadline'=>'06:00','proof_auto'=>'1',
  // 490: Türöffnung – Preise wie auf der Website (Cent), Anfahrt außerhalb des Freiradius, Entfernungen ab Gütersloh (Richtwerte, bitte prüfen)
  'lock_price_day'=>'8000','lock_price_evening'=>'12000','lock_price_night'=>'15000','lock_price_weekend'=>'15000','lock_free_km'=>'15','lock_km_cents'=>'100',
- 'mw_price_cleaning'=>'','mw_price_cylinder'=>'','mw_price_handover'=>'','lock_dealer'=>'','control_min_rate'=>'','control_travel_min'=>'15','control_default_min'=>'30','control_week_hours'=>'40',
+ 'mw_price_cleaning'=>'','mw_price_cylinder'=>'','mw_price_handover'=>'','lock_dealer'=>'','control_min_rate'=>'','control_travel_min'=>'15','control_default_min'=>'30','control_week_hours'=>'40','oncall_office_from'=>'07:00','oncall_office_to'=>'18:00',
  'lock_distances'=>"Gütersloh:0\nRheda-Wiedenbrück:12\nVerl:10\nHarsewinkel:14\nHerzebrock-Clarholz:15\nSteinhagen:15\nHalle (Westf.):20\nRietberg:16\nSchloß Holte-Stukenbrock:18\nVersmold:22\nWerther:22\nBorgholzhausen:24\nLangenberg:22\nBielefeld:20\nOelde:25\nHerford:35\nBeckum:35\nPaderborn:45"];
 
 function gszLeadsReady(PDO $pdo):bool {try{return (bool)$pdo->query("SELECT COUNT(*) FROM app_migrations WHERE version='420_anfragen'")->fetchColumn();}catch(Throwable $e){return false;}}
@@ -103,7 +103,7 @@ function gszLeadToTask(PDO $pdo,int $admin,int $id):int {
 }
 
 /* ---------- Website-Formular per Mail ---------- */
-const GSZ_FORM_LABELS=['Anfrageart'=>'service','Leistung'=>'service','Zielgruppe'=>'','Standortseite'=>'','Objektart'=>'object_type','Bereich'=>'','Unternehmen / Verwaltung'=>'company','Name'=>'name','Telefon'=>'phone','E-Mail'=>'email','PLZ / Ort'=>'place','Nachricht'=>'message','Quellseite'=>'source_page','Seiten-URL'=>''];
+const GSZ_FORM_LABELS=['Anfrageart'=>'service','Leistung'=>'service','Zielgruppe'=>'','Standortseite'=>'','Objektart'=>'object_type','Bereich'=>'area','Unternehmen / Verwaltung'=>'company','Name'=>'name','Telefon'=>'phone','E-Mail'=>'email','PLZ / Ort'=>'place','Nachricht'=>'message','Quellseite'=>'source_page','Seiten-URL'=>''];
 /** Zerlegt den Text einer Formular-Mail („Name: …“ je Zeile, Nachricht ggf. mehrzeilig). */
 function gszParseFormMail(string $body):?array {
  $body=str_replace(["\r\n","\r"],"\n",$body);if(!str_contains($body,'Neue Anfrage über gebaeudeservice-zentrum.de'))return null;
@@ -117,9 +117,10 @@ function gszParseFormMail(string $body):?array {
 /** Übernimmt neue Formular-Mails als Anfragen (einmalig je Mail). Rückgabe: Anzahl neuer Anfragen. */
 function gszLeadsFromMail(PDO $pdo,int $limit=200):int {
  if(!gszLeadsReady($pdo))return 0;
- $q=$pdo->query("SELECT m.id,m.body FROM mail_messages m LEFT JOIN leads l ON l.mail_message_id=m.id WHERE l.id IS NULL AND m.subject LIKE 'Neue Website-Anfrage%' ORDER BY m.id DESC LIMIT ".max(1,min(500,$limit)));$n=0;
+ $team=false;try{require_once __DIR__.'/team.php';$team=gszTeamReady($pdo);}catch(Throwable $e){}
+ $q=$pdo->query("SELECT m.id,m.body FROM mail_messages m LEFT JOIN leads l ON l.mail_message_id=m.id".($team?' LEFT JOIN applicants ap ON ap.mail_message_id=m.id':'')." WHERE l.id IS NULL".($team?' AND ap.id IS NULL':'')." AND m.subject LIKE 'Neue Website-Anfrage%' ORDER BY m.id DESC LIMIT ".max(1,min(500,$limit)));$n=0;
  $ins=$pdo->prepare("INSERT IGNORE INTO leads(source,service,object_type,name,company,phone,email,place,message,source_page,mail_message_id) VALUES('website',?,?,?,?,?,?,?,?,?,?)");
- foreach($q->fetchAll(PDO::FETCH_ASSOC) as $m){$f=gszParseFormMail((string)$m['body']);if(!$f)continue;
+ foreach($q->fetchAll(PDO::FETCH_ASSOC) as $m){$f=gszParseFormMail((string)$m['body']);if(!$f)continue;if($team&&($f['service']??'')==='Karriere'){gszApplicantFromForm($pdo,$f,(int)$m['id']);continue;}
   $ins->execute([mb_substr($f['service']??'',0,120),mb_substr($f['object_type']??'',0,120),mb_substr($f['name']??'',0,190),mb_substr($f['company']??'',0,190),mb_substr($f['phone']??'',0,80),mb_substr($f['email']??'',0,190),mb_substr($f['place']??'',0,190),mb_substr($f['message']??'',0,5000),mb_substr($f['source_page']??'',0,255),$m['id']]);if($ins->rowCount()){$n++;$lid=(int)$pdo->lastInsertId();try{require_once __DIR__.'/push.php';gszPushNotify($pdo,'leads','lead:'.$lid,'📩 Neue Anfrage'.(($f['service']??'')!==''?': '.$f['service']:''),trim(($f['name']??'').(($f['place']??'')!==''?' · '.$f['place']:''),' ·')?:'Über das Kontaktformular der Website','leads.php#anfrage-'.$lid);}catch(Throwable $e){}}}
  return $n;
 }

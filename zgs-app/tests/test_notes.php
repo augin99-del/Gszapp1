@@ -13,7 +13,7 @@ $p->exec("INSERT INTO admins(email,password_hash) VALUES('owner@example.invalid'
 nt(!gszSchemaCurrent($p),'380 is not current any more');$i=gszSetupInspect($p);nt($i['status']==='upgrade'&&$i['version']===380&&$i['steps']===[390,400,410,420,430,440,450,460,470,480,490,500],'380 offers the steps up to 500');
 $tasksBefore=$p->query('SELECT COUNT(*) FROM tasks')->fetchColumn();
 $after=gszSetupMigrate($p);nt($after['status']==='current'&&$after['version']===500&&gszSchemaCurrent($p),'migrated to 390');
-nt(count($p->query('SHOW TABLES')->fetchAll())===97,'97 tables');nt($p->query('SELECT COUNT(*) FROM tasks')->fetchColumn()===$tasksBefore,'existing data untouched');
+nt(count($p->query('SHOW TABLES')->fetchAll())===103,'103 tables');nt($p->query('SELECT COUNT(*) FROM tasks')->fetchColumn()===$tasksBefore,'existing data untouched');
 gszMigrate390($p);nt(gszSetupInspect($p)['status']==='current','390 repeatable');
 // Objekte (synthetisch)
 $ins=$p->prepare('INSERT INTO properties(name,address) VALUES(?,?)');

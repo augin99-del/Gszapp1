@@ -821,3 +821,20 @@ input:focus,select:focus,textarea:focus{border-color:var(--c-accent);box-shadow:
 .ctl-rate{display:flex;flex-direction:column;align-items:flex-end;gap:4px;white-space:nowrap}.ctl-rate b{font-variant-numeric:tabular-nums}
 .meter.ctl-bad i{background:#c2410c}.meter.ctl-part i{background:#d97706}.meter.ctl-ok i{background:var(--c-accent)}
 .ctl-big{font-size:2rem;font-weight:700;letter-spacing:-.02em;margin:0}.ctl-big small{font-size:var(--fs-sm,14px);font-weight:500;color:var(--c-muted)}
+/* Team (Paket 5) */
+.team-duty{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);padding:var(--s-3) var(--s-4);background:#eef6f1;border:1px solid #cfe5d8;border-radius:var(--r-m);margin:0 0 var(--s-4)}
+.team-pills{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+ol.applicant-steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 var(--s-4)}
+ol.applicant-steps li{margin:0;padding:6px 12px;border-radius:999px;background:var(--c-line);font-size:var(--fs-s);font-weight:600;color:var(--c-muted)}
+ol.applicant-steps li.done{background:#e3f1e8;color:#1f5e1c}ol.applicant-steps li.current{background:var(--c-accent);color:#fff}
+.applicant-actions{display:grid;gap:var(--s-3)}.applicant-actions form{margin:0}
+.ob-list{list-style:none;padding:0;margin:var(--s-3) 0 0;display:grid;gap:6px}.ob-list li{display:flex;align-items:center;gap:var(--s-3)}.ob-list li form{margin:0}
+.ob-list li.done>span{color:var(--c-muted)}
+.ob-toggle{flex:none;width:32px;min-width:32px;height:32px;min-height:32px;padding:0;border:2px solid var(--c-line-2);border-radius:9px;background:#fff;color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.ob-toggle[aria-pressed="true"]{background:var(--c-accent);border-color:var(--c-accent)}
+.redistribute{display:grid;gap:6px;margin:0 0 var(--s-3)}
+.rd-row{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);padding:var(--s-2) 0;border-top:1px solid var(--c-line)}
+.rd-row>span{display:flex;flex-direction:column;min-width:0}.rd-row select{max-width:46%;flex:none}
+.check-list{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4)}.check-list legend{font-weight:600;margin-bottom:6px}
+.inline-del{margin-top:var(--s-2)}
+@media (max-width:560px){.rd-row{flex-direction:column;align-items:stretch}.rd-row select{max-width:none}}

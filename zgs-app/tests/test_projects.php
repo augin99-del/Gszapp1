@@ -12,7 +12,7 @@ $p->exec(file_get_contents(dirname(__DIR__).'/private/fresh_install_v192.sql'));
 foreach([230,240,250,260,270,280,290,300,310,320,330,340,350,360,370] as $v)$p->exec(file_get_contents(dirname(__DIR__).'/private/migration_v'.$v.'.sql'));
 $p->exec("INSERT INTO admins(email,password_hash) VALUES('owner@example.invalid','x')");gszMigrate380($p);require_once dirname(__DIR__).'/private/migrate_390.php';require_once dirname(__DIR__).'/private/migrate_400.php';gszMigrate390($p);gszMigrate400($p);
 $i=gszSetupInspect($p);pj($i['status']==='upgrade'&&$i['version']===400&&$i['steps']===[410,420,430,440,450,460,470,480,490,500],'400 offers the steps up to 500');pj(!gszProjectsReady($p),'not ready before update');
-pj(gszSetupMigrate($p)['version']===500&&gszSchemaCurrent($p)&&gszProjectsReady($p)&&count($p->query('SHOW TABLES')->fetchAll())===97,'migrated to 500, 97 tables');
+pj(gszSetupMigrate($p)['version']===500&&gszSchemaCurrent($p)&&gszProjectsReady($p)&&count($p->query('SHOW TABLES')->fetchAll())===103,'migrated to 510, 103 tables');
 gszMigrate410($p);pj(gszSetupInspect($p)['status']==='current','410 repeatable');
 $p->exec("INSERT INTO estate_buildings(name,address) VALUES('Haus Synthetik','Testweg 4, 00000 Musterstadt')");$b=(int)$p->lastInsertId();
 // Projekt

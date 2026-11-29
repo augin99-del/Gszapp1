@@ -28,14 +28,14 @@ $tz=new DateTimeZone('Europe/Berlin');$today=(new DateTimeImmutable('today',$tz)
 $hm=fn(?string $ts)=>$ts?(new DateTimeImmutable($ts.' UTC'))->setTimezone($tz)->format('H:i'):'';
 $hidden=fn(string $a)=>'<input type="hidden" name="csrf" value="'.e($csrf).'"><input type="hidden" name="action" value="'.e($a).'">';
 header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
-?><!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GSZ Helfer"><title>Helfer · GSZ</title><link rel="stylesheet" href="aussen.css?v=7"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"></head><body>
+?><!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GSZ Helfer"><title>Helfer · GSZ</title><link rel="stylesheet" href="aussen.css?v=8"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"></head><body>
 <header class="pub-head"><span class="pub-logo">GSZ Helfer</span></header><main class="pub">
 <?php foreach(['worker_error'=>'pub-err','worker_notice'=>'pub-ok'] as $k=>$cls)if(!empty($_SESSION[$k])){echo '<p class="pub-card '.$cls.'" role="'.($cls==='pub-err'?'alert':'status').'">'.e($_SESSION[$k]).'</p>';unset($_SESSION[$k]);}
 if(!$wid):?>
 <section class="pub-card"><h1>Anmelden</h1><p class="pub-sub">Deine Aufgaben für heute, Fotos und Zeiten.</p>
 <form method="post"><?=$hidden('login')?><label>Benutzername<input name="login" autocomplete="username" autocapitalize="none" required></label><label>Passwort<input name="password" type="password" autocomplete="current-password" required></label><button>Anmelden</button></form>
 <p class="pub-note">Zugang bekommst du vom Inhaber. Die App speichert nur, wann du Start und Fertig tippst – keinen Standort.</p></section>
-<?php else:$acc=gszWorkerAccount($pdo,$wid);$tasks=gszWorkerTasks($pdo,$wid,$today);$open=count(array_filter($tasks,fn($t)=>!(int)$t['done']));?>
+<?php else:$acc=gszWorkerAccount($pdo,$wid);$tasks=gszWorkerTasks($pdo,$wid,$today);$winfo=[];try{require_once dirname(__DIR__).'/private/team.php';if($tasks&&gszTeamReady($pdo))$winfo=array_column($pdo->query('SELECT id,worker_info FROM properties WHERE id IN('.implode(',',array_map(fn($t)=>(int)$t['property_id'],$tasks)).')')->fetchAll(PDO::FETCH_ASSOC),'worker_info','id');}catch(Throwable $e){}$open=count(array_filter($tasks,fn($t)=>!(int)$t['done']));?>
 <section class="pub-card"><div class="pub-row"><h1>Hallo <?=e(explode(' ',(string)$acc['name'])[0])?></h1><form method="post"><?=$hidden('logout')?><button class="ghost">Abmelden</button></form></div>
 <p class="pub-sub"><?=e(['','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'][(int)date('N')].', '.(new DateTimeImmutable($today))->format('d.m.Y'))?> · <?=$open===0?'alles erledigt':($open===1?'1 Aufgabe offen':$open.' Aufgaben offen')?></p></section>
 <?php if(!$tasks):?><section class="pub-card"><p>Für heute ist dir nichts zugeteilt.</p></section><?php endif;
@@ -44,6 +44,7 @@ foreach($tasks as $t):$l=$t['log'];$running=$l&&!$l['ended_at'];$cnt=['before'=>
 <p class="pub-note"><?=e($t['property_name'])?><?=$t['due_date']<$today?' · von '.e((new DateTimeImmutable($t['due_date']))->format('d.m.')):''?><?=$t['start_time']?' · '.e(substr((string)$t['start_time'],0,5)).' Uhr':''?></p>
 <?php if($t['address']):?><p><a href="https://maps.apple.com/?q=<?=e(rawurlencode((string)$t['address']))?>" rel="noopener"><?=e($t['address'])?></a></p><?php endif?>
 <?php if(trim((string)$t['notes'])!==''):?><p><?=nl2br(e($t['notes']))?></p><?php endif?>
+<?php if(trim((string)($winfo[$t['property_id']]??''))!==''):?><details class="wk-info" open><summary>Für dich: Zugang &amp; Besonderheiten</summary><p><?=nl2br(e($winfo[$t['property_id']]))?></p></details><?php endif?>
 <?php if(trim((string)$t['property_notes'])!==''):?><details><summary>Hinweise zum Objekt</summary><p><?=nl2br(e($t['property_notes']))?></p></details><?php endif?>
 <?php if((int)$t['done']):?><p class="pub-note">✓ Erledigt<?=$l&&$l['ended_at']?' um '.e($hm($l['ended_at'])).($l['duration_minutes']?' · '.(int)$l['duration_minutes'].' Min.':'').' · '.count($l['photos']).' Foto(s)':''?></p>
 <?php elseif(!$running):?><form method="post" class="pub-actions"><?=$hidden('start')?><input type="hidden" name="task" value="<?=(int)$t['id']?>"><button>Start</button></form>

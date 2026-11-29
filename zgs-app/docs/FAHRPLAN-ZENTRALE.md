@@ -71,7 +71,7 @@ und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt
 
 *Umsetzung:* Seite „Steuerung“ (Kennzahlen mit Vorjahr, Rentabilität 3 Monate, Kapazität 4 Wochen, Preis-Rechner), Reaktionszeit im Monatsbericht-PDF, Hinweis auf „Heute“ (1.–7.) bei Objekten unter Untergrenze. Annahmen (Untergrenze €/h, Fahrzeit je Einsatztag 15 Min., Standarddauer 30 Min., 40 Wochenstunden) sind einstellbar.
 
-## Paket 5 – Team (Schema 520) · *Betrieb ohne Inhaber*
+## Paket 5 – Team (Schema 510) · *Betrieb ohne Inhaber* · ✅ geliefert 29.11.2026
 
 | Baustein | Inhalt |
 |---|---|
@@ -84,7 +84,9 @@ und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt
 
 **Fertig, wenn:** ein Helfer eine Woche ausfällt und alle seine Termine mit zwei Klicks umverteilt sind.
 
-## Paket 6 – Vertrieb (Schema 530) · *systematisch Hausverwaltungen gewinnen*
+*Umsetzung:* Seite „Team“ (Übersicht, Bewerbungen, Abwesenheit, Bereitschaft), Mitarbeiter-Akte, Bewerbung mit Probetag im Kalender und Mail-Entwürfen; Website-Karriereformular landet als Bewerbung (keine Website-Änderung nötig). Abgesagte Bewerbungen werden nach 6 Monaten gelöscht. Push an Diensthabende nicht möglich (Push nur an Inhaber-Geräte) – stattdessen „Einsatz per WhatsApp weitergeben“ auf der Türöffnung.
+
+## Paket 6 – Vertrieb (Schema 520) · *systematisch Hausverwaltungen gewinnen*
 
 | Baustein | Inhalt |
 |---|---|
@@ -95,7 +97,7 @@ und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt
 
 **Fertig, wenn:** jede Woche auf „Heute“ steht, welche 2–3 Hausverwaltungen dran sind, und die Preisanpassung für alle Verträge mit einem Durchgang erledigt ist.
 
-## Paket 7 – Firma & Risiko (Schema 540)
+## Paket 7 – Firma & Risiko (Schema 530)
 
 | Baustein | Inhalt |
 |---|---|
@@ -118,7 +120,7 @@ und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt
 - ~~Paket 1~~: entschieden – Winterdienst muss **bis 06:00 Uhr** erledigt sein (einstellbar), Einsätze werden für 04:30 eingeplant; Helfer-App vorhanden, Inhaber trägt eigene Einsätze von Hand ein.
 - ~~Paket 2~~: Annahme bis zur Entscheidung des Inhabers – 1,00 €/km über 15 km, auf 5 € gerundet; in der Zentrale einstellbar. Entfernungstabelle sind Richtwerte zum Prüfen.
 - ~~Paket 3~~: Hersteller **BKS** (Standard, je Anlage änderbar). Bestellweg des Herstellers nicht behauptet – Bestellschein mit Anlagen-Nr., Berechtigung, Maßen für den Fachhandel.
-- **Paket 5:** Grundsatz: Inhaber wird Unternehmer mit Team (Bereitschaft, Objektleitung, Büro).
+- ~~Paket 5~~: Grundsatz Inhaber wird Unternehmer mit Team – umgesetzt; Unterweisungsfristen (jährlich, Ersthelfer 2 Jahre) mit Fachkraft für Arbeitssicherheit abgleichen.
 - **Paket 8:** Woher holt die Zentrale Updates (z. B. GitHub-Release mit Signatur)?
 
 ## Reihenfolge und Takt

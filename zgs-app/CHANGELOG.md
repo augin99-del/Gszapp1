@@ -6,6 +6,15 @@
 
 
 
+## 29.11.2026 – Paket 5 Team (Schema 510)
+- Neue Seite „Team“ (Bereiche → Team): Übersicht aller Mitarbeiter mit Einarbeitung, Unterweisungs-Stand, Abwesenheit und wer gerade Bereitschaft hat.
+- Bewerbungen: Das Karriere-Formular der Website landet automatisch als Bewerbung (nicht mehr als Anfrage; bisherige Karriere-Anfragen werden beim Update übernommen). Status neu → kontaktiert (Wiedervorlage) → Probetag (Termin im Kalender, Einladung als Mail-Entwurf) → eingestellt (legt Mitarbeiter/Subunternehmer an) oder abgesagt (Absage-Entwurf, Löschung nach 6 Monaten).
+- Mitarbeiter-Akte: Einarbeitungsliste (10 Punkte), Objekt-Einweisungen, Unterweisungen mit Wiederholung (Pflicht: Arbeitsschutz, Reinigungsmittel; weitere freiwillig), Unterschriftenliste als PDF, Stundenzettel je Monat als PDF.
+- Objektseite: „Für Helfer: Zugang & Besonderheiten“ – erscheint in der Helfer-App bei jedem Termin.
+- Abwesenheit (Urlaub/Krank): betroffene Termine mit Vorschlag (wer kennt das Objekt, wer hat am wenigsten verplant) – „Alle umverteilen“ mit einem Klick.
+- Bereitschaftsplan: Dienste eintragen, Lücken außerhalb der Bürozeit werden auf „Heute“ gemeldet, Türöffnung zeigt „Einsatz per WhatsApp weitergeben“ an den Diensthabenden.
+- „Heute“: neue Bewerbungen, Rückrufe, Probetage, Abwesenheiten mit offenen Terminen, fällige Unterweisungen, Bereitschaftslücken.
+
 ## 29.11.2026 – Paket 4 Steuerung (keine Datenbank-Änderung, Schema bleibt 500)
 - Neue Seite „Steuerung“ (Bereiche → Steuerung, Suche „Rentabilität“, Mehr).
 - Kennzahlen je Monat mit Vorjahr: wiederkehrender Monatsumsatz aus aktiven Verträgen, Kunden, neue Verträge/Kündigungen, Angebotsquote, erfasste Stunden, erledigte Termine, Schlüsseldienst-Umsatz (abgeschlossene Einsätze), neue Anfragen, Reaktionszeit.

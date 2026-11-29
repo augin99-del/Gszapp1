@@ -6,7 +6,7 @@ require dirname(__DIR__).'/private/install_core.php';require_once dirname(__DIR_
 $dsn=getenv('GSZ_TEST_DSN')?:'';if(!preg_match('/^mysql:unix_socket=[^;]+;dbname=gsz_test_control_[a-z0-9_]+$/D',$dsn))throw new RuntimeException('Empty local test DB required.');
 $p=new PDO($dsn,'root','',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);if($p->query('SHOW TABLES')->fetchAll())throw new RuntimeException('Empty DB required.');
 $n=0;function ct(bool $v,string $s):void{global $n;$n++;if(!$v)throw new RuntimeException($s);}
-$r=gszInstallFresh($p);ct($r['schema']==='500'&&$r['tables']===97,'fresh install 500');
+$r=gszInstallFresh($p);ct($r['schema']==='510'&&$r['tables']===103,'fresh install 500');
 $p->exec("INSERT INTO admins(email,password_hash) VALUES('owner@example.invalid','x')");$a=(int)$p->lastInsertId();
 $p->exec("INSERT INTO customers(name) VALUES('HV Alpha GmbH'),('HV Beta')");
 $p->exec("INSERT INTO properties(customer_id,name,address) VALUES(1,'Haus A','A-Str. 1'),(1,'Haus B','B-Str. 2'),(2,'Haus C','C-Str. 3')");
