@@ -54,7 +54,7 @@ function gszProspectLog(PDO $pdo,int $admin,int $id,string $kind,string $text,?s
  $pdo->beginTransaction();try{
   $pdo->prepare('INSERT INTO prospect_events(prospect_id,kind,text) VALUES(?,?,?)')->execute([$id,$kind,$text]);
   if($new!==$p['status'])$pdo->prepare("INSERT INTO prospect_events(prospect_id,kind,text) VALUES(?,'status',?)")->execute([$id,GSZ_PROSPECT_STATUS[$p['status']][0].' → '.GSZ_PROSPECT_STATUS[$new][0]]);
-  $keep=$kind==='notiz'&&$next===null&&!in_array($new,['kunde','kein_interesse'],true);$lc=$kind!=='notiz'?',last_contact_on=CURDATE()':'';
+  $keep=$kind==='notiz'&&$next===null&&!in_array($new,['kunde','kein_interesse'],true);$lc=$kind!=='notiz'?',last_contact_on='.$pdo->quote(gszSalesToday()->format('Y-m-d')).'':'';
   if($keep)$pdo->prepare('UPDATE prospects SET status=?'.$lc.',row_version=row_version+1 WHERE id=?')->execute([$new,$id]);else $pdo->prepare('UPDATE prospects SET status=?,next_on=?'.$lc.',row_version=row_version+1 WHERE id=?')->execute([$new,$next,$id]);
   if($text==='')$pdo->prepare("DELETE FROM prospect_events WHERE prospect_id=? AND kind='notiz' AND text='' ")->execute([$id]);
   gszAudit($pdo,$admin,'prospect_logged',['id'=>$id,'kind'=>$kind,'status'=>$new]);$pdo->commit();
@@ -148,10 +148,10 @@ function gszPriceDrafts(PDO $pdo,int $admin,int $runId):array {
  require_once __DIR__.'/offers.php';$run=gszPriceRun($pdo,$runId);if(!$run||$run['applied_at'])throw new RuntimeException('Lauf nicht offen.');$n=0;$no=0;$eff=(new DateTimeImmutable($run['effective_on']))->format('d.m.Y');
  foreach($run['items'] as $it){if((int)$it['skipped']||$it['draft_id'])continue;$to=(string)$it['cust_email'];if($to===''||!filter_var($to,FILTER_VALIDATE_EMAIL)){$no++;continue;}
   $d=gszDocMailDraft($pdo,$to,'Anpassung der Vergütung zum '.$eff.' – '.$it['object_name'],"Sehr geehrte Damen und Herren,\n\nim Anhang erhalten Sie unser Schreiben zur Anpassung der Vergütung zum ".$eff." für das Objekt ".$it['object_name'].".\n\nMit freundlichen Grüßen\n".gszSetting($pdo,'company'),'Preisanpassung-'.$run['effective_on'].'-'.(int)$it['contract_id'].'.pdf',gszPriceLetterPdf($pdo,$run,[$it]));
-  $pdo->prepare('UPDATE price_changes SET draft_id=?,sent_on=CURDATE() WHERE id=?')->execute([$d,$it['id']]);$n++;}
+  $pdo->prepare('UPDATE price_changes SET draft_id=?,sent_on='.$pdo->quote(gszSalesToday()->format('Y-m-d')).' WHERE id=?')->execute([$d,$it['id']]);$n++;}
  gszAudit($pdo,$admin,'price_drafts',['run'=>$runId,'drafts'=>$n]);return ['drafts'=>$n,'without_email'=>$no];
 }
-function gszPriceMarkSent(PDO $pdo,int $admin,int $changeId):void {$pdo->prepare('UPDATE price_changes SET sent_on=CURDATE() WHERE id=? AND sent_on IS NULL')->execute([$changeId]);gszAudit($pdo,$admin,'price_letter_sent',['id'=>$changeId]);}
+function gszPriceMarkSent(PDO $pdo,int $admin,int $changeId):void {$pdo->prepare('UPDATE price_changes SET sent_on='.$pdo->quote(gszSalesToday()->format('Y-m-d')).' WHERE id=? AND sent_on IS NULL')->execute([$changeId]);gszAudit($pdo,$admin,'price_letter_sent',['id'=>$changeId]);}
 /** Am Stichtag: neue Preise in die Verträge (nur angekündigte, nicht übersprungene). Läuft über den Wecker. */
 function gszPriceApply(PDO $pdo,?DateTimeImmutable $today=null):int {
  if(!gszSalesReady($pdo))return 0;$today??=gszSalesToday();$n=0;
@@ -173,7 +173,7 @@ function gszReferralAdd(PDO $pdo,int $admin,array $in):int {
  $pdo->prepare('INSERT INTO referrals(referrer_name,referrer_phone,referrer_customer_id,referred_name,lead_id,note) VALUES(?,?,?,?,?,?)')->execute([$name,gszLText($in['referrer_phone']??($c['phone']??''),80),$cust?:null,$referred,$lead,gszLText($in['note']??'',500)]);
  $id=(int)$pdo->lastInsertId();gszAudit($pdo,$admin,'referral_added',['id'=>$id]);return $id;
 }
-function gszReferralThank(PDO $pdo,int $admin,int $id,string $kind):void {$pdo->prepare('UPDATE referrals SET thanked_on=CURDATE(),thanks_kind=? WHERE id=?')->execute([gszLText($kind,60)?:'Danke gesagt',$id]);gszAudit($pdo,$admin,'referral_thanked',['id'=>$id]);}
+function gszReferralThank(PDO $pdo,int $admin,int $id,string $kind):void {$pdo->prepare('UPDATE referrals SET thanked_on='.$pdo->quote(gszSalesToday()->format('Y-m-d')).',thanks_kind=? WHERE id=?')->execute([gszLText($kind,60)?:'Danke gesagt',$id]);gszAudit($pdo,$admin,'referral_thanked',['id'=>$id]);}
 function gszReferralDelete(PDO $pdo,int $admin,int $id):void {$pdo->prepare('DELETE FROM referrals WHERE id=?')->execute([$id]);gszAudit($pdo,$admin,'referral_deleted',['id'=>$id]);}
 function gszReferrals(PDO $pdo):array {return $pdo->query('SELECT r.*,l.status lead_status FROM referrals r LEFT JOIN leads l ON l.id=r.lead_id ORDER BY r.thanked_on IS NOT NULL,r.created_at DESC LIMIT 300')->fetchAll(PDO::FETCH_ASSOC);}
 /** Anfragen „über Empfehlung“, bei denen noch nicht steht, wer empfohlen hat. */

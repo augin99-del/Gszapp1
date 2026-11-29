@@ -44,8 +44,8 @@ function gszDeadlineSave(PDO $pdo,int $admin,array $in,?int $id=null):int {
 function gszDeadlineDone(PDO $pdo,int $admin,int $id,?string $nextDue=null):?string {
  $d=gszDeadline($pdo,$id);$next=$nextDue!==null&&trim($nextDue)!==''?gszCoDate($nextDue,'Nächste Fälligkeit'):null;
  if($next===null&&(int)$d['repeat_months']>0){$n=new DateTimeImmutable($d['due_on']);$t=gszCoToday();do{$n=$n->modify('+'.(int)$d['repeat_months'].' months');}while($n<$t);$next=$n->format('Y-m-d');}
- if($next!==null)$pdo->prepare('UPDATE company_deadlines SET due_on=?,last_done_on=CURDATE(),row_version=row_version+1 WHERE id=?')->execute([$next,$id]);
- else $pdo->prepare('UPDATE company_deadlines SET active=0,last_done_on=CURDATE(),row_version=row_version+1 WHERE id=?')->execute([$id]);
+ if($next!==null)$pdo->prepare('UPDATE company_deadlines SET due_on=?,last_done_on='.$pdo->quote(gszCoToday()->format('Y-m-d')).',row_version=row_version+1 WHERE id=?')->execute([$next,$id]);
+ else $pdo->prepare('UPDATE company_deadlines SET active=0,last_done_on='.$pdo->quote(gszCoToday()->format('Y-m-d')).',row_version=row_version+1 WHERE id=?')->execute([$id]);
  gszAudit($pdo,$admin,'deadline_done',['id'=>$id,'next'=>$next]);return $next;
 }
 function gszDeadlineDelete(PDO $pdo,int $admin,int $id):void {$d=gszDeadline($pdo,$id);if($d['file_stored'])@unlink(gszDlFileDir().'/'.basename($d['file_stored']));$pdo->prepare('DELETE FROM company_deadlines WHERE id=?')->execute([$id]);gszAudit($pdo,$admin,'deadline_deleted',['id'=>$id]);}
@@ -79,7 +79,7 @@ function gszDpaCustomers(PDO $pdo):array {
 function gszDpaMark(PDO $pdo,int $admin,int $customer,string $what):void {
  if(!in_array($what,['sent','signed','reset'],true))throw new InvalidArgumentException('Unbekannt.');$q=$pdo->prepare('SELECT id FROM customers WHERE id=?');$q->execute([$customer]);if(!$q->fetchColumn())throw new RuntimeException('Kunde nicht gefunden.');
  if($what==='reset')$pdo->prepare('DELETE FROM customer_dpa WHERE customer_id=?')->execute([$customer]);
- else $pdo->prepare('INSERT INTO customer_dpa(customer_id,'.($what==='sent'?'sent_on':'signed_on').') VALUES(?,CURDATE()) ON DUPLICATE KEY UPDATE '.($what==='sent'?'sent_on':'signed_on').'=CURDATE()')->execute([$customer]);
+ else $pdo->prepare('INSERT INTO customer_dpa(customer_id,'.($what==='sent'?'sent_on':'signed_on').') VALUES(?,'.$pdo->quote(gszCoToday()->format('Y-m-d')).') ON DUPLICATE KEY UPDATE '.($what==='sent'?'sent_on':'signed_on').'='.$pdo->quote(gszCoToday()->format('Y-m-d')).'')->execute([$customer]);
  gszAudit($pdo,$admin,'dpa_'.$what,['customer'=>$customer]);
 }
 /** Technische und organisatorische Maßnahmen: was die Zentrale tatsächlich tut (Standard) – eigener Text in den Einstellungen ersetzt ihn. */

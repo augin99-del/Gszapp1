@@ -34,7 +34,7 @@ try{const c=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,heig
  // Inhaber: Meldung, Streuprotokoll, Leistungsnachweis
  await p.goto(base+'/meldungen.php');ok((await p.textContent('main')).includes('Licht im Flur defekt')&&(await p.textContent('main')).includes('Helfer: Max Helfer'),'defect in Meldungen');
  await p.goto(base+'/streuprotokoll.php?objekt='+pid);let main=await p.textContent('main');ok(main.includes('aus der Helfer-App')&&main.includes('Gehweg vorne')&&main.includes('Max Helfer'),'protocol lists worker entry');
- const nf=p.locator('#neu form');await p.locator('#neu summary').click().catch(()=>{});await nf.locator('[name=property_id]').selectOption(String(pid));await nf.locator('[name=from]').fill('04:45');await nf.locator('[name=to]').fill('05:30');await nf.getByRole('button',{name:'Eintragen'}).click();
+ const nf=p.locator('#neu form');await p.locator('#neu summary').click().catch(()=>{});await nf.locator('[name=property_id]').selectOption(String(pid));await nf.locator('[name=day]').fill(new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(new Date(Date.now()-864e5)));await nf.locator('[name=from]').fill('04:45');await nf.locator('[name=to]').fill('05:30');await nf.getByRole('button',{name:'Eintragen'}).click();
  main=await p.textContent('main');ok(main.includes('Einsatz protokolliert')&&main.includes('von Hand'),'manual entry');
  const pdf=await c.request.get(base+'/streuprotokoll.php?objekt='+pid+'&pdf=1');ok(pdf.status()===200&&(await pdf.body()).subarray(0,4).toString()==='%PDF','winter pdf');
  if(shots)await p.screenshot({path:shots+'/streuprotokoll.png',fullPage:true});
