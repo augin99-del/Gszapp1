@@ -5,6 +5,13 @@
 
 
 
+
+## 29.11.2026 – Paket 3 Schließanlagen & Mieterwechsel (Schema 500)
+- Je Objekt eine Schließanlage (Standard BKS): Anlagen-Nr., wo die Sicherungskarte liegt, Zylinder mit Maßen A/I, Schlüsselgruppen, Schließplan zum Ankreuzen, Schließplan als PDF.
+- Nachbestellung nur mit Auftraggeber und geprüfter Sicherungskarte: Bestellschein (PDF) für den Fachhandel, Status bestellt → geliefert → übergeben (Schlüsselanzahl wird erhöht), Hinweise auf „Heute“.
+- Mieterwechsel-Paket: Angebot an die Hausverwaltung (Endreinigung, Zylindertausch, Übergabe – Festpreise einstellbar) + Aufgaben am Termin + Übergabeprotokoll (PDF).
+- Angebote: Vorlage „Rundum-Paket für Hausverwaltung“.
+
 ## 29.11.2026 – Paket 2 Türöffnung (Schema 490) + Website-Check
 - Türöffnung in 3 Schritten auf dem Handy: Preis am Telefon (Tarif nach Uhrzeit, Wochenende, NRW-Feiertag; Anfahrt außerhalb 15 km), vor Ort Berechtigung + Preis mit Unterschrift VOR Arbeitsbeginn, Abschluss mit Quittung (PDF-Link 90 Tage), WhatsApp mit Quittung und Bewertungsbitte, Mail-Entwurf.
 - Nachfassen „Sicherheits-Check“ nach 7 Tagen nur mit ausdrücklicher Einwilligung; Hinweis bei nicht abgeschlossenen Einsätzen.

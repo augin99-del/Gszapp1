@@ -803,3 +803,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--c-accent);box-shadow:
 .sign-box{margin:var(--s-3) 0}.sign-box canvas{display:block;width:100%;max-width:600px;height:auto;aspect-ratio:600/220;border:2px dashed var(--c-line-2);border-radius:var(--r-m);background:#fff;touch-action:none}
 .sign-box .muted{margin:0 0 6px;font-size:var(--fs-s)}.sign-box button{margin-top:6px}
 .tuer-done h2{color:#1f5e1c}
+/* ── Schließanlagen (500) ── */
+.plan-wrap{overflow-x:auto;margin:0 0 var(--s-3)}.plan{width:auto!important;border-collapse:separate;border-spacing:2px;font-size:var(--fs-xs)}
+.plan th{padding:6px;text-align:center;font-weight:650;color:var(--c-ink-2);white-space:nowrap}.plan th small{display:block;font-weight:500;color:var(--c-muted)}
+.plan tbody th{text-align:left;position:sticky;left:0;background:#fff}.plan td{text-align:center;background:var(--c-bg);border-radius:6px;width:44px;height:40px}
+.plan td input{width:22px;height:22px}
+.order-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px var(--s-3)}.order-grid label{font-size:var(--fs-s)}
+.order-row{flex-wrap:wrap}.order-row .proof-act input{max-width:140px;min-height:36px}

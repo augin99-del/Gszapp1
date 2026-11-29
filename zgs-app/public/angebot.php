@@ -6,7 +6,7 @@ require_once dirname(__DIR__).'/private/ui.php';require_once dirname(__DIR__).'/
 if(!gszOffersReady($pdo)){gszPageStart('Angebote');echo '<div class="empty"><strong>Update nötig.</strong>Angebote gibt es ab Stand 460 – bitte unter Einstellungen → Update aktualisieren.</div>';gszPageEnd();exit;}
 if($_SERVER['REQUEST_METHOD']==='POST'){checkCsrf();$a=(string)($_POST['action']??'');$id=(int)($_POST['id']??0);$go='angebot.php?id='.$id;
  try{
-  if($a==='create'){$id=gszOfferCreate($pdo,$admin,(int)($_POST['lead_id']??0)?:null,(int)($_POST['property_id']??0)?:null);$go='angebot.php?id='.$id;}
+  if($a==='create'){if(($_POST['template']??'')==='rundum'){require_once dirname(__DIR__).'/private/lock_systems.php';$id=gszOfferRundum($pdo,$admin,(int)($_POST['property_id']??0)?:null);$_SESSION['app_notice']='Rundum-Paket angelegt – Kunde und Preise eintragen, Unpassendes löschen.';}else $id=gszOfferCreate($pdo,$admin,(int)($_POST['lead_id']??0)?:null,(int)($_POST['property_id']??0)?:null);$go='angebot.php?id='.$id;}
   elseif($a==='save'){gszOfferSave($pdo,$admin,$id,$_POST);$_SESSION['app_notice']='Angebot gespeichert.';}
   elseif($a==='mail'){$o=gszOfferGet($pdo,$id)?:throw new RuntimeException('Angebot nicht gefunden.');if($p=gszOfferProblems($o))throw new RuntimeException('Es fehlt noch: '.implode(', ',$p).'.');
    $d=gszDocMailDraft($pdo,(string)$o['client_email'],'Ihr Angebot '.gszOfferNo($o).' – '.gszSetting($pdo,'company'),gszOfferMailText($pdo,$o),gszOfferFileName($o),gszOfferPdf($pdo,$o));gszAudit($pdo,$admin,'offer_mail_draft',['offer'=>$id,'draft'=>$d]);

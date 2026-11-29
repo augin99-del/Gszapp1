@@ -429,6 +429,20 @@ return array (
       18 => 'updated_at',
       19 => 'row_version',
     ),
+    'lock_cylinders' => 
+    array (
+      0 => 'id',
+      1 => 'system_id',
+      2 => 'pos_no',
+      3 => 'door',
+      4 => 'unit_label',
+      5 => 'cyl_type',
+      6 => 'size_a',
+      7 => 'size_i',
+      8 => 'notes',
+      9 => 'active',
+      10 => 'sort_order',
+    ),
     'lock_jobs' => 
     array (
       0 => 'id',
@@ -463,6 +477,54 @@ return array (
       29 => 'followup_consent',
       30 => 'followup_on',
       31 => 'followup_done',
+    ),
+    'lock_keys' => 
+    array (
+      0 => 'id',
+      1 => 'system_id',
+      2 => 'key_no',
+      3 => 'label',
+      4 => 'quantity',
+      5 => 'notes',
+      6 => 'active',
+      7 => 'sort_order',
+    ),
+    'lock_key_access' => 
+    array (
+      0 => 'key_id',
+      1 => 'cylinder_id',
+    ),
+    'lock_orders' => 
+    array (
+      0 => 'id',
+      1 => 'system_id',
+      2 => 'reason',
+      3 => 'items_json',
+      4 => 'status',
+      5 => 'ordered_by',
+      6 => 'order_ref',
+      7 => 'card_checked',
+      8 => 'dealer',
+      9 => 'ordered_on',
+      10 => 'delivered_on',
+      11 => 'handed_on',
+      12 => 'handed_to',
+      13 => 'offer_id',
+      14 => 'note',
+      15 => 'created_at',
+    ),
+    'lock_systems' => 
+    array (
+      0 => 'id',
+      1 => 'property_id',
+      2 => 'manufacturer',
+      3 => 'system_name',
+      4 => 'system_no',
+      5 => 'card_holder',
+      6 => 'card_note',
+      7 => 'notes',
+      8 => 'row_version',
+      9 => 'created_at',
     ),
     'mail_attachments' => 
     array (
@@ -1275,5 +1337,6 @@ return array (
     27 => '470_abrechnung',
     28 => '480_nachweis',
     29 => '490_tueroeffnung',
+    30 => '500_schliessanlagen',
   ),
 );

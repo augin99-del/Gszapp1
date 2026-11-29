@@ -7,7 +7,7 @@ $dsn=getenv('GSZ_TEST_DSN')?:'';if(!preg_match('/^mysql:unix_socket=[^;]+;dbname
 $p=new PDO($dsn,'root','',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);if($p->query('SHOW TABLES')->fetchAll())throw new RuntimeException('Empty DB required.');
 $n=0;function lf(bool $v,string $s):void{global $n;$n++;if(!$v)throw new RuntimeException($s);}
 function lfBad(callable $f,string $s):void{try{$f();lf(false,$s);}catch(RuntimeException|InvalidArgumentException $e){lf(true,$s);}}
-$r=gszInstallFresh($p);lf($r['schema']==='490'&&$r['tables']===92&&gszLockFlowReady($p)&&gszSchemaCurrent($p),'fresh install 490');
+$r=gszInstallFresh($p);lf($r['schema']==='500'&&$r['tables']===97&&gszLockFlowReady($p)&&gszSchemaCurrent($p),'fresh install 490');
 $p->exec("INSERT INTO admins(email,password_hash) VALUES('owner@example.invalid','x')");$a=(int)$p->lastInsertId();$tz=gszLockTz();$at=fn(string $s)=>new DateTimeImmutable($s,$tz);
 // Feiertage NRW
 $h=gszNrwHolidays(2026);lf(($h['2026-04-03']??'')==='Karfreitag'&&($h['2026-04-06']??'')==='Ostermontag'&&($h['2026-05-14']??'')==='Christi Himmelfahrt'&&($h['2026-05-25']??'')==='Pfingstmontag'&&($h['2026-06-04']??'')==='Fronleichnam'&&count($h)===11,'NRW holidays 2026');

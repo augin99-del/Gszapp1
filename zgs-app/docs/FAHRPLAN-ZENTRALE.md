@@ -47,7 +47,7 @@ und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt
 
 **Fertig, wenn:** ein kompletter Einsatz vom Anruf bis zur Quittung auf dem iPhone in unter einer Minute Tipparbeit läuft.
 
-## Paket 3 – Schließanlagen & Mieterwechsel (Schema 500) · *Alleinstellungsmerkmal*
+## Paket 3 – Schließanlagen & Mieterwechsel (Schema 500) · *Alleinstellungsmerkmal* · ✅ geliefert 29.11.2026
 
 | Baustein | Inhalt |
 |---|---|
@@ -115,7 +115,7 @@ und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt
 
 - ~~Paket 1~~: entschieden – Winterdienst muss **bis 06:00 Uhr** erledigt sein (einstellbar), Einsätze werden für 04:30 eingeplant; Helfer-App vorhanden, Inhaber trägt eigene Einsätze von Hand ein.
 - ~~Paket 2~~: Annahme bis zur Entscheidung des Inhabers – 1,00 €/km über 15 km, auf 5 € gerundet; in der Zentrale einstellbar. Entfernungstabelle sind Richtwerte zum Prüfen.
-- **Paket 3:** Mit welchen Schließanlagen-Herstellern wird gearbeitet (für Nachbestellformulare)?
+- ~~Paket 3~~: Hersteller **BKS** (Standard, je Anlage änderbar). Bestellweg des Herstellers nicht behauptet – Bestellschein mit Anlagen-Nr., Berechtigung, Maßen für den Fachhandel.
 - **Paket 5:** Grundsatz: Inhaber wird Unternehmer mit Team (Bereitschaft, Objektleitung, Büro).
 - **Paket 8:** Woher holt die Zentrale Updates (z. B. GitHub-Release mit Signatur)?
 
