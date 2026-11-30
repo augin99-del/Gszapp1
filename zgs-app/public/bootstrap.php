@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 require_once dirname(__DIR__).'/private/http_security.php';
+// Statt weißer Seite: schwere PHP-Fehler (z. B. unvollständig hochgeladene Dateien) als kurze Meldung zeigen – nur Dateiname und Zeile, keine Inhalte.
+register_shutdown_function(static function():void{$x=error_get_last();if(!$x||!($x['type']&(E_ERROR|E_PARSE|E_CORE_ERROR|E_COMPILE_ERROR)))return;if(!headers_sent())http_response_code(500);$w=basename((string)$x['file']).':'.(int)$x['line'];$k=str_contains((string)$x['message'],'undefined function')||str_contains((string)$x['message'],'Failed opening')||str_contains((string)$x['message'],'redeclare')||str_contains((string)$x['message'],'not found');echo '<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GSZ-Zentrale: Fehler</title><div style="font:16px/1.5 system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 16px"><h1 style="font-size:22px">Die Seite konnte nicht geladen werden</h1><p>'.($k?'Wahrscheinlich sind die Programmdateien nicht vollständig hochgeladen. Bitte warten, bis Cyberduck fertig ist, und das komplette Paket (private und public) erneut hochladen.':'Ein interner Fehler ist aufgetreten.').'</p><p style="color:#666">Diagnose: GSZ_FATAL · '.htmlspecialchars($w,ENT_QUOTES,'UTF-8').'</p></div></html>';});
 require_once dirname(__DIR__).'/private/config_loader.php';
 try {
  $config=gszLoadConfig();
