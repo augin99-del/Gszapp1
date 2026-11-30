@@ -11,7 +11,7 @@ declare(strict_types=1);
  *   eindeutigen Planungsschlüssel. Offene Läufe werden nach 24 Stunden als „teilweise“ abgeschlossen.
  * Annahmen (Zoom, Messtiefe, Feldnamen) stehen in docs/ANNAHMEN-390.md.
  */
-require_once __DIR__.'/seo.php';require_once __DIR__.'/secret_vault.php';require_once __DIR__.'/managed_config.php';
+require_once __DIR__.'/seo.php';require_once __DIR__.'/secret_vault.php';require_once __DIR__.'/managed_config.php';require_once __DIR__.'/platform.php';
 const GSZ_SEO_PRICE_MICRO_USD=600;            // 0,0006 USD je Abfrage (Standard-Warteschlange, bis 100 Ergebnisse)
 const GSZ_SEO_SOURCE='DataForSEO Google Maps';
 const GSZ_SEO_DEFAULT_KEYWORDS=['Schlüsseldienst','Schlüsselnotdienst','Türöffnung','Hausmeisterservice'];
