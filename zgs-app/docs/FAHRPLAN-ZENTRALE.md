@@ -109,7 +109,7 @@ und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt
 
 *Umsetzung:* Seite „Firma“ (Fristen mit Vorlagen, Dokument, „Erledigt → nächste“, Erinnerung auf „Heute“ + Push „Fristen“; AV-Vertrag je Kunde als PDF/Mail-Entwurf mit Status; Statusseite mit Ampel, Push „Systemüberwachung“ einmal täglich bei Problemen). Prüf-Intervalle in den Vorlagen sind übliche Werte; AV-Vertrag ist ein Muster.
 
-## Paket 8 – Technik
+## Paket 8 – Technik · ✗ gestrichen (Entscheidung Inhaber 30.11.2026)
 
 | Baustein | Inhalt |
 |---|---|
@@ -125,7 +125,7 @@ und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt
 - ~~Paket 2~~: Annahme bis zur Entscheidung des Inhabers – 1,00 €/km über 15 km, auf 5 € gerundet; in der Zentrale einstellbar. Entfernungstabelle sind Richtwerte zum Prüfen.
 - ~~Paket 3~~: Hersteller **BKS** (Standard, je Anlage änderbar). Bestellweg des Herstellers nicht behauptet – Bestellschein mit Anlagen-Nr., Berechtigung, Maßen für den Fachhandel.
 - ~~Paket 5~~: Grundsatz Inhaber wird Unternehmer mit Team – umgesetzt; Unterweisungsfristen (jährlich, Ersthelfer 2 Jahre) mit Fachkraft für Arbeitssicherheit abgleichen.
-- **Paket 8:** Woher holt die Zentrale Updates (z. B. GitHub-Release mit Signatur)?
+- ~~Paket 8~~: entfällt – Updates weiter per ZIP/Cyberduck.
 
 ## Reihenfolge und Takt
 
