@@ -36,6 +36,7 @@ for src in 0 192 220 320 340 360 370; do
   for suite in test_setup_schema:gsz_test_setup_ test_final_upgrade:gsz_test_final_; do
     name=${suite%%:*}; pre=${suite##*:}
     [ "$name" = test_final_upgrade ] && case $src in 340|360|370) ;; *) continue;; esac
+    [ "$name" = test_final_upgrade ] && rm -rf private/uploads/security  # Anmeldesperre aus vorherigen Varianten zurücksetzen (nur Testdaten)
     db="${pre}m${src}_$(date +%s%N | tail -c 7)"; mysql -uroot -S "$SOCK" -e "CREATE DATABASE \`$db\` CHARACTER SET utf8mb4" || exit 2
     out=$(GSZ_TEST_SOURCE_SCHEMA=$src GSZ_TEST_DSN="mysql:unix_socket=$SOCK;dbname=$db" timeout 300 "$PHP" "tests/$name.php" 2>&1); rc=$?
     mysql -uroot -S "$SOCK" -e "DROP DATABASE IF EXISTS \`$db\`"

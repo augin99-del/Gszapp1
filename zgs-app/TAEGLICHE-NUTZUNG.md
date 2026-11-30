@@ -87,3 +87,19 @@ Nebenkostenabrechnung, SEO und **Einstellungen** (E-Mail einrichten, Sicherung u
 Mehr → Einstellungen → Sicherung und Update → „Sicherung jetzt erstellen“ → herunterladen. Empfehlung: einmal im Monat
 und vor jedem Update. Die Sicherung umfasst die Datenbank; hochgeladene Originale (`private/uploads/`) bei Bedarf
 zusätzlich per SFTP sichern.
+
+## Sichtbarkeit bei Google Maps (Mehr → SEO)
+
+Einmal einrichten:
+1. Einstellungen → Verbindungen → **Google-Maps-Messung (DataForSEO)**: API-Login und API-Passwort aus dem
+   DataForSEO-Konto eintragen, dann „Verbindung testen“ (kostet nichts).
+2. SEO-Seite → **Gebiet einrichten**: In Google Maps lange auf den eigenen Standort tippen, die Koordinaten oben
+   antippen (kopiert) und einfügen. Die Zentrale legt 7 × 7 Punkte im Abstand von 1 km an und misst
+   „Schlüsseldienst“, „Schlüsselnotdienst“, „Türöffnung“ und „Hausmeisterservice“.
+3. **Jetzt messen** (zeigt vorher Abfragen und Kosten). Nach ein paar Minuten die Seite erneut öffnen.
+4. Einmalig **„Das bin ich“** beim eigenen Eintrag antippen.
+
+Danach misst die Zentrale wöchentlich von selbst, sobald du „Heute“ oder die SEO-Seite öffnest. Oben steht, an wie
+vielen Punkten du unter den ersten drei bist. Ein Punkt auf der Karte zeigt, wer dort vor dir steht. Unter „Erweitert“
+liegen Gebiet, Suchbegriffe, Monatsgrenze und der CSV-Import.
+

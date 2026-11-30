@@ -1,5 +1,24 @@
 # Changelog
 
+## 390 – Geo-Grid mit automatischer Messung (30.11.2026)
+
+- SEO-Seite neu: „Sichtbarkeit bei Google Maps“. Kennzahl „Anteil der Punkte in den Top 3“ mit Veränderung zur
+  Vormessung, Umschalter je Suchbegriff, Karte mit farbigen Punkten (Grün 1–3, Gelb 4–10, Rot ab 11, Grau nicht
+  gefunden), Antippen zeigt die eigene Position und die drei Betriebe davor, „Wer steht am häufigsten vor dir“, Verlauf.
+  Ohne Kartenkacheln erscheint das Farbraster. Lange Warntexte entfernt; CSV-Import, Vorlage und Export unter „Erweitert“.
+- Automatische Messung über DataForSEO (Google Maps, Standard-Warteschlange): Raster aus Mittelpunkt, Punkten je Seite
+  und Abstand (Vorgabe 7 × 7, 1000 m), wöchentlich/14-täglich/monatlich/aus und „Jetzt messen“ mit Kostenanzeige.
+  Läuft ohne Cronjob beim Öffnen von „Heute“ und der SEO-Seite (höchstens alle 10 Minuten).
+- Eigener Eintrag: nach der ersten Messung „Das bin ich“ antippen; Positionen ausschließlich über place_id/cid.
+- Kostenbremse (Vorgabe 2000 Abfragen/Monat), Doppel-Schutz, Abschluss offener Läufe nach 24 Stunden als „teilweise“.
+- Einstellungen → Verbindungen: DataForSEO-Zugang einmal eintragen (verschlüsselt), kostenlos testen, löschen.
+  Abgelehnte Anmeldung stoppt alle weiteren Aufrufe bis zur Neueingabe.
+- Systemstatus: neue Prüfung „Ausgehende HTTPS-Abfragen (Geo-Grid)“.
+- Migration 390 (additiv, `390_geogrid`): 5 neue Tabellen (seo_settings, seo_grids, seo_tasks, seo_point_results,
+  seo_usage), neue Spalten an seo_runs (utf8mb4). Importierte Messungen bleiben unverändert. 62 → 67 Tabellen.
+- Karte: Leaflet 1.9.4 (BSD-2-Clause) lokal ausgeliefert, Kacheln von OpenStreetMap (Quellenhinweis auf der Karte).
+- Tests: wochentagsabhängiger Abnahme-Test (golive) repariert; Update-Test setzt die Anmeldesperre zwischen Varianten zurück.
+
 ## 380 – Korrekturen nach der Umstellung auf STRATO (22.11.2026)
 
 - Update-Seite: genaue Strukturdiagnose; geschütztes „Angleichen“ für die Spalten, die STRATO im älteren Zeichensatz
