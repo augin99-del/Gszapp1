@@ -1,7 +1,11 @@
-# GSZ-Zentrale 380 – Start hier
+# GSZ-Zentrale 390 – Start hier
 
 Interne Software des Gebäudeservice Zentrum für genau einen Nutzer (den Inhaber). PHP/MariaDB auf STRATO Shared Hosting.
 Webroot ist ausschließlich `zgs-app/public/`, alles Private liegt in `zgs-app/private/` (außerhalb des Webroots).
+
+## Was in 390 neu ist
+
+Automatische Geo-Grid-Messung der Google-Maps-Positionen (DataForSEO) mit Karte auf der SEO-Seite – siehe CHANGELOG.md und docs/ANNAHMEN-390.md.
 
 ## Was in 380 neu ist
 

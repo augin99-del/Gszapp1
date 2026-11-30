@@ -1,4 +1,4 @@
-# Module – Stand 380
+# Module – Stand 390
 
 „Lokal geprüft“ = automatische Tests mit synthetischen Daten (PHP 8.3, MariaDB 10.11, Chromium in 390/820/1180/1440 px).
 Nichts davon ist ein Test auf STRATO, auf echten Geräten oder mit echten Bank-/Maildaten.
@@ -14,7 +14,7 @@ Nichts davon ist ein Test auf STRATO, auf echten Geräten oder mit echten Bank-/
 | Eigene Immobilien | estate.php, estate_settlements.php | unverändert; lokal geprüft |
 | Mietabgleich (Volksbank) | estate_bank.php | **neu gestaltet:** Konto = Haus, Upload, Dubletten, Monatsübersicht, Zuordnen, Kosten; lokal geprüft ohne echten Export |
 | Dokumente | documents.php, document_download.php | unverändert; lokal geprüft |
-| SEO | seo.php, seo_export.php | unverändert (nur Exporthilfe verschoben); lokal geprüft |
+| SEO / Geo-Grid | seo.php, seo_export.php, connections.php (DataForSEO), assets/seo-map.js | **neu (390):** automatische Messung über DataForSEO, Raster, Karte, „Das bin ich“, Kostenbremse; lokal geprüft **nur gegen nachgestellten Anbieter** (keine echte Messung), CSV-Import unverändert |
 | Einstellungen | more.php (neu), settings.php, connections.php, update.php, system_check.php | neu geordnet; lokal geprüft |
 | Sicherung/Update | update.php, backup_download.php (neu), private/db_backup.php, db_restore_cli.php | **neu**; Sicherung → Update → Rücksicherung lokal identisch nachgewiesen |
 | Einrichtungsassistent | setup.php | unverändert bis auf Texte; leer/320/370 → 380 lokal geprüft |

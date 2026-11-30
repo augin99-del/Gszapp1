@@ -1,8 +1,8 @@
-# Wiedereinstieg für Entwickler/Agenten – Stand 380
+# Wiedereinstieg für Entwickler/Agenten – Stand 390
 
-Zuerst START-HIER.md, MODULE-STATUS.md, OFFENE-PUNKTE.md und docs/TESTBERICHT-380.md lesen. docs/archiv ist Historie.
+Zuerst START-HIER.md, MODULE-STATUS.md, OFFENE-PUNKTE.md, docs/TESTBERICHT-390.md und docs/ANNAHMEN-390.md lesen. docs/archiv ist Historie.
 
-- Schema 380, 62 Tabellen, Release-Kennung COMPLETE380. Migrationen sind additiv und wiederholbar; 380 (`private/migrate_380.php`)
+- Schema 390 (Marker `390_geogrid`, Geo-Grid: `private/seo_grid.php`, `migration_v390.sql`), 67 Tabellen. Release-Kennung COMPLETE380. Migrationen sind additiv und wiederholbar; 380 (`private/migrate_380.php`)
   entfernt ausschließlich die Finanztabellen. Neue Migrationen als 390 usw. mit eigenem Marker, Vertrag in
   `private/setup_schema_contracts.json` über `tests/prepare_setup_contracts.php` und `private/schema_requirements.php` über
   `tests/dev/generate_schema_requirements.php` neu erzeugen.
