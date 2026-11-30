@@ -158,3 +158,28 @@ function gszStatusWatch(PDO $pdo,?int $now=null):int {
  return $n;
 }
 function gszStatusAttention(PDO $pdo):array {$o=[];foreach(gszStatusChecks($pdo,null,false) as [$k,$l,$s,$t,$u])if($s==='bad'&&!in_array($k,['wecker','backup'],true))$o[]=['firma.php?tab=status',$l.': '.$t];return $o;}
+/**
+ * Übliche Fristen einmalig anlegen, wenn noch keine existieren. Daten sind Schätzungen (Hauptfälligkeit 1.1., Prüfungen „bald prüfen“)
+ * und stehen so in der Notiz – mit Police, Plakette und Prüfprotokoll abgleichen. Rückgabe: Anzahl angelegt.
+ */
+function gszDeadlineSeed(PDO $pdo,?DateTimeImmutable $today=null):int {
+ if((int)$pdo->query('SELECT COUNT(*) FROM company_deadlines')->fetchColumn())return 0;$t=$today??gszCoToday();
+ $nextJan=$t->modify('first day of january next year');$eom=fn(int $m)=>$t->modify('+'.$m.' months')->modify('last day of this month')->format('Y-m-d');
+ $feb16=new DateTimeImmutable($t->format('Y').'-02-16');if($feb16<=$t)$feb16=$feb16->modify('+1 year');
+ $q=[];foreach(['02-15','05-15','08-15','11-15'] as $md){$x=new DateTimeImmutable($t->format('Y').'-'.$md);if($x<=$t)$x=$x->modify('+1 year');$q[]=$x;}sort($q);
+ $est='Datum geschätzt – bitte mit ';
+ $rows=[
+  ['versicherung','Betriebshaftpflicht (inkl. Schlüsselverlust)',$nextJan->format('Y-m-d'),12,90,$est.'Police abgleichen (Hauptfälligkeit). Kündigung meist 3 Monate vorher; Deckung Schlüsselverlust und Tätigkeitsschäden prüfen.'],
+  ['versicherung','Kfz-Versicherung',$nextJan->format('Y-m-d'),12,45,$est.'Police abgleichen. Wechsel meist bis 30.11. zum 1.1. möglich.'],
+  ['fahrzeug','Hauptuntersuchung (TÜV) Firmenfahrzeug',$eom(6),24,30,$est.'Plakette abgleichen (Monat/Jahr auf dem Kennzeichen).'],
+  ['fahrzeug','Inspektion / Service Firmenfahrzeug',$eom(4),12,21,$est.'Serviceheft abgleichen.'],
+  ['pruefung','Prüfung ortsveränderlicher Elektrogeräte (DGUV V3)',$eom(1),12,30,'Falls keine Prüfung bekannt: zeitnah prüfen lassen. Intervall laut Gefährdungsbeurteilung (häufig 6–24 Monate).'],
+  ['pruefung','Prüfung Leitern und Tritte',$eom(1),12,30,'Falls keine Prüfung bekannt: zeitnah durchführen und dokumentieren (befähigte Person).'],
+  ['pruefung','Feuerlöscher-Prüfung (Firmenfahrzeug/Lager)',$eom(3),24,30,$est.'Prüfplakette abgleichen.'],
+  ['pruefung','Erste-Hilfe-Kasten (Ablaufdaten)',$eom(2),12,30,'Inhalt und Ablaufdaten im Fahrzeug und Lager prüfen.'],
+  ['gewerbe','Berufsgenossenschaft: digitaler Lohnnachweis',$feb16->format('Y-m-d'),12,30,'Frist für den Lohnnachweis an die BG – mit dem Lohnbüro abstimmen.'],
+  ['steuer','Gewerbesteuer-Vorauszahlung',$q[0]->format('Y-m-d'),3,7,'Vierteljährlich zum 15.2., 15.5., 15.8., 15.11. – Betrag laut Bescheid eintragen.'],
+ ];
+ $ins=$pdo->prepare('INSERT INTO company_deadlines(category,title,due_on,repeat_months,remind_days,note) VALUES(?,?,?,?,?,?)');foreach($rows as $r)$ins->execute($r);
+ gszAudit($pdo,null,'deadlines_seeded',['count'=>count($rows)]);return count($rows);
+}

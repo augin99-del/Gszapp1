@@ -70,10 +70,10 @@ $sh=gszTimesheet($p,$w1,$t->format('Y-m'));tm(count($sh['absences'])>=1,'absence
 // Bereitschaft
 $p->exec("UPDATE operations_workers SET phone='0171 2223334' WHERE id=$w3");
 tmBad(fn()=>gszOncallAdd($p,$a,$w3,'2026-12-04 18:00:00','2026-12-04 17:00:00'),'end after start');
-$s1=gszOncallAdd($p,$a,$w3,gszOncallParse('2026-12-04','18:00','Beginn'),gszOncallParse('07.12.2026','07:00','Ende'));tmBad(fn()=>gszOncallAdd($p,$a,$w1,'2026-12-05 10:00:00','2026-12-05 12:00:00'),'overlap rejected');
+$s1=gszOncallAdd($p,$a,$w3,gszOncallParse('2026-12-04','17:00','Beginn'),gszOncallParse('07.12.2026','08:00','Ende'));tmBad(fn()=>gszOncallAdd($p,$a,$w1,'2026-12-05 10:00:00','2026-12-05 12:00:00'),'overlap rejected');
 $now=gszOncallNow($p,new DateTimeImmutable('2026-12-05 03:00',gszTeamTz()));tm($now&&(int)$now['worker_id']===$w3,'on duty');tm(gszOncallNow($p,new DateTimeImmutable('2026-12-07 08:00',gszTeamTz()))===null,'nobody → owner');
 $wa=gszOncallForward($p,$now,['place'=>'Verl','address'=>'Weg 1','customer'=>'Frau Test','phone'=>'0170 9','quoted_cents'=>12000]);tm(str_starts_with($wa,'https://wa.me/49171')&&str_contains(urldecode($wa),'120,00 €'),'forward whatsapp');
-$g=gszOncallGaps($p,new DateTimeImmutable('2026-12-04 12:00',gszTeamTz()),4);tm(count($g)===1&&$g[0][0]->format('Y-m-d H:i')==='2026-12-07 18:00','gaps after weekend: '.json_encode(array_map(fn($x)=>$x[0]->format('Y-m-d H:i'),$g)));
-$g=gszOncallGaps($p,new DateTimeImmutable('2026-12-04 12:00',gszTeamTz()),3);tm($g===[],'weekend fully covered (Fr 18 – Mo 07)');
+$g=gszOncallGaps($p,new DateTimeImmutable('2026-12-04 12:00',gszTeamTz()),4);tm(count($g)===1&&$g[0][0]->format('Y-m-d H:i')==='2026-12-07 17:00','gaps after weekend: '.json_encode(array_map(fn($x)=>$x[0]->format('Y-m-d H:i'),$g)));
+$g=gszOncallGaps($p,new DateTimeImmutable('2026-12-04 12:00',gszTeamTz()),3);tm($g===[],'weekend fully covered (Fr 17 – Mo 08, Sa-Bürozeit inklusive)');
 tm((int)$p->query("SELECT COUNT(*) FROM app_audit WHERE action LIKE 'applicant%' OR action LIKE 'absence%' OR action LIKE 'oncall%' OR action LIKE 'training%'")->fetchColumn()>=12,'audited');
 echo "PASS test_team :: $n checks\n";

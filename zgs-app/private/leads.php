@@ -8,7 +8,7 @@ require_once __DIR__.'/platform.php';
 const GSZ_LEAD_STATUS=['neu'=>'Neu','kontaktiert'=>'Kontaktiert','angebot'=>'Angebot raus','auftrag'=>'Auftrag','abgesagt'=>'Abgesagt'];
 const GSZ_LEAD_SOURCES=['website'=>'Website','telefon'=>'Telefon','whatsapp'=>'WhatsApp','empfehlung'=>'Empfehlung','sonstiges'=>'Sonstiges'];
 const GSZ_WEB_EVENTS=['view'=>'Aufrufe','call'=>'Anrufen getippt','whatsapp'=>'WhatsApp getippt','form'=>'Formular gesendet'];
-const GSZ_SETTING_DEFAULTS=['review_url'=>'https://share.google/xetYVdtG41vnkgIap','owner_name'=>'Augin Dayan','company'=>'Zentrum Gebäudeservice',
+const GSZ_SETTING_DEFAULTS=['review_url'=>'https://share.google/xetYVdtG41vnkgIap','owner_name'=>'Augin Dayan','company'=>'Gebäudeservice Zentrum','google_profile_url'=>'https://maps.app.goo.gl/Hij2GyRu8QrQTALj7','owner_setup_done'=>'',
  'website_origin'=>'https://gebaeudeservice-zentrum.de','sos_status'=>'frei','sos_until'=>'','sos_callback'=>'20',
  // 430: Adresse der Zentrale (für QR-Codes), Telefon für Aushang/Karten, Preisrechner Treppenhausreinigung (aus, bis Sätze eingetragen sind)
  'zentrale_url'=>'https://gszintern.de','company_phone'=>'0176 64806595',
@@ -24,7 +24,7 @@ const GSZ_SETTING_DEFAULTS=['review_url'=>'https://share.google/xetYVdtG41vnkgIa
  'winter_deadline'=>'06:00','proof_auto'=>'1',
  // 490: Türöffnung – Preise wie auf der Website (Cent), Anfahrt außerhalb des Freiradius, Entfernungen ab Gütersloh (Richtwerte, bitte prüfen)
  'lock_price_day'=>'8000','lock_price_evening'=>'12000','lock_price_night'=>'15000','lock_price_weekend'=>'15000','lock_free_km'=>'15','lock_km_cents'=>'100',
- 'mw_price_cleaning'=>'','mw_price_cylinder'=>'','mw_price_handover'=>'','lock_dealer'=>'','control_min_rate'=>'','control_travel_min'=>'15','control_default_min'=>'30','control_week_hours'=>'40','oncall_office_from'=>'07:00','oncall_office_to'=>'18:00',
+ 'mw_price_cleaning'=>'24900','mw_price_cylinder'=>'11900','mw_price_handover'=>'5900','lock_dealer'=>'BKS direkt (Hersteller)','control_min_rate'=>'','control_travel_min'=>'15','control_default_min'=>'30','control_week_hours'=>'40','oncall_office_from'=>'08:00','oncall_office_to'=>'17:00','oncall_sat_from'=>'09:00','oncall_sat_to'=>'12:00',
  'lock_distances'=>"Gütersloh:0\nRheda-Wiedenbrück:12\nVerl:10\nHarsewinkel:14\nHerzebrock-Clarholz:15\nSteinhagen:15\nHalle (Westf.):20\nRietberg:16\nSchloß Holte-Stukenbrock:18\nVersmold:22\nWerther:22\nBorgholzhausen:24\nLangenberg:22\nBielefeld:20\nOelde:25\nHerford:35\nBeckum:35\nPaderborn:45"];
 
 function gszLeadsReady(PDO $pdo):bool {try{return (bool)$pdo->query("SELECT COUNT(*) FROM app_migrations WHERE version='420_anfragen'")->fetchColumn();}catch(Throwable $e){return false;}}

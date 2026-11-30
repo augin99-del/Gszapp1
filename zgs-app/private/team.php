@@ -245,12 +245,13 @@ function gszOncallForward(PDO $pdo,array $shift,array $job):?string {
  $txt='Einsatz Schlüsseldienst: '.trim((string)$job['place']).(trim((string)($job['address']??''))!==''?', '.$job['address']:'').' · '.trim((string)($job['customer']??'')).(trim((string)($job['phone']??''))!==''?' · Tel. '.$job['phone']:'').' · Preis '.(($job['agreed_cents']??$job['quoted_cents']??null)!==null?number_format((int)($job['agreed_cents']??$job['quoted_cents'])/100,2,',','.').' €':'laut Telefon').'. Bitte kurz bestätigen.';
  return 'https://wa.me/'.$n.'?text='.rawurlencode($txt);
 }
-/** Lücken in der Bereitschaft der nächsten $days Tage (außerhalb der Bürozeit Mo–Fr). Nur wenn der Plan überhaupt genutzt wird. */
+/** Lücken in der Bereitschaft der nächsten $days Tage (außerhalb der Bürozeit Mo–Fr und Sa, Sonntag ganztags). Nur wenn der Plan überhaupt genutzt wird. */
 function gszOncallGaps(PDO $pdo,?DateTimeImmutable $now=null,int $days=7):array {
- if(!(int)$pdo->query('SELECT COUNT(*) FROM oncall_shifts')->fetchColumn())return [];$now??=new DateTimeImmutable('now',gszTeamTz());$s=gszSetting($pdo,'oncall_office_from')?:'07:00';$e=gszSetting($pdo,'oncall_office_to')?:'18:00';
+ if(!(int)$pdo->query('SELECT COUNT(*) FROM oncall_shifts')->fetchColumn())return [];$now??=new DateTimeImmutable('now',gszTeamTz());$s=gszSetting($pdo,'oncall_office_from')?:'08:00';$e=gszSetting($pdo,'oncall_office_to')?:'17:00';
  $shifts=gszOncallList($pdo,$now,$days+1);$gaps=[];$day=$now->setTime(0,0);
  for($i=0;$i<$days;$i++){$d=$day->modify("+$i days");$wd=(int)$d->format('N');
-  $blocks=$wd>=6?[[$d,$d->modify('+1 day')]]:[[$d,new DateTimeImmutable($d->format('Y-m-d').' '.$s,gszTeamTz())],[new DateTimeImmutable($d->format('Y-m-d').' '.$e,gszTeamTz()),$d->modify('+1 day')]];
+  [$bs,$be]=$wd===6?[gszSetting($pdo,'oncall_sat_from'),gszSetting($pdo,'oncall_sat_to')]:[$s,$e];
+  $blocks=$wd===7||($wd===6&&($bs===''||$be===''))?[[$d,$d->modify('+1 day')]]:[[$d,new DateTimeImmutable($d->format('Y-m-d').' '.$bs,gszTeamTz())],[new DateTimeImmutable($d->format('Y-m-d').' '.$be,gszTeamTz()),$d->modify('+1 day')]];
   foreach($blocks as [$a,$b]){if($b<=$now)continue;$a=max($a,$now);$cov=0;foreach($shifts as $x){$xs=new DateTimeImmutable($x['starts_at'],gszTeamTz());$xe=new DateTimeImmutable($x['ends_at'],gszTeamTz());$o=min($b->getTimestamp(),$xe->getTimestamp())-max($a->getTimestamp(),$xs->getTimestamp());if($o>0)$cov+=$o;}
    if($cov<($b->getTimestamp()-$a->getTimestamp())-60)$gaps[]=[$a,$b];}}
  return $gaps;

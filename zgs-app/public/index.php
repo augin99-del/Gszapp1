@@ -49,6 +49,7 @@ try{require_once dirname(__DIR__).'/private/backup_auto.php';foreach(gszBackupAt
 try{require_once dirname(__DIR__).'/private/lock_systems.php';foreach(gszLockOrderAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
 try{require_once dirname(__DIR__).'/private/lock_flow.php';foreach(gszLockAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
 try{require_once dirname(__DIR__).'/private/proof.php';foreach(gszProofAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
+try{require_once dirname(__DIR__).'/private/owner_setup.php';gszOwnerSetupApply($pdo);}catch(Throwable $e){error_log('GSZ owner setup: '.$e->getMessage());}
 try{require_once dirname(__DIR__).'/private/company.php';foreach(gszDeadlineAttention($pdo) as $x)$attention[]=$x;if(gszCompanyReady($pdo))foreach(gszStatusAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
 try{require_once dirname(__DIR__).'/private/sales.php';foreach(gszSalesAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
 try{require_once dirname(__DIR__).'/private/team.php';foreach(gszTeamAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}

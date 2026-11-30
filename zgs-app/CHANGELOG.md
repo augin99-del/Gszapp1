@@ -6,6 +6,11 @@
 
 
 
+## 30.11.2026 – Einrichtung mit den Angaben des Inhabers (Schema bleibt 530)
+- Einmalig beim ersten Öffnen von „Heute“: Firmenname „Gebäudeservice Zentrum“, Verträge/Kalkulation netto + 19 % USt, Google-Unternehmensprofil, Schließanlagen-Bestellung direkt bei BKS, Anfahrt 15 km inklusive + 1 €/km, Bürozeiten Mo–Fr 8–17 und Sa 9–12 (keine Bereitschaft nötig), Festpreise Mieterwechsel (Endreinigung 249 €, Zylindertausch inkl. Zylinder 119 €, Übergabeprotokoll 59 € – netto), 10 übliche Fristen mit geschätzten Daten. Nur leere bzw. alte Standardwerte werden gesetzt; eigene Einstellungen bleiben.
+- Bereitschaft: Samstags-Bürozeit einstellbar; Sonntag ganztags.
+- Vorstellungs-Mail an Hausverwaltungen enthält den Link zu den Google-Bewertungen.
+
 ## 29.11.2026 – Paket 7 Firma & Risiko (Schema 530)
 - Neue Seite „Firma“ (Bereiche → Firma).
 - Fristen-Center: Versicherungen (Betriebshaftpflicht inkl. Schlüsselverlust, Kfz), HU/TÜV, Leasing-Ende, Prüfungen (Elektrogeräte, Leitern, Feuerlöscher), Berufsgenossenschaft, Kammer – Vorlagen mit üblichen Intervallen, Betrag, Policen-Nr., Dokument (PDF/Foto). „Erledigt → nächste“ rückt wiederkehrende Fristen weiter. Erinnerung auf „Heute“ und per Push „Fristen“ (beim Eintritt ins Erinnerungsfenster und am Fälligkeitstag).

@@ -18,6 +18,8 @@ for s in "${suites[@]}"; do
   db="${pre}b$(date +%s%N | tail -c 8)"; mysql -uroot -S "$SOCK" -e "CREATE DATABASE \`$db\` CHARACTER SET utf8mb4" || exit 2
   dsn="mysql:unix_socket=$SOCK;dbname=$db"
   if [ "$fixture" = tests/dev/screens_fixture.php ]; then fout=$(GSZ_TEST_DSN="$dsn" php "$fixture" "$PWD" 2>&1); else fout=$(GSZ_TEST_DSN="$dsn" php "$fixture" 2>&1); fi
+  # Einmal-Übernahme der Inhaber-Werte (owner_setup.php) in Testdaten als erledigt markieren – eigene PHP-Suite prüft sie.
+  mysql -uroot -S "$SOCK" "$db" -e "INSERT INTO app_settings(setting_key,setting_value) VALUES('owner_setup_done','2026-11-30') ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)" 2>/dev/null || true
   sess=$(mktemp -d); qpass="qa$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n')"
   mysql -uroot -S "$SOCK" -e "CREATE OR REPLACE USER 'gszqa'@'localhost' IDENTIFIED BY '$qpass'; GRANT ALL ON \`$db\`.* TO 'gszqa'@'localhost';"
   env GSZ_MAIL_FROM=owner@example.invalid GSZ_DEV_STRICT_HTTPS=1 GSZ_DB_SOCKET="$SOCK" GSZ_DB_NAME="$db" GSZ_DB_USER=gszqa GSZ_DB_PASS="$qpass" GSZ_DB_HOST=localhost php -d session.save_path="$sess" -d display_errors=stderr -S 127.0.0.1:$port -t public tests/dev/router.php >/tmp/claude-0/bsrv-$s.log 2>&1 &

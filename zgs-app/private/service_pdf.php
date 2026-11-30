@@ -24,7 +24,7 @@ final class GszServicePdf extends tFPDF {
  public function boxText(float $x,float $y,float $w,float $lh,string $t,float $size,array $rgb=[0,0,0],string $align='C'):float {$this->SetFont('DejaVu','',$size);$this->SetTextColor(...$rgb);$this->SetXY($x,$y);$this->MultiCell($w,$lh,$this->safe($t),0,$align);$this->SetTextColor(0,0,0);return $this->GetY();}
  public function para(float $h,string $t,int $size=10,string $align='L',array $rgb=[0,0,0]):void {$this->SetFont('DejaVu','',$size);$this->SetTextColor(...$rgb);$this->MultiCell(0,$h,$this->safe($t),0,$align);$this->SetTextColor(0,0,0);}
 }
-function gszPdfNew(string $footer=''):GszServicePdf {$p=new GszServicePdf();$p->footerText=$footer;$p->SetMargins(18,16,18);$p->SetAutoPageBreak(true,18);$p->SetTitle('Zentrum Gebäudeservice',true);$p->SetCreator('GSZ-Zentrale',true);return $p;}
+function gszPdfNew(string $footer=''):GszServicePdf {$p=new GszServicePdf();$p->footerText=$footer;$p->SetMargins(18,16,18);$p->SetAutoPageBreak(true,18);$p->SetTitle('Gebäudeservice Zentrum',true);$p->SetCreator('GSZ-Zentrale',true);return $p;}
 
 /** A4-Aushang fürs Treppenhaus: „Schaden melden“ mit großem QR-Code. */
 function gszAushangPdf(PDO $pdo,array $prop,string $token):string {$p=gszPdfNew();$p->SetAutoPageBreak(false);gszAushangPage($p,$pdo,$prop,$token);return $p->Output('S');}
