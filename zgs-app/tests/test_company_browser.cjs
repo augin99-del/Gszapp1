@@ -18,7 +18,7 @@ try{const c=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,heig
  const av=await c.request.get(base+'/av_pdf.php');ok(av.status()===200&&(await av.body()).slice(0,4).toString()==='%PDF','av pdf');
  if(await p.locator('button',{hasText:'Unterschrieben zurück'}).count()){await p.locator('button',{hasText:'Unterschrieben zurück'}).first().click();ok((await p.textContent('main')).includes('unterschrieben'),'signed');}
  if(shots)await p.screenshot({path:shots+'/firma-av.png',fullPage:true});
- await p.goto(base+'/firma.php?tab=status');main=await p.textContent('main');ok(['Wecker','Mail-Abruf','Datensicherung','Speicher','Datenbank'].every(x=>main.includes(x))&&await p.locator('.status-card').count()>=6,'status cards');ok(main.includes('Aktueller Stand 530'),'db current');
+ await p.goto(base+'/firma.php?tab=status');main=await p.textContent('main');ok(['Wecker','Mail-Abruf','Datensicherung','Speicher','Datenbank'].every(x=>main.includes(x))&&await p.locator('.status-card').count()>=6,'status cards');ok(main.includes('Aktueller Stand 540'),'db current');
  if(shots)await p.screenshot({path:shots+'/firma-status.png',fullPage:true});
  await p.goto(base+'/suche.php?q=Versicherung');ok((await p.textContent('main')).includes('Firma'),'search');
  const m=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:390,height:844},isMobile:true,hasTouch:true,storageState:await c.storageState()});const q=await m.newPage();q.on('pageerror',e=>errors.push(e.message));
