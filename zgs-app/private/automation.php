@@ -32,11 +32,14 @@ function gszAutomationOnOpen(PDO $pdo,array $config,string $what):?array {
   if(!filter_var($config['mail_enabled']??false,FILTER_VALIDATE_BOOLEAN)||empty($config['mail_pass'])||gszMailAuthBlockedNow()||!gszAutomationDue($pdo,'mail',5))return null;
   return gszAutomationJob($pdo,'mail',function()use($pdo,$config){require_once __DIR__.'/mail_service.php';require_once __DIR__.'/mail_engine.php';return gszMailSync($pdo,gszMailRemote($config),'INBOX',(int)($config['mail_sync_limit']??50));});
  }
+ /* „seo“: Geo-Grid – fertige Ergebnisse abholen, offene Läufe abschließen, fällige Messungen anlegen; höchstens alle 10 Minuten,
+    nie ohne Zugangsdaten oder nach abgelehnter Anmeldung (siehe seo_grid.php). */
+ if($what==='seo'){require_once __DIR__.'/seo_grid.php';if(!seoGridReady($pdo)||!seoCredExists()||seoAuthBlocked()||!gszAutomationDue($pdo,'seo',10))return null;return gszAutomationJob($pdo,'seo',fn()=>seoAutoTick($pdo));}
  throw new InvalidArgumentException('Unbekannter Auslöser.');
 }
 /** Read-only status. A configured expected interval does not prove hosting cron execution. */
 function gszAutomationStatus(PDO $pdo,array $config):array {
- $registry=['tasks'=>'Regelaufgaben','planning'=>'Wochenvorschläge','waste'=>'Abfallkalender','mail'=>'Posteingang','reminders'=>'Erinnerungen','seo'=>'SEO-Onlineabruf'];
+ $registry=['tasks'=>'Regelaufgaben','planning'=>'Wochenvorschläge','waste'=>'Abfallkalender','mail'=>'Posteingang','reminders'=>'Erinnerungen','seo'=>'Geo-Grid-Messung'];
  $stored=[];try{$stored=array_column($pdo->query('SELECT * FROM automation_state')->fetchAll(),null,'job_key');}catch(PDOException $e){}
  $hasWasteConnections=false;try{$hasWasteConnections=(bool)$pdo->query('SELECT property_id FROM waste_connections WHERE enabled=1 LIMIT 1')->fetchColumn();}catch(PDOException $e){}
  $scheduled=filter_var($config['automation_schedule_enabled']??false,FILTER_VALIDATE_BOOLEAN);$minutes=max(5,min(1440,(int)($config['automation_interval_minutes']??30)));$scheduledJobs=array_intersect(array_keys($registry),array_map('trim',explode(',',(string)($config['automation_scheduled_jobs']??'tasks,planning,reminders'))));$out=[];if($hasWasteConnections)$scheduledJobs[]='waste';
