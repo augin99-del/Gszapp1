@@ -25,10 +25,11 @@ Diese Punkte konnten bei der Entwicklung nicht geprüft werden und werden hier n
 9. Historische Hinweise in `docs/archiv/` beschreiben ältere Stände und sind keine aktuelle Anleitung.
 10. **Google Search Console**: Anbindung nur mit nachgestellten Google-Antworten getestet. Erster echter Abruf mit dem
     Dienstkonto des Inhabers steht aus (Schlüssel hochladen → Website wählen → Daten erscheinen).
-11. **Geo-Grid (540) – erste echte Messung**: DataForSEO-Zugang unter Verbindungen eintragen, „Verbindung testen“
+11. ~~**Geo-Grid (540) – erste echte Messung**~~ – laut Inhaber am 30.11.2026 durchgelaufen (Ergebnis noch nicht
+    gemeinsam angesehen). Ursprünglich: DataForSEO-Zugang unter Verbindungen eintragen, „Verbindung testen“
     (kostenlos), Gebiet einrichten, „Jetzt messen“ (≈ 0,12 $). Feldnamen und Zoom sind nur aus Doku-Auszügen
     übernommen (docs/ANNAHMEN-GEOGRID-540.md) und bis dahin vorläufig.
 12. **Geo-Grid – Abgleich von Hand**: 3 Messpunkte in Google Maps am Handy nachsehen (Standort am Punkt, gleicher
     Suchbegriff) und mit der Position in der Zentrale vergleichen.
 13. **Geo-Grid – Gerätetest iPhone**: Karte, Antippen eines Punktes, „Das bin ich“ und Rückfall-Raster in Safari.
-14. **STRATO – ausgehendes HTTPS per cURL**: nicht geprüft; zeigt sich beim ersten „Verbindung testen“ (Systemstatus).
+14. ~~**STRATO – ausgehendes HTTPS per cURL**~~ – funktioniert, da die erste Messung laut Inhaber durchlief. Ursprünglich: nicht geprüft; zeigt sich beim ersten „Verbindung testen“ (Systemstatus).
