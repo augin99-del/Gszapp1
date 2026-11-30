@@ -32,7 +32,7 @@ ls(str_starts_with(gszLockPlanPdf($p,gszLockSystem($p,1)),'%PDF'),'plan pdf');ls
 gszSettingSet($p,'mw_price_cleaning','24000');gszSettingSet($p,'mw_price_cylinder','8900');
 lsBad(fn()=>gszMoveOutCreate($p,$a,1,['unit'=>'Whg. 3','parts'=>[]]),'parts required');
 $m=gszMoveOutCreate($p,$a,1,['unit'=>'Whg. 3','day'=>'2026-12-15','parts'=>['cleaning','cylinder','handover'],'tasks'=>'1']);$off=gszOfferGet($p,$m['offer']);$it=gszOfferItems($off);
-ls($m['tasks']===3&&count($it)===3&&$it[0]['p']===24000&&$it[1]['p']===8900&&$it[2]['p']===null&&$off['client_name']==='HV Alpha GmbH'&&$off['starts_on']==='2026-12-15','move-out offer + tasks');
+ls($m['tasks']===3&&count($it)===3&&$it[0]['p']===24000&&$it[1]['p']===8900&&$it[2]['p']===5900&&$off['client_name']==='HV Alpha GmbH'&&$off['starts_on']==='2026-12-15','move-out offer + tasks');
 ls((int)$p->query("SELECT COUNT(*) FROM tasks WHERE due_date='2026-12-15' AND title LIKE '%Whg. 3%'")->fetchColumn()===3,'tasks planned');
 // Rundum
 $ru=gszOfferRundum($p,$a,2);$ri=gszOfferItems(gszOfferGet($p,$ru));ls(count($ri)===count(GSZ_RUNDUM_ITEMS)&&str_contains($ri[3]['t'],'bis 06:00')&&gszOfferGet($p,$ru)['client_name']==='HV Alpha GmbH','rundum template');
