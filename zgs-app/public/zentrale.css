@@ -852,3 +852,16 @@ ol.applicant-steps li.done{background:#e3f1e8;color:#1f5e1c}ol.applicant-steps l
 .status-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--s-3);margin:0 0 var(--s-4)}
 .status-card{display:flex;align-items:center;gap:var(--s-3);text-decoration:none;color:inherit;margin:0}.status-card>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.status-card small{color:var(--c-muted)}
 .st-dot{flex:none;width:12px;height:12px;border-radius:50%;background:#2f9e44}.st-warn .st-dot{background:#d97706}.st-bad .st-dot{background:#c2410c}.st-bad{border-color:#f3c3b0}
+/* Aufräum-Paket: Heute nach Dringlichkeit, Navigation in Gruppen, Einrichtung, Hilfe */
+.att-group{display:flex;align-items:center;gap:8px;margin:var(--s-3) 0 var(--s-2);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c-muted)}
+.att-group span{display:inline-flex;min-width:20px;height:20px;padding:0 6px;align-items:center;justify-content:center;border-radius:99px;background:var(--c-line);color:var(--c-ink);font-size:11px;letter-spacing:0}
+.att-group.att-now{color:#b42318}.att-group.att-now span{background:#fde8e4;color:#b42318}
+.attention.att-now .att{border-left-color:#c2410c}.attention.att-info .att{border-left-color:var(--c-line-2);opacity:.92}
+.attention.att-now,.attention.att-week{margin-bottom:var(--s-3)}
+.setup-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}.setup-list li{display:flex;gap:var(--s-3);align-items:flex-start;padding:var(--s-3) 0;border-top:1px solid var(--c-line)}
+.setup-list li:first-child{border-top:0}.setup-list .st-ic{flex:none;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;background:#fde8e4;color:#b42318}
+.setup-list li.ok .st-ic{background:#e3f1e8;color:#1f5e1c}.setup-list li>div{flex:1;min-width:0}.setup-list li.ok strong{color:var(--c-muted);font-weight:600}.setup-list small{display:block;color:var(--c-muted)}
+.help-toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--s-4)}.help h2{margin-top:var(--s-5)}.help ol,.help ul{padding-left:1.2em}.help li{margin:0 0 6px}
+@media print{.side,.deskbar,.tabbar,.help-toc,.no-print,.fab{display:none!important}.help{max-width:none}}
+.side-help{margin:14px 12px 4px;font-size:12px;color:#6f8077}.side-help a{color:#aebbb3;text-decoration:none}.side-help a:hover,.side-help a[aria-current="page"]{color:#fff}
+@media (max-width:1023px){.side-help{display:none}}

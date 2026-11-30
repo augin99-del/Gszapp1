@@ -8,7 +8,7 @@ require_once __DIR__.'/platform.php';
 const GSZ_LEAD_STATUS=['neu'=>'Neu','kontaktiert'=>'Kontaktiert','angebot'=>'Angebot raus','auftrag'=>'Auftrag','abgesagt'=>'Abgesagt'];
 const GSZ_LEAD_SOURCES=['website'=>'Website','telefon'=>'Telefon','whatsapp'=>'WhatsApp','empfehlung'=>'Empfehlung','sonstiges'=>'Sonstiges'];
 const GSZ_WEB_EVENTS=['view'=>'Aufrufe','call'=>'Anrufen getippt','whatsapp'=>'WhatsApp getippt','form'=>'Formular gesendet'];
-const GSZ_SETTING_DEFAULTS=['review_url'=>'https://share.google/xetYVdtG41vnkgIap','owner_name'=>'Augin Dayan','company'=>'Gebäudeservice Zentrum','google_profile_url'=>'https://maps.app.goo.gl/Hij2GyRu8QrQTALj7','owner_setup_done'=>'',
+const GSZ_SETTING_DEFAULTS=['review_url'=>'https://share.google/xetYVdtG41vnkgIap','owner_name'=>'Augin Dayan','company'=>'Gebäudeservice Zentrum','google_profile_url'=>'https://maps.app.goo.gl/Hij2GyRu8QrQTALj7','owner_setup_done'=>'','setup_hidden'=>'',
  'website_origin'=>'https://gebaeudeservice-zentrum.de','sos_status'=>'frei','sos_until'=>'','sos_callback'=>'20',
  // 430: Adresse der Zentrale (für QR-Codes), Telefon für Aushang/Karten, Preisrechner Treppenhausreinigung (aus, bis Sätze eingetragen sind)
  'zentrale_url'=>'https://gszintern.de','company_phone'=>'0176 64806595',

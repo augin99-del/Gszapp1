@@ -6,6 +6,12 @@
 
 
 
+## 30.11.2026 – Aufräum-Paket (Schema bleibt 530)
+- Seitenleiste in drei Gruppen: Kunden & Vertrieb · Objekte & Schließtechnik · Team & Firma; unten „Einrichtung · Hilfe“.
+- „Heute“: Hinweise sortiert nach „Jetzt erledigen“, „Diese Woche“, „Zur Info“ mit Anzahl.
+- Neue Seite „Einrichtung“: Checkliste, was noch fehlt (Firmendaten, Wecker, Push, Postfach, Sicherung, Helfer-Infos, QR-Aushänge, Verträge, Mitarbeiter, Helfer-Zugänge, Unterweisungen, Hausverwaltungen, Untergrenze, AV-Verträge, geschätzte Fristen) – je Punkt „Erledigen“. Hinweis auf „Heute“ ausblendbar.
+- Neue Seite „Hilfe“: Kurzanleitung je Bereich und druckbare „Anleitung Helfer-App“ für Mitarbeiter.
+
 ## 30.11.2026 – Einrichtung mit den Angaben des Inhabers (Schema bleibt 530)
 - Einmalig beim ersten Öffnen von „Heute“: Firmenname „Gebäudeservice Zentrum“, Verträge/Kalkulation netto + 19 % USt, Google-Unternehmensprofil, Schließanlagen-Bestellung direkt bei BKS, Anfahrt 15 km inklusive + 1 €/km, Bürozeiten Mo–Fr 8–17 und Sa 9–12 (keine Bereitschaft nötig), Festpreise Mieterwechsel (Endreinigung 249 €, Zylindertausch inkl. Zylinder 119 €, Übergabeprotokoll 59 € – netto), 10 übliche Fristen mit geschätzten Daten. Nur leere bzw. alte Standardwerte werden gesetzt; eigene Einstellungen bleiben.
 - Bereitschaft: Samstags-Bürozeit einstellbar; Sonntag ganztags.
