@@ -856,8 +856,8 @@ ol.applicant-steps li.done{background:#e3f1e8;color:#1f5e1c}ol.applicant-steps l
 .att-group{display:flex;align-items:center;gap:8px;margin:var(--s-3) 0 var(--s-2);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c-muted)}
 .att-group span{display:inline-flex;min-width:20px;height:20px;padding:0 6px;align-items:center;justify-content:center;border-radius:99px;background:var(--c-line);color:var(--c-ink);font-size:11px;letter-spacing:0}
 .att-group.att-now{color:#b42318}.att-group.att-now span{background:#fde8e4;color:#b42318}
-.attention.att-now .att{border-left-color:#c2410c}.attention.att-info .att{border-left-color:var(--c-line-2);opacity:.92}
-.attention.att-now,.attention.att-week{margin-bottom:var(--s-3)}
+.att-list{display:grid;gap:var(--s-2)}.att-list.att-now .att{border-left-color:#c2410c}.att-list.att-info .att{border-left-color:var(--c-line-2);opacity:.92}
+.attention .att-group:first-child{margin-top:0}
 .setup-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}.setup-list li{display:flex;gap:var(--s-3);align-items:flex-start;padding:var(--s-3) 0;border-top:1px solid var(--c-line)}
 .setup-list li:first-child{border-top:0}.setup-list .st-ic{flex:none;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;background:#fde8e4;color:#b42318}
 .setup-list li.ok .st-ic{background:#e3f1e8;color:#1f5e1c}.setup-list li>div{flex:1;min-width:0}.setup-list li.ok strong{color:var(--c-muted);font-weight:600}.setup-list small{display:block;color:var(--c-muted)}

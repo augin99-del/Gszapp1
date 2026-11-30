@@ -7,7 +7,7 @@ try{const c=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,heig
  const labels=await p.locator('.side-label').allTextContents();ok(['Kunden & Vertrieb','Objekte & Schließtechnik','Team & Firma'].every(x=>labels.some(l=>l.trim().toLowerCase()===x.toLowerCase())),'nav groups '+labels.join('|'));
  ok(await p.locator('.side-nav > a').count()===6,'main nav unchanged');ok(await p.locator('.side-areas a').count()===14,'all 14 areas still there');ok(await p.locator('.side-help a[href="einrichtung.php"]').count()===1&&await p.locator('.side-help a[href="hilfe.php"]').count()===1,'help links');
  let main=await p.textContent('main');ok(main.includes('Braucht Aufmerksamkeit')&&await p.locator('.att-group').count()>=1,'grouped attention');ok(await p.locator('.att',{hasText:'Einrichtung:'}).count()===1,'setup hint on Heute');
- ok(await p.locator('.att-group.att-info + .attention .att',{hasText:'Einrichtung:'}).count()===1,'setup hint is info');
+ ok(await p.locator('.att-group.att-info + .att-list .att',{hasText:'Einrichtung:'}).count()===1,'setup hint is info');
  if(shots)await p.screenshot({path:shots+'/heute.png',fullPage:true});
  await p.locator('.att',{hasText:'Einrichtung:'}).click();ok(p.url().includes('einrichtung.php'),'to setup');main=await p.textContent('main');ok(/\d+ von \d+ erledigt/.test(main)&&main.includes('Wecker läuft')&&await p.locator('.setup-list li').count()>=12,'setup list');
  ok(await p.locator('.setup-list li:not(.ok) a.btn').count()>=1,'fix links');if(shots)await p.screenshot({path:shots+'/einrichtung.png',fullPage:true});
