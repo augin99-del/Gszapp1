@@ -1082,6 +1082,20 @@ return array (
       5 => 'quality',
       6 => 'checked_at',
     ),
+    'seo_grids' => 
+    array (
+      0 => 'id',
+      1 => 'name',
+      2 => 'center_lat_e6',
+      3 => 'center_lon_e6',
+      4 => 'points_per_side',
+      5 => 'spacing_m',
+      6 => 'zoom',
+      7 => 'rhythm',
+      8 => 'active',
+      9 => 'last_scheduled_at',
+      10 => 'created_at',
+    ),
     'seo_imports' => 
     array (
       0 => 'token',
@@ -1109,6 +1123,17 @@ return array (
       5 => 'competitor',
       6 => 'competitor_rank',
     ),
+    'seo_point_results' => 
+    array (
+      0 => 'run_id',
+      1 => 'point_key',
+      2 => 'rank_position',
+      3 => 'name',
+      4 => 'place_id',
+      5 => 'cid',
+      6 => 'rating_value',
+      7 => 'rating_votes',
+    ),
     'seo_runs' => 
     array (
       0 => 'id',
@@ -1120,6 +1145,44 @@ return array (
       6 => 'file_hash',
       7 => 'created_by',
       8 => 'created_at',
+      9 => 'grid_id',
+      10 => 'run_status',
+      11 => 'provider',
+      12 => 'query_count',
+      13 => 'batch_key',
+      14 => 'schedule_key',
+      15 => 'finished_at',
+    ),
+    'seo_settings' => 
+    array (
+      0 => 'id',
+      1 => 'display_name',
+      2 => 'place_id',
+      3 => 'cid',
+      4 => 'confirmed_at',
+      5 => 'monthly_cap',
+      6 => 'search_depth',
+      7 => 'updated_at',
+    ),
+    'seo_tasks' => 
+    array (
+      0 => 'id',
+      1 => 'run_id',
+      2 => 'point_key',
+      3 => 'latitude_e6',
+      4 => 'longitude_e6',
+      5 => 'provider_task_id',
+      6 => 'status',
+      7 => 'error_text',
+      8 => 'created_at',
+      9 => 'updated_at',
+    ),
+    'seo_usage' => 
+    array (
+      0 => 'month',
+      1 => 'queries',
+      2 => 'cost_micro_usd',
+      3 => 'updated_at',
     ),
     'stay_calendars' => 
     array (
@@ -1500,5 +1563,6 @@ return array (
     31 => '510_team',
     32 => '520_vertrieb',
     33 => '530_firma',
+    34 => '540_geogrid',
   ),
 );

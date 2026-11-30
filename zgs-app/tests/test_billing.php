@@ -6,7 +6,7 @@ require dirname(__DIR__).'/private/install_core.php';require dirname(__DIR__).'/
 $dsn=getenv('GSZ_TEST_DSN')?:'';if(!preg_match('/^mysql:unix_socket=[^;]+;dbname=gsz_test_billing_[a-z0-9_]+$/D',$dsn))throw new RuntimeException('Empty local test DB required.');
 $p=new PDO($dsn,'root','',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);if($p->query('SHOW TABLES')->fetchAll())throw new RuntimeException('Empty DB required.');
 $n=0;function bi(bool $v,string $s):void{global $n;$n++;if(!$v)throw new RuntimeException($s);}
-$r=gszInstallFresh($p);bi($r['schema']==='530'&&$r['tables']===110&&gszBillingReady($p)&&gszSchemaCurrent($p),'fresh install 470, 88 tables');
+$r=gszInstallFresh($p);bi($r['schema']==='540'&&$r['tables']===115&&gszBillingReady($p)&&gszSchemaCurrent($p),'fresh install 470, 88 tables');
 $p->exec("INSERT INTO admins(email,password_hash) VALUES('owner@example.invalid','x')");$a=(int)$p->lastInsertId();
 $p->exec("INSERT INTO customers(name,billing_address) VALUES('HV Alpha GmbH','Weg 1\n33330 Gütersloh'),('Erika Probe','Probeweg 2')");
 $p->exec("INSERT INTO properties(customer_id,name,address) VALUES(1,'Haus A','A-Str. 1'),(1,'Haus B','B-Str. 2'),(2,'Haus C','C-Str. 3'),(1,'Haus D','D-Str. 4'),(2,'Haus E','E-Str. 5')");

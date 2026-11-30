@@ -109,6 +109,10 @@ und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt
 
 *Umsetzung:* Seite „Firma“ (Fristen mit Vorlagen, Dokument, „Erledigt → nächste“, Erinnerung auf „Heute“ + Push „Fristen“; AV-Vertrag je Kunde als PDF/Mail-Entwurf mit Status; Statusseite mit Ampel, Push „Systemüberwachung“ einmal täglich bei Problemen). Prüf-Intervalle in den Vorlagen sind übliche Werte; AV-Vertrag ist ein Muster.
 
+## Geo-Grid (Schema 540) · ✅ geliefert 30.11.2026
+
+*Umsetzung:* Google-Maps-Messung im Raster über DataForSEO, Karte, „Das bin ich“, Automatik „geogrid“, Kostenbremse. Offen: erste echte Messung, Abgleich von 3 Punkten von Hand, iPhone-Test (OFFENE-PUNKTE.md).
+
 ## Paket 8 – Technik · ✗ gestrichen (Entscheidung Inhaber 30.11.2026)
 
 | Baustein | Inhalt |

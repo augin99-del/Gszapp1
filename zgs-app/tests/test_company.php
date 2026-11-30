@@ -8,7 +8,7 @@ $dsn=getenv('GSZ_TEST_DSN')?:'';if(!preg_match('/^mysql:unix_socket=[^;]+;dbname
 $p=new PDO($dsn,'root','',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);if($p->query('SHOW TABLES')->fetchAll())throw new RuntimeException('Empty DB required.');
 $n=0;function co(bool $v,string $s):void{global $n;$n++;if(!$v)throw new RuntimeException($s);}
 function coBad(callable $f,string $s):void{$ok=false;try{$f();}catch(RuntimeException|InvalidArgumentException $e){$ok=true;}co($ok,$s);}
-$r=gszInstallFresh($p);co($r['schema']==='530'&&$r['tables']===110&&gszCompanyReady($p)&&gszSchemaCurrent($p),'fresh install 530, 110 tables: '.$r['tables']);
+$r=gszInstallFresh($p);co($r['schema']==='540'&&$r['tables']===115&&gszCompanyReady($p)&&gszSchemaCurrent($p),'fresh install 530, 110 tables: '.$r['tables']);
 $p->exec("INSERT INTO admins(email,password_hash) VALUES('owner@example.invalid','x')");$a=(int)$p->lastInsertId();gszSettingSet($p,'company','Muster Gebäudeservice');
 $t=new DateTimeImmutable('2026-11-29');
 // Fristen
@@ -42,7 +42,7 @@ gszDpaMark($p,$a,(int)$c['HV Alpha GmbH']['id'],'signed');$c=array_column(gszDpa
 $now=strtotime('2026-11-29 12:00:00 UTC');$st=array_column(array_map(fn($x)=>['k'=>$x[0],'s'=>$x[2],'t'=>$x[3]],gszStatusChecks($p,$now)),null,'k');
 co($st['wecker']['s']==='bad'&&str_contains($st['wecker']['t'],'Noch nie'),'wecker never');gszSettingSet($p,'tick_last','2026-11-29 11:50:00');co(array_column(gszStatusChecks($p,$now,false),2,0)['wecker']==='ok','wecker ok');
 gszSettingSet($p,'tick_last','2026-11-29 11:00:00');co(array_column(gszStatusChecks($p,$now,false),2,0)['wecker']==='warn','wecker late');
-co(isset($st['push'],$st['backup'],$st['disk'],$st['db'],$st['weather'],$st['mail'])&&$st['db']['s']==='ok'&&str_contains($st['db']['t'],'530'),'all checks, db 530');
+co(isset($st['push'],$st['backup'],$st['disk'],$st['db'],$st['weather'],$st['mail'])&&$st['db']['s']==='ok'&&str_contains($st['db']['t'],'540'),'all checks, db 530');
 $p->exec("INSERT INTO mail_folders(name,last_sync,last_error) VALUES('INBOX','2026-11-29 11:55:00','AUTHENTICATIONFAILED')");$x=array_column(gszStatusChecks($p,$now,false),null,0)['mail'];co($x[2]==='bad'&&str_contains($x[3],'AUTHENTICATIONFAILED'),'mail error');
 co(gszStatusWatch($p,$now)>=0&&(int)$p->query("SELECT COUNT(*) FROM push_events WHERE kind='system' AND event_key LIKE 'status:mail:%'")->fetchColumn()===1,'system push for mail');gszStatusWatch($p,$now);co((int)$p->query("SELECT COUNT(*) FROM push_events WHERE kind='system' AND event_key LIKE 'status:mail:%'")->fetchColumn()===1,'once a day');
 co(str_contains(json_encode(gszStatusAttention($p),JSON_UNESCAPED_UNICODE),'Mail-Abruf'),'attention mail problem');

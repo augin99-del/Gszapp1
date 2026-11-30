@@ -7,7 +7,7 @@ $dsn=getenv('GSZ_TEST_DSN')?:'';if(!preg_match('/^mysql:unix_socket=[^;]+;dbname
 $p=new PDO($dsn,'root','',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);if($p->query('SHOW TABLES')->fetchAll())throw new RuntimeException('Empty DB required.');
 $n=0;function pf(bool $v,string $s):void{global $n;$n++;if(!$v)throw new RuntimeException($s);}
 function pfBad(callable $f,string $s):void{$ok=false;try{$f();}catch(RuntimeException|InvalidArgumentException $e){$ok=true;}pf($ok,$s);}
-$r=gszInstallFresh($p);pf($r['schema']==='530'&&$r['tables']===110&&gszProofReady($p)&&gszSchemaCurrent($p),'fresh install 480, 92 tables');
+$r=gszInstallFresh($p);pf($r['schema']==='540'&&$r['tables']===115&&gszProofReady($p)&&gszSchemaCurrent($p),'fresh install 480, 92 tables');
 pf(gszSetting($p,'winter_deadline')==='06:00'&&gszSetting($p,'weather_task_time')==='04:30','defaults: deadline 06:00, tasks 04:30');
 $p->exec("INSERT INTO admins(email,password_hash) VALUES('owner@example.invalid','x')");$a=(int)$p->lastInsertId();
 $p->exec("INSERT INTO customers(name,email) VALUES('HV Alpha GmbH','hv@example.invalid'),('Ohne Mail','')");

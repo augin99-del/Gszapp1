@@ -1,5 +1,16 @@
 # Changelog
 
+## 30.11.2026 – Geo-Grid mit automatischer Messung (Schema 540)
+- Seite „Google-Sichtbarkeit“: oben neu „Google Maps – deine Positionen“, darunter unverändert die Search Console, unten „Erweitert“.
+- Messraster (Vorgabe 7 × 7 Punkte, 1 km Abstand, höchstens 121) um einen Mittelpunkt; je Punkt und Suchbegriff fragt die Zentrale über DataForSEO (Standard-Warteschlange) die Google-Maps-Ergebnisse ab.
+- „Welcher Eintrag bist du?“: eigener Betrieb wird nur über place_id/cid erkannt; danach werden alle Messungen neu ausgewertet.
+- Karte (Leaflet lokal, OpenStreetMap-Kacheln mit Quellenhinweis), Rückfall auf ein Farbraster; je Punkt Position und „die 3 davor“; Wettbewerber, Verlauf, Kennzahl „Anteil Top 3“ mit Veränderung.
+- Automatik ohne Cronjob (Auftrag „geogrid“ beim Öffnen, höchstens alle 10 Minuten): wöchentlich/14-täglich/monatlich/aus.
+- Kostenbremse (Vorgabe 2000 Abfragen pro Monat ≈ 1,20 $), Doppel-Schutz, offene Läufe nach 24 h „teilweise“; Schutzschaltung bei abgelehnter Anmeldung.
+- Zugang unter Einstellungen → Verbindungen → DataForSEO (nur im Tresor). Systemstatus: Zeile „Ausgehende HTTPS-Abfragen“.
+- CSV-Import der Handmessungen bleibt unter „Erweitert“; importierte Messungen unverändert.
+- Hinweis: Die gleiche Funktion liegt als „390“ im Pull Request #4 gegen `main`. Für diesen Stand ist sie als 540 eingebaut; das 390-Paket nicht auf einen Server mit Stand über 380 spielen.
+
 
 
 

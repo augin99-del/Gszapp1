@@ -14,7 +14,7 @@ Nichts davon ist ein Test auf STRATO, auf echten Geräten oder mit echten Bank-/
 | Eigene Immobilien | estate.php, estate_settlements.php | unverändert; lokal geprüft |
 | Mietabgleich (Volksbank) | estate_bank.php | **neu gestaltet:** Konto = Haus, Upload, Dubletten, Monatsübersicht, Zuordnen, Kosten; lokal geprüft ohne echten Export |
 | Dokumente | documents.php, document_download.php | unverändert; lokal geprüft |
-| SEO | seo.php, seo_export.php | unverändert (nur Exporthilfe verschoben); lokal geprüft |
+| SEO | seo.php, seo_export.php, private/seo_grid.php, assets/seo-map.js | **540 Geo-Grid** (DataForSEO, Karte, Automatik, Kostenbremse) über der Search Console; lokal mit nachgestelltem Anbieter geprüft, **keine echte Messung** |
 | Einstellungen | more.php (neu), settings.php, connections.php, update.php, system_check.php | neu geordnet; lokal geprüft |
 | Sicherung/Update | update.php, backup_download.php (neu), private/db_backup.php, db_restore_cli.php | **neu**; Sicherung → Update → Rücksicherung lokal identisch nachgewiesen |
 | Einrichtungsassistent | setup.php | unverändert bis auf Texte; leer/320/370 → 380 lokal geprüft |

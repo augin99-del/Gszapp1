@@ -115,6 +115,21 @@ Aktualisiert sich einmal am Tag beim Öffnen der Zentrale (Google liefert mit 2�
 Dienstkonto in der Google Cloud anlegen, Search-Console-API aktivieren, JSON-Schlüssel herunterladen, Dienstkonto in der
 Search Console mit Berechtigung „Eingeschränkt“ eintragen, Schlüssel in der Zentrale hochladen (Schritte stehen auf der Seite).
 
+### Google Maps – deine Positionen (ab Stand 540, oben auf derselben Seite)
+
+Einmal einrichten:
+1. Einstellungen → Verbindungen → **Google-Maps-Messung (DataForSEO)**: API-Login und API-Passwort aus dem
+   DataForSEO-Konto eintragen, dann „Verbindung testen“ (kostet nichts).
+2. Google-Sichtbarkeit → **Gebiet einrichten**: In Google Maps lange auf den eigenen Standort tippen, die Koordinaten
+   oben antippen (kopiert) und einfügen. Die Zentrale legt 7 × 7 Punkte im Abstand von 1 km an und misst
+   „Schlüsseldienst“, „Schlüsselnotdienst“, „Türöffnung“ und „Hausmeisterservice“.
+3. **Jetzt messen** (zeigt vorher Abfragen und Kosten, etwa 0,12 $). Nach ein paar Minuten die Seite erneut öffnen.
+4. Einmalig **„Das bin ich“** beim eigenen Eintrag antippen.
+
+Danach misst die Zentrale wöchentlich von selbst, sobald du „Heute“ oder die Seite öffnest. Oben steht, an wie vielen
+Punkten du unter den ersten drei bist. Ein Punkt auf der Karte zeigt, wer dort vor dir steht. Unter „Erweitert“ liegen
+Gebiet, Suchbegriffe, Monatsgrenze und der CSV-Import.
+
 ## Mehr
 
 Abfallkalender, Regelaufgaben, Termine, Route, Arbeitsnachweise, Helfer, Kunden, Dokumente, Häuser/Mieter/Verträge,
