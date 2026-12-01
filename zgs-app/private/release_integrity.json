@@ -42,7 +42,7 @@
         "private/install_core.php": "061d941935dccc85da5e8a16fefb7d8911fa0d58d47df042c740cfb00d1080d7",
         "private/keys.php": "bb9b5c1cd2aa486ebca24364b07c97a1202d753c2b08ebb0cc8f3410df0b249e",
         "private/layout.php": "53da15bccd37afc120c0eb8fbca3f36914b293eb03e3863f461eebb3b7821cbf",
-        "private/leads.php": "463cf87d9d68de3cf15354213eed5fdd038f4201b117c93c5ce211ab0fad214c",
+        "private/leads.php": "3dd91833b3905911731ab8fd2ca71e97812a769b0eb395d3391aa4be0dd67301",
         "private/lock_flow.php": "2c3555f223f1bf26984998ed025cb89e7f200a4df28b1f336a6c8b22460954c8",
         "private/lock_jobs.php": "3750485622331968cd1559a327ed6f2e84be575fc7ed7eb1a3771e3d102d5e3b",
         "private/lock_systems.php": "821cfa83f52897bf3fe340518099814946b9c25d8aeb5dec994105244cad908f",
@@ -154,6 +154,7 @@
         "private/secret_vault_cli.php": "49ea6c71e2ef129c75c9f3419f663407781a3ff4a793df51e50165d6328b3095",
         "private/secure_config.php": "400ee37a531e3aa00d32f169607854a429e4f5cfc83995b7c7d16b19d4592868",
         "private/seo.php": "598b8a239c23aab002bd3d0dd42368f0f466fac5f76e96923d738ebcf570b2b1",
+        "private/seo_actions.php": "f59971d8f79be8e03d2c439247b9dbf556fc2ee92d93573da2d24ba7d2280ed5",
         "private/seo_grid.php": "3b382c1d68df356de00280c09301d09bce01fb410db2bae30ee4017d43779267",
         "private/service_pdf.php": "a1819945900e0b0b611a86bc6b90605ed6ef1bebb2c8700b107eecc3f74784ad",
         "private/setup_check.php": "223bdd113a9842274a71d79a64095eb83339adc83b80cc9e3ab329f66aa6ee63",
@@ -2327,7 +2328,7 @@
         "public/helfer.php": "772843431b4373ab0a7c0e0b76a5b46cffe725bc76e0de26161cbdbf774c7cf8",
         "public/hilfe.php": "a194de88d1b6e39689329dd48b0aadacc56cf7621478c898966544477370feb4",
         "public/immobilien.php": "5cadc38ce5c85e185c4f20108d84a144e8f5cc1591e3b8f4ef7bfd36bcc91e46",
-        "public/index.php": "6b911541cebbe8f8b529e2c928183c0d270195cffa1852f5b64f1fdefe3ae495",
+        "public/index.php": "a459406330c4aa3b48d0c0cf41bc3d445b3cf36f65e3f8f152a723d3248749d4",
         "public/interessent.php": "78585ad60057da7435a361a4c41d8ffdaaeb8f4618d5c6176cf64c263fd7be93",
         "public/jahresuebersicht.php": "e7769017167fdc1fe0baa970c3de739ba7b69299f82c97d62c29ef0523511c8b",
         "public/leads.php": "0fef8afe0eaae2584564107a0bf4edf575fa3c1eb759c07a4fa08f611c182b92",
@@ -2359,7 +2360,7 @@
         "public/schliessanlage.php": "645282876051b34d716e8d4cfbee2dbd40ea134de13246132dda0db7f9fdc225",
         "public/schluessel.php": "1147927c433f93d4bf6da617f272c12572d83835c3c166f9309260a553d6dfb4",
         "public/schluessel_pdf.php": "9d3dd4b51b33b2225caa833ee5a2c8f935aa62c10fceeda44cd18755888e0e42",
-        "public/seo.php": "2e4abbea6df814090244692fbaae039956db9fe97d393f1137be62fa388dcc25",
+        "public/seo.php": "4ac9f1241bbda870a80d4f646c0c9996362d2ead069998e43c1ba5bea7f4b343",
         "public/seo_export.php": "5f6b4a5db5ebf8579710b6a9089c8ef83b00140ace97ce2605703538ddc7eb77",
         "public/settings.php": "f9e76dbd3561069bdb748a124a56b5a65d402b56084c3217ab471ff16d348ab2",
         "public/setup.php": "4f5bdeccc4a8dbaa524cd59cdd99909c8644120090ab9f63f1e0b69b8c0056af",
@@ -2393,7 +2394,7 @@
         "public/worklog_photo.php": "5080a93ca875e754d774bbdb41689a72dee7922a6ebb9c67e964480029e75b15",
         "public/worklog_photos.php": "32e114e13a94a5bebf18bf5beb025e34bdbc225b494316bdcf26553d1d6bd6b4",
         "public/worklogs.php": "53554eb214d523ff21443a75263016e1d3bed9312ee24ffae10f5981cef2c722",
-        "public/zentrale.css": "731c471e29a6f586fd9a58bf6fa69c4f1889dfc4e1f10a640166c368c0ca0ffc",
+        "public/zentrale.css": "a6641324bcd666e161c243712281c6703063d952da54ec95efffa6092311da34",
         "public/zentrale.js": "50972a6f6e56141acc3894b28fa4f57fa0014133259517de0ce13205d25b9aa4"
     }
 }

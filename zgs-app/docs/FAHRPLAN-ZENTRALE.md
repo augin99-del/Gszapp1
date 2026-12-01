@@ -113,6 +113,8 @@ und am Monatsersten je HV ein fertiger Mail-Entwurf mit Nachweis-PDF bereitliegt
 
 *Umsetzung:* Google-Maps-Messung im Raster über DataForSEO, Karte, „Das bin ich“, Automatik „geogrid“, Kostenbremse. Offen: erste echte Messung, Abgleich von 3 Punkten von Hand, iPhone-Test (OFFENE-PUNKTE.md).
 
+*Ergänzt 01.12.2026:* „Was du jetzt tun kannst“ – schwache Bereiche → Bewertungs-Bitten an Kunden aus dem Stadtteil, Stadtteil-Seite, Profil-Beitrag, Abstand zum Ersten.
+
 ## Paket 8 – Technik · ✗ gestrichen (Entscheidung Inhaber 30.11.2026)
 
 | Baustein | Inhalt |

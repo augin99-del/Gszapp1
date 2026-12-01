@@ -130,6 +130,11 @@ Danach misst die Zentrale wöchentlich von selbst, sobald du „Heute“ oder di
 Punkten du unter den ersten drei bist. Ein Punkt auf der Karte zeigt, wer dort vor dir steht. Unter „Erweitert“ liegen
 Gebiet, Suchbegriffe, Monatsgrenze und der CSV-Import.
 
+**Was du jetzt tun kannst:** Unter der Karte stehen für die schwächsten Bereiche konkrete Schritte. Trag dafür einmal
+unter „Erweitert → Bereiche und Stadtteile“ ein, welche Stadtteile im Norden, Osten usw. liegen. Dann zeigt die
+Zentrale Kunden aus genau diesen Stadtteilen, die du per WhatsApp um eine Bewertung bitten kannst. Erledigtes abhaken –
+es taucht frühestens nach 4 Wochen wieder auf, falls der Bereich dann immer noch schwach ist.
+
 ## Mehr
 
 Abfallkalender, Regelaufgaben, Termine, Route, Arbeitsnachweise, Helfer, Kunden, Dokumente, Häuser/Mieter/Verträge,

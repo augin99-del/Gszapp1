@@ -81,6 +81,21 @@ Umgang mit den Unsicherheiten im Code:
 - **Kennzahl:** Anteil der Punkte in den Top 3. Die Veränderung bezieht sich auf die vorige vollständige oder
   teilweise Messung desselben Suchbegriffs im selben Gebiet.
 
+## Aufgaben aus der Messung (01.12.2026)
+
+- **Bereiche:** nur aus dem Raster berechnet: Mitte = bis 1,5 Rasterabstände vom Mittelpunkt, sonst 8 Himmelsrichtungen
+  zu je 45°. Keine Stadtteil-Grenzen oder Koordinaten von außen; Wikipedia war aus der Entwicklungsumgebung nicht
+  erreichbar, und geschätzte Koordinaten wollte ich nicht eintragen. Die Stadtteile ordnet der Inhaber selbst zu.
+- **Schwach:** weniger als 50 % der Messungen (Punkte × Suchbegriffe) in den Top 3. Höchstens 3 Bereiche, schwächster zuerst.
+  Eigene Entscheidung, Schwelle im Code (`GSZ_SEO_WEAK_SHARE`).
+- **Kunden-Zuordnung:** Textsuche nach dem Stadtteil-Namen im Einsatzort (Schlüsseldienst, letzte 180 Tage, nicht
+  abgebrochen) und in der Objektadresse aktiver Verträge. Nur mit gültiger Handynummer, nur wer noch nicht gefragt
+  wurde. Kunden, die den Stadtteil nicht in der Adresse haben, werden nicht gefunden (bewusst: lieber zu wenige als falsche).
+- **Stadtteil-Seiten:** Liste der vorhandenen Website-Seiten aus Paket G fest hinterlegt (Avenwedde, Spexard, Isselhorst,
+  Friedrichsdorf, Kattenstroth, Blankenhagen, Pavenstädt). Kommen Seiten dazu, muss die Liste ergänzt werden.
+- **Abstand zum Ersten:** Bewertungszahlen stammen aus der Messung (`rating.votes_count`, Feldname vorläufig, s. oben).
+- **Speicherort:** Stadtteile und „erledigt“ in `app_settings` (`geogrid_zones`, `geogrid_done`) – keine Schemaänderung.
+
 ## Karte: Leaflet und OpenStreetMap
 
 - **Leaflet 1.9.4:**

@@ -10,4 +10,5 @@ $fk=new FakeSeo();
 foreach([[time()-8*86400,fn($t)=>abs($t['lat']-51.90693)<0.001&&abs($t['lon']-8.37854)<0.001?2:(abs($t['lat']-51.90693)<0.005?7:0)],[time()-600,fn($t)=>abs($t['lat']-51.90693)<0.012&&abs($t['lon']-8.37854)<0.018?(abs($t['lat']-51.90693)<0.001?1:3):(abs($t['lat']-51.90693)<0.02?8:0)]] as [$when,$rank]){
  $fk->readyIds=[];$fk->results=[];
  seoMeasure($pdo,$fk,$gid,$a,null,$when);$fk->finishAll($rank);for($i=0;$i<5;$i++)seoCollect($pdo,$fk,60,$when+300);}
+$pdo->prepare("INSERT INTO lock_jobs(job_date,place,kind,customer,phone) VALUES(?,?,?,?,?)")->execute([date('Y-m-d',time()-2*86400),'Gütersloh-Spexard','zugefallen','Frau Beispiel','0171 2345678']);
 echo "SEO browser fixture ready.\n";

@@ -23,6 +23,15 @@ try{const c=await ctx(1440,1000,true);const p=await c.newPage();p.on('pageerror'
  await p.locator('#seo-map .seo-pin.seo-none').first().click();det=await p.locator('#seo-detail').textContent();ok(det.includes('nicht unter den ersten 20')&&det.includes('Mitbewerber A'),'not found point shows top 3');
  ok((await p.textContent('main')).includes('Wer steht am häufigsten vor dir')&&await p.locator('.seo-comp li').count()>=3,'competitors');ok(await p.locator('.seo-hist-col').count()===2,'history 2 measurements');
  main=await p.textContent('.seo-measure');ok(main.includes('49 Punkte × 4 Suchbegriffe = 196 Abfragen')&&main.includes('0,12 $')&&await p.locator('.seo-measure button.primary').isDisabled(),'cost shown, button disabled without access');
+ // Aufgaben aus der Messung
+ ok(await p.locator('#aufgaben').isVisible()&&(await p.textContent('#aufgaben')).includes('Was du jetzt tun kannst')&&await p.locator('#aufgaben .seo-zone').count()>=1,'actions card with weak zones');
+ ok((await p.textContent('#aufgaben')).includes('Stadtteil eintragen'),'asks to name districts first');
+ await p.locator('#erweitert > summary').click();for(const z of ['n','no','o','so','s','sw','w','nw'])await p.locator(`#erweitert [name="zone[${z}]"]`).fill('Spexard');await p.getByRole('button',{name:'Stadtteile speichern'}).click();await p.waitForLoadState('load');
+ main=await p.textContent('main');ok(main.includes('Stadtteile gespeichert')&&main.includes('Spexard (')&&main.includes('Frau Beispiel')&&await p.locator('#aufgaben button',{hasText:'Per WhatsApp bitten'}).count()>=1,'named zone lists customer with WhatsApp request');
+ ok(main.includes('Stadtteil-Seite Spexard ergänzen'),'existing district page suggested');
+ const before=await p.locator('#aufgaben .seo-steps > li').count();await p.locator('#aufgaben .seo-steps > li',{hasText:'Beitrag im Google-Unternehmensprofil'}).first().getByRole('button',{name:'Erledigt'}).click();await p.waitForLoadState('load');
+ ok((await p.textContent('main')).includes('Erledigt – taucht frühestens')&&await p.locator('#aufgaben .seo-steps > li').count()===before-1,'step marked done');
+ await p.goto(base+'/index.php');ok((await p.textContent('main')).includes('Google Maps diese Woche'),'Heute shows Google Maps tasks');await p.goto(base+'/seo.php');
  if(shots)await p.screenshot({path:shots+'/seo-1440.png',fullPage:true});
  await p.locator('.seo-kw .chip',{hasText:'Türöffnung'}).click();ok(p.url().includes('begriff=')&&(await p.locator('.seo-kw .chip.is-on').textContent()).includes('Türöffnung'),'switch keyword');
  // Erweitert

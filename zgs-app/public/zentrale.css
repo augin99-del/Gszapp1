@@ -904,3 +904,9 @@ ol.applicant-steps li.done{background:#e3f1e8;color:#1f5e1c}ol.applicant-steps l
 .seo-measure button[disabled]{opacity:.45;cursor:not-allowed}
 .seo-hist-col b{position:static;order:0}.seo-hist-col i{order:1}.seo-hist-col small{order:2}
 @media (max-width:560px){.seo-meta{align-items:flex-start;text-align:left;flex-direction:row;flex-wrap:wrap;gap:4px 10px}}
+/* ---------- Geo-Grid → Aufgaben ---------- */
+.seo-zone{padding:var(--s-3) 0;border-top:1px solid var(--c-line)}.seo-zone:first-of-type{border-top:0}.seo-zone h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 4px;font-size:var(--fs-base,1rem)}
+.seo-steps{list-style:none;padding:0;margin:var(--s-2) 0 0;display:grid;gap:10px}.seo-steps>li{padding:10px 12px;border:1px solid var(--c-line);border-radius:12px;background:var(--c-surface)}
+.seo-step-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.seo-step-head>span{min-width:0;font-weight:600}.seo-step-head form,.seo-steps form{margin:0;flex:none}
+.seo-cands{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.seo-cands li{display:flex;justify-content:space-between;align-items:center;gap:10px}.seo-cands li>span{display:flex;flex-direction:column;min-width:0}.seo-cands small{color:var(--c-muted)}
+.seo-zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;align-items:end;margin:0 0 var(--s-3)}.seo-zones label{margin:0}.seo-zones input{width:100%}

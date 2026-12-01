@@ -49,6 +49,7 @@ try{require_once dirname(__DIR__).'/private/estate_rent_match.php';$estate=estat
 try{require_once dirname(__DIR__).'/private/backup_auto.php';foreach(gszBackupAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
 try{require_once dirname(__DIR__).'/private/lock_systems.php';foreach(gszLockOrderAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
 try{require_once dirname(__DIR__).'/private/lock_flow.php';foreach(gszLockAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
+try{require_once dirname(__DIR__).'/private/seo_actions.php';foreach(seoActionsAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
 try{require_once dirname(__DIR__).'/private/proof.php';foreach(gszProofAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}
 try{require_once dirname(__DIR__).'/private/owner_setup.php';gszOwnerSetupApply($pdo);}catch(Throwable $e){error_log('GSZ owner setup: '.$e->getMessage());}
 try{require_once dirname(__DIR__).'/private/setup_check.php';foreach(gszSetupAttention($pdo) as $x)$attention[]=$x;}catch(Throwable $e){}

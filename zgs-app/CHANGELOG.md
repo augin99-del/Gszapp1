@@ -1,5 +1,17 @@
 # Changelog
 
+## 01.12.2026 – Google Maps: Aufgaben aus der Messung (Schema bleibt 540)
+- Neue Karte „Was du jetzt tun kannst“ auf der Seite Google-Sichtbarkeit: Das Messgebiet wird in Mitte + 8 Himmelsrichtungen geteilt; die bis zu 3 schwächsten Bereiche (weniger als die Hälfte der Messungen in den Top 3, alle Suchbegriffe zusammen) bekommen konkrete Schritte:
+  - Bewertungen sammeln: Kunden aus dem Bereich, die noch nicht gefragt wurden (Schlüsseldienst-Einsätze der letzten 6 Monate über den Einsatzort, aktive Verträge über die Objektadresse) – mit Knopf „Per WhatsApp bitten“.
+  - Stadtteil-Seite anlegen bzw. vorhandene Seite mit Foto/Bericht ergänzen.
+  - Beitrag im Google-Unternehmensprofil mit Bezug zum Stadtteil.
+  - Abstand zum Ersten dort: Name und Bewertungszahl aus der Messung, verglichen mit deiner.
+- „Erledigt“ blendet einen Schritt 4 Wochen aus; ist der Bereich danach noch schwach, kommt er wieder.
+- Unter „Erweitert → Bereiche und Stadtteile“ trägst du je Himmelsrichtung die Stadtteile ein (keine Geodaten von außen).
+- „Heute“ zeigt unter „Diese Woche“: „Google Maps diese Woche: N Aufgaben für …“.
+- Die Seite Google-Sichtbarkeit stößt jetzt auch die Maps-Automatik an (vorher nur „Heute“).
+- Fehleranzeige statt weißer Seite bei schweren PHP-Fehlern (Diagnose GSZ_FATAL mit Datei und Zeile).
+
 ## 30.11.2026 – Geo-Grid mit automatischer Messung (Schema 540)
 - Seite „Google-Sichtbarkeit“: oben neu „Google Maps – deine Positionen“, darunter unverändert die Search Console, unten „Erweitert“.
 - Messraster (Vorgabe 7 × 7 Punkte, 1 km Abstand, höchstens 121) um einen Mittelpunkt; je Punkt und Suchbegriff fragt die Zentrale über DataForSEO (Standard-Warteschlange) die Google-Maps-Ergebnisse ab.
