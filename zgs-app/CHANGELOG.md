@@ -11,6 +11,8 @@
 - „Heute“ zeigt unter „Diese Woche“: „Google Maps diese Woche: N Aufgaben für …“.
 - Die Seite Google-Sichtbarkeit stößt jetzt auch die Maps-Automatik an (vorher nur „Heute“).
 - Fehleranzeige statt weißer Seite bei schweren PHP-Fehlern (Diagnose GSZ_FATAL mit Datei und Zeile).
+- Abrechnung: Einzelposten aus der Merkliste, die du z. B. am 1. Dezember für den November abhakst, bleiben im November als erledigt stehen und tauchen im Dezember nicht noch einmal auf (vorher zählte das Datum des Abhakens).
+- Tests unabhängig vom Monatswechsel gemacht (Abrechnung, Mieten-Fälligkeit am 1./2. des Monats).
 
 ## 30.11.2026 – Geo-Grid mit automatischer Messung (Schema 540)
 - Seite „Google-Sichtbarkeit“: oben neu „Google Maps – deine Positionen“, darunter unverändert die Search Console, unten „Erweitert“.

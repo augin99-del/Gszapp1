@@ -7,7 +7,7 @@
         "private/automation.php": "b886efb4ef9ab960a3a1d0f4164f7852f1c56e826640c8d4aa4c1b57cf21de24",
         "private/backup_auto.php": "0ff4fdfc6e57fe13083ba7092852328bc7b2bfc7d6de5e22d042094cf8269b49",
         "private/bank_formats.php": "1856f4cdfeb85118de8423706ad0c6aa642fed65a06779f0b17f84301a096799",
-        "private/billing.php": "e6ed86014da5701eea357e5d52bd16672adc6ce1470655c2964ee1235573e146",
+        "private/billing.php": "ec14ec7e0033c2e76efc1d0f5c68c650843b0b11aa254baacb4f8f8b942faf8f",
         "private/calc.php": "faabe385040b2650244266da89e47d38c84624006888b3368a838d818a243a98",
         "private/company.php": "e13274d122b3d21b55343233756431d46820ef409904418dfe3cd5d8ceee9ff2",
         "private/config.example.php": "2ad0b1a5b7cb3e023e531a8a0cdf8ef6980beed2c5c31def69ecc4662b7a7863",

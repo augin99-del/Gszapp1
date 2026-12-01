@@ -41,8 +41,9 @@ function gszBillingItems(PDO $pdo,string $month):array {
    $key='offer:'.(int)$o['id'];$mk->execute([$key]);$period=$mk->fetchColumn();if($period!==false&&$period!==$month)continue;
    foreach($once as $n=>$i)$items[]=['key'=>$key,'group'=>(string)$o['client_name'],'address'=>(string)$o['client_address'],'object'=>(string)$o['object_name'],'vat'=>$o['vat_mode'],'link'=>'angebot.php?id='.(int)$o['id'],'text'=>$i['t'].' (einmalig, '.gszOfferNo($o).')','qty'=>1,'unit'=>(int)$i['p'],'amount'=>(int)$i['p'],'badges'=>substr((string)$o['decided_on'],0,7)<$month&&$period===false?['aus Vormonat']:[],'done'=>$period===$month];}}catch(Throwable $e){}
  // 3) „Rechnung offen“ aus der Merkliste (offen, oder in diesem Monat erledigt)
- try{$q=$pdo->prepare("SELECT n.*,p.name property_name,c.name customer_name,j.amount_cents lock_amount,j.customer lock_customer FROM quick_notes n LEFT JOIN properties p ON p.id=n.property_id LEFT JOIN customers c ON c.id=p.customer_id LEFT JOIN lock_jobs j ON j.note_id=n.id WHERE n.kind='invoice' AND DATE(n.created_at)<=? AND (n.done_at IS NULL OR n.done_at BETWEEN ? AND ?) ORDER BY n.created_at,n.id");
-  $q->execute([$me,$ms.' 00:00:00',$me.' 23:59:59']);
+ try{$q=$pdo->prepare("SELECT n.*,p.name property_name,c.name customer_name,j.amount_cents lock_amount,j.customer lock_customer FROM quick_notes n LEFT JOIN properties p ON p.id=n.property_id LEFT JOIN customers c ON c.id=p.customer_id LEFT JOIN lock_jobs j ON j.note_id=n.id WHERE n.kind='invoice' AND DATE(n.created_at)<=? AND (n.done_at IS NULL OR (n.done_at BETWEEN ? AND ? AND NOT EXISTS(SELECT 1 FROM billing_marks b WHERE b.item_key=CONCAT('note:',n.id) AND b.period<>?)) OR EXISTS(SELECT 1 FROM billing_marks b WHERE b.item_key=CONCAT('note:',n.id) AND b.period=?)) ORDER BY n.created_at,n.id");
+  // Abgehakt gilt für den Abrechnungsmonat, in dem abgehakt wurde (billing_marks), nicht für das Datum des Abhakens.
+  $q->execute([$me,$ms.' 00:00:00',$me.' 23:59:59',$month,$month]);
   foreach($q->fetchAll(PDO::FETCH_ASSOC) as $n){$g=trim((string)($n['customer_name']?:$n['lock_customer']?:''));$amt=$n['lock_amount']!==null?(int)$n['lock_amount']:null;
    $items[]=['key'=>'note:'.(int)$n['id'],'group'=>$g!==''?$g:'Einzelposten aus der Merkliste','address'=>'','object'=>(string)($n['property_name']??''),'vat'=>'inkl','link'=>'notes.php','text'=>(string)$n['title'].(trim((string)$n['note'])!==''?' – '.mb_strimwidth((string)$n['note'],0,80,'…'):''),'qty'=>1,'unit'=>$amt,'amount'=>$amt,'badges'=>$n['lock_amount']!==null?['Schlüsseldienst']:['Betrag eintragen'],'done'=>$n['done_at']!==null];}}catch(Throwable $e){}
  // Warnung: Objekte mit regelmäßigen Arbeiten, aber ohne laufenden Vertrag
@@ -61,7 +62,8 @@ function gszBillingSummary(array $items):array {$g=gszBillingGroups($items);$ope
 function gszBillingMark(PDO $pdo,int $admin,string $month,array $keys,bool $done):int {
  $data=gszBillingItems($pdo,$month);$valid=[];foreach($data['items'] as $i)$valid[$i['key']]=$i;$n=0;
  foreach(array_unique($keys) as $k){$k=(string)$k;if(!isset($valid[$k]))continue;$i=$valid[$k];
-  if(str_starts_with($k,'note:')){$pdo->prepare('UPDATE quick_notes SET done_at=IF(?,COALESCE(done_at,NOW()),NULL),row_version=row_version+1 WHERE id=? AND kind=\'invoice\'')->execute([$done?1:0,(int)substr($k,5)]);$n++;continue;}
+  if(str_starts_with($k,'note:')){$pdo->prepare('UPDATE quick_notes SET done_at=IF(?,COALESCE(done_at,NOW()),NULL),row_version=row_version+1 WHERE id=? AND kind=\'invoice\'')->execute([$done?1:0,(int)substr($k,5)]);
+   if($done)$pdo->prepare('INSERT IGNORE INTO billing_marks(period,item_key,amount_cents,label,admin_id) VALUES(?,?,?,?,?)')->execute([$month,$k,$i['amount'],mb_substr($i['group'].' · '.$i['text'],0,255),$admin]);else $pdo->prepare('DELETE FROM billing_marks WHERE item_key=?')->execute([$k]);$n++;continue;}
   if($done){$pdo->prepare('INSERT IGNORE INTO billing_marks(period,item_key,amount_cents,label,admin_id) VALUES(?,?,?,?,?)')->execute([$month,$k,$i['amount'],mb_substr($i['group'].' · '.$i['text'],0,255),$admin]);}
   else $pdo->prepare('DELETE FROM billing_marks WHERE period=? AND item_key=?')->execute([$month,$k]);$n++;}
  gszAudit($pdo,$admin,$done?'billing_marked':'billing_unmarked',['month'=>$month,'keys'=>count($keys)]);return $n;

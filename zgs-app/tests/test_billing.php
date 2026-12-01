@@ -25,6 +25,7 @@ $p->prepare("INSERT INTO offers(status,client_name,object_name,items_json,vat_mo
 // Schlüsseldienst auf Rechnung + freie „Rechnung offen“
 $p->exec("INSERT INTO quick_notes(kind,title,note) VALUES('invoice','Türöffnung Müller','Tür zugefallen')");$nid=(int)$p->lastInsertId();$p->exec("INSERT INTO lock_jobs(job_date,place,kind,amount_cents,payment,customer,note_id) VALUES('2026-11-12','Gütersloh','zugefallen',12900,'rechnung','Müller',$nid)");
 $p->exec("INSERT INTO quick_notes(kind,title,property_id) VALUES('invoice','Sperrmüll Haus A',1)");$nid2=(int)$p->lastInsertId();
+$p->exec("UPDATE quick_notes SET created_at='2026-11-12 10:00:00'"); // feste Daten: Test darf nicht vom heutigen Monat abhängen
 $d=gszBillingItems($p,'2026-11');$by=[];foreach($d['items'] as $i)$by[$i['key']]=$i;
 bi(isset($by['contract:'.$cA])&&$by['contract:'.$cA]['amount']===18900&&str_contains($by['contract:'.$cA]['text'],'Treppenhausreinigung – wöchentlich u. a.'),'monthly contract');
 bi($by['visits:'.$cB]['qty']===3&&$by['visits:'.$cB]['amount']===10500&&in_array('neu',$by['visits:'.$cB]['badges'],true),'per visit: 3 done tasks × 35 €, new');
@@ -45,6 +46,7 @@ $o=gszBillingItems($p,'2026-10');$ok=[];foreach($o['items'] as $i)$ok[$i['key']]
 bi(gszBillingMark($p,$a,'2026-11',$alpha['keys'],true)===count($alpha['keys']),'mark group');$d2=gszBillingItems($p,'2026-11');bi(count(array_filter($d2['items'],fn($i)=>$i['group']==='HV Alpha GmbH'&&!$i['done']))===0,'all lines of group done');
 bi($p->query("SELECT done_at FROM quick_notes WHERE id=$nid2")->fetchColumn()!==null,'invoice note done in Merkliste too');
 bi(!array_filter(gszBillingItems($p,'2026-12')['items'],fn($i)=>$i['key']==='offer:'.$oid)&&!array_filter(gszBillingItems($p,'2026-12')['items'],fn($i)=>$i['key']==='note:'.$nid2),'billed one-time items gone next month');
+$nov=[];foreach(gszBillingItems($p,'2026-11')['items'] as $i)$nov[$i['key']]=$i;bi(isset($nov['note:'.$nid2])&&$nov['note:'.$nid2]['done'],'note billed for November stays visible as done in November even when ticked off later');
 bi(isset(array_column(gszBillingItems($p,'2026-12')['items'],null,'key')['contract:'.$cA]),'monthly contract again in december');
 bi(gszBillingMark($p,$a,'2026-11',['contract:99999','evil'],true)===0,'unknown keys ignored');
 gszBillingMark($p,$a,'2026-11',['contract:'.$cA,'note:'.$nid2],false);$d3=array_column(gszBillingItems($p,'2026-11')['items'],null,'key');bi(!$d3['contract:'.$cA]['done']&&!$d3['note:'.$nid2]['done'],'undo');
