@@ -1,5 +1,8 @@
 # Changelog
 
+## 01.12.2026 – Sicherheitsprüfung (keine Codeänderung)
+- Bericht `docs/SICHERHEITSPRUEFUNG-2026-12.md`: kein kritischer oder hoher Fund; 1 mittel, 4 niedrig, 2 Hinweise.
+
 ## 01.12.2026 – Google Maps: Aufgaben aus der Messung (Schema bleibt 540)
 - Neue Karte „Was du jetzt tun kannst“ auf der Seite Google-Sichtbarkeit: Das Messgebiet wird in Mitte + 8 Himmelsrichtungen geteilt; die bis zu 3 schwächsten Bereiche (weniger als die Hälfte der Messungen in den Top 3, alle Suchbegriffe zusammen) bekommen konkrete Schritte:
   - Bewertungen sammeln: Kunden aus dem Bereich, die noch nicht gefragt wurden (Schlüsseldienst-Einsätze der letzten 6 Monate über den Einsatzort, aktive Verträge über die Objektadresse) – mit Knopf „Per WhatsApp bitten“.

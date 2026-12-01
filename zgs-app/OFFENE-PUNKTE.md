@@ -33,3 +33,7 @@ Diese Punkte konnten bei der Entwicklung nicht geprüft werden und werden hier n
     Suchbegriff) und mit der Position in der Zentrale vergleichen.
 13. **Geo-Grid – Gerätetest iPhone**: Karte, Antippen eines Punktes, „Das bin ich“ und Rückfall-Raster in Safari.
 14. ~~**STRATO – ausgehendes HTTPS per cURL**~~ – funktioniert, da die erste Messung laut Inhaber durchlief. Ursprünglich: nicht geprüft; zeigt sich beim ersten „Verbindung testen“ (Systemstatus).
+15. **Sicherheit – Einrichtungssperre auf STRATO prüfen:** Im Dateimanager muss unter `private/` im Einrichtungsordner
+    die Datei `complete.json` liegen (siehe docs/SICHERHEITSPRUEFUNG-2026-12.md, Punkt 6). Nicht von hier aus prüfbar.
+16. **Sicherheit – Funde 1–5** (mittel/niedrig) aus docs/SICHERHEITSPRUEFUNG-2026-12.md: Entscheidung des Inhabers, ob und wann
+    sie behoben werden. Punkt 4 ändert Standardwerte und braucht vorher einen Blick in die Live-Einstellungen.
