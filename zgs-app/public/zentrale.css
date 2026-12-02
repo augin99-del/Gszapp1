@@ -910,3 +910,82 @@ ol.applicant-steps li.done{background:#e3f1e8;color:#1f5e1c}ol.applicant-steps l
 .seo-step-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.seo-step-head>span{min-width:0;font-weight:600}.seo-step-head form,.seo-steps form{margin:0;flex:none}
 .seo-cands{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.seo-cands li{display:flex;justify-content:space-between;align-items:center;gap:10px}.seo-cands li>span{display:flex;flex-direction:column;min-width:0}.seo-cands small{color:var(--c-muted)}
 .seo-zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;align-items:end;margin:0 0 var(--s-3)}.seo-zones label{margin:0}.seo-zones input{width:100%}
+
+/* =====================================================================
+   Design-System v1 (12/2026) – benannte Werte, siehe DESIGN-SYSTEM.md. Wirksame Werte der bisherigen Schichten
+   zusammengefasst; neue Namen nur für Farben, die bisher fest im Code standen. Seiten stellen schrittweise um.
+   ===================================================================== */
+:root{
+  --c-bg:#f4f5f3;--c-surface:#ffffff;--c-ink:#0f1411;--c-ink-2:#2c2f33;--c-muted:#6a6e74;--c-line:#e3e6e1;--c-line-2:#d3d8d1;
+  --c-dark:#141a16;--c-accent:#3f8f2f;--c-accent-2:#2b6a20;--c-accent-soft:#edf5e9;--c-focus:#3f8f2f;
+  --c-danger:#b42318;--c-danger-soft:#fde8e4;--c-warn:#c2410c;--c-warn-soft:#fff4e5;--c-info:#1d4ed8;--c-info-soft:#eef2ff;
+  --k-clean:var(--c-accent);--k-waste:#2563eb;--k-outdoor:#65a30d;--k-winter:#0ea5e9;--k-work:#64748b;--k-appointment:#7c3aed;--k-done:#cbd5d0;
+  --c-accent-fill:#357a28; /* Grün für gefüllte Knöpfe: weiße Schrift 5,3:1 (Markengrün #3f8f2f nur 4,05:1) */
+  --fs-xs:.8125rem;--fs-s:.9375rem;--fs-m:1.0625rem;--fs-l:1.25rem;--fs-xl:1.625rem;--fs-xxl:2rem;
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--tap:48px;--tap-min:44px;
+  --r-s:10px;--r-m:16px;--r-l:20px;--r-pill:999px;
+}
+
+/* ---------- Heute (erste Seite im Design-System v1) ---------- */
+.p-index .page-head.hello{margin:0 0 var(--s-2)}
+.p-index .hello-date{margin:0 0 2px;color:var(--c-muted);font-size:var(--fs-s);font-weight:500}
+.p-index .hello h1{font-size:clamp(1.625rem,6.4vw,2rem);letter-spacing:-.02em}
+.today-sum{display:grid;gap:10px;margin:0 0 var(--s-5);padding:2px 0;color:var(--c-ink-2);text-decoration:none;font-size:var(--fs-m)}
+.today-sum progress{appearance:none;-webkit-appearance:none;display:block;width:100%;max-width:420px;height:6px;border:0;border-radius:var(--r-pill);background:var(--c-line);overflow:hidden}
+.today-sum progress::-webkit-progress-bar{background:var(--c-line);border-radius:var(--r-pill)}
+.today-sum progress::-webkit-progress-value{background:var(--c-accent);border-radius:var(--r-pill)}
+.today-sum progress::-moz-progress-bar{background:var(--c-accent);border-radius:var(--r-pill)}
+.p-index .section-title{font-size:var(--fs-m);font-weight:650;letter-spacing:-.005em;text-transform:none;color:var(--c-ink);margin:var(--s-6) 0 var(--s-3)}
+.p-index .section-head{margin-top:var(--s-6)}.p-index .section-head .section-title{margin:0}
+/* Braucht Aufmerksamkeit: gruppierte Liste statt einzelner Kacheln */
+.p-index .attention{display:block;margin:0 0 var(--s-5)}
+.p-index .attention .section-title{margin-top:0}
+.p-index .att-group{margin:0 0 var(--s-2);font-size:var(--fs-s);font-weight:650;letter-spacing:0;text-transform:none;color:var(--c-ink-2)}
+.p-index .att-group.att-now{color:var(--c-danger)}
+.p-index .att-group span{min-width:22px;height:22px;font-size:12px;background:var(--c-line);color:var(--c-ink-2)}
+.p-index .att-group.att-now span{background:var(--c-danger-soft);color:var(--c-danger)}
+.p-index .att-list{display:block;background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-m);box-shadow:var(--shadow);overflow:hidden}
+.p-index .attention .att{min-height:52px;margin:0;padding:var(--s-3) var(--s-4);border:0;border-top:1px solid var(--c-line);border-radius:0;background:transparent;box-shadow:none;opacity:1;font-weight:550}
+.p-index .attention .att:first-child{border-top:0}
+.p-index .attention .att:hover{background:#f7f9f6}
+.p-index .attention .att::before{content:none}
+.p-index .att-list.att-now .att span::before{content:"";display:inline-block;width:8px;height:8px;margin:0 10px 1px 0;border-radius:50%;background:var(--c-danger);vertical-align:middle}
+.att-more{margin:var(--s-3) 0 0}
+.att-more>summary{display:flex;align-items:center;gap:8px;min-height:var(--tap);margin:0;padding:0 var(--s-4);background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-m);cursor:pointer;list-style:none}
+.att-more>summary::-webkit-details-marker{display:none}
+.att-more>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--c-muted);border-bottom:2px solid var(--c-muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.att-more[open]>summary{border-radius:var(--r-m) var(--r-m) 0 0;border-bottom-color:var(--c-line)}
+.att-more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.att-more[open]>.att-list{border-top:0;border-radius:0 0 var(--r-m) var(--r-m);box-shadow:none}
+/* Notdienst: ruhige Leiste */
+.p-index .sos-bar{background:var(--c-surface);border-color:var(--c-line);box-shadow:var(--shadow)}
+.p-index .sos-bar.is-busy{background:var(--c-warn-soft);border-color:#f3d19c}
+/* Der Tag als Fahrplan: senkrechte Linie, ein Punkt je Einsatz (Farbe = Art) */
+.p-index #tag>.blocks,.p-index #tag .blocks{position:relative;padding-left:26px}
+.p-index #tag .blocks::before{content:"";position:absolute;left:8px;top:20px;bottom:20px;width:2px;border-radius:2px;background:var(--c-line-2)}
+.p-index #tag .block{overflow:visible;padding-left:var(--s-4);border-radius:var(--r-m)}
+.p-index #tag .block::before{left:-25px;top:22px;bottom:auto;width:14px;height:14px;border-radius:50%;border:3px solid var(--c-bg);box-sizing:content-box;transform:translateX(-3px)}
+.p-index #tag .block.is-appointment{border-left:1px solid var(--c-line)}
+.p-index #tag .block.is-done{background:transparent}
+/* Rechte Spalte: Überschriften normal geschrieben, Zahlen kleiner */
+.p-index .widget h2{font-size:var(--fs-s);font-weight:650;letter-spacing:0;text-transform:none;color:var(--c-ink)}
+.p-index .w-kpis strong{font-size:1.25rem}
+@media (max-width:1023px){.p-index .top-title{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.att-more>summary::after{transition:none}}
+/* Heute: Tippflächen mindestens 44 px (Textlinks wachsen unsichtbar nach oben/unten, das Layout bleibt gleich) */
+.p-index .sos-form select,.p-index .sos-form button,.p-index .sos-bar .btn{min-height:44px}
+.p-index #tag .block .obj{padding:10px 0;margin:-10px 0}
+.p-index #tag .move>summary{display:inline-flex;align-items:center;min-height:44px}
+.p-index .section-head a,.p-index .w-head a,.p-index .content>p>a,.p-index .cockpit-main>p>a{display:inline-block;padding:12px 0;margin:-12px 0;line-height:20px}
+/* Heute am Handy: Umsatz- und Website-Zahlen nur auf großen Bildschirmen (Details unter Schlüsseldienst/Website) */
+@media (max-width:1023px){.p-index .cockpit-rail .widget:has(.w-kpis){display:none}}
+/* Bausteine v1 – Ladezustand (für alle Seiten vorbereitet, Einsatz je Seite in Phase 3) */
+.is-loading,[aria-busy="true"]{position:relative;pointer-events:none;opacity:.75}
+button[aria-busy="true"]::after,.btn[aria-busy="true"]::after{content:"";width:14px;height:14px;margin-left:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:gsz-spin .8s linear infinite}
+@keyframes gsz-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){button[aria-busy="true"]::after,.btn[aria-busy="true"]::after{animation:none}}
+/* Heute: gefüllte Knöpfe mit ausreichendem Kontrast */
+.p-index button.primary,.p-index .btn.primary,.p-index .top-add{background:var(--c-accent-fill);border-color:var(--c-accent-fill)}
+.p-index button.primary:hover,.p-index .btn.primary:hover,.p-index .top-add:hover{background:var(--c-accent-2);border-color:var(--c-accent-2)}
+.p-index .top-add,.p-index .fab{background:var(--c-accent-fill)!important}
+.p-index .top-add,.p-index .top-search,.p-index .logout-button{min-height:44px;min-width:44px}

@@ -37,3 +37,5 @@ Diese Punkte konnten bei der Entwicklung nicht geprüft werden und werden hier n
     die Datei `complete.json` liegen (siehe docs/SICHERHEITSPRUEFUNG-2026-12.md, Punkt 6). Nicht von hier aus prüfbar.
 16. **Sicherheit – Funde 1–5** (mittel/niedrig) aus docs/SICHERHEITSPRUEFUNG-2026-12.md: Entscheidung des Inhabers, ob und wann
     sie behoben werden. Punkt 4 ändert Standardwerte und braucht vorher einen Blick in die Live-Einstellungen.
+17. **Design v1 „Heute“ am Gerät ansehen:** iPhone (Safari und Home-Bildschirm), iPad hoch/quer, MacBook. Besonders:
+    Fortschrittsbalken, Aufklappen von „Diese Woche“/„Zur Info“, Fahrplan-Linie, Tippen auf „Verschieben“ und den Haken.
