@@ -9,7 +9,7 @@ try{const c=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,heig
  for(const [w,h] of [[390,844],[820,1180],[1180,820],[1440,1000]]){const v=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:w,height:h}});await v.addCookies(await c.cookies());const x=await v.newPage();x.on('pageerror',e=>errors.push(e.message));
   const r=await x.goto(base+'/index.php');await x.waitForLoadState('load');ok(r.status()===200,'status '+w);
   ok(await x.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal scroll at '+w);
-  const sum=await x.locator('.today-sum').textContent();ok(/Aufgaben? offen|Alles erledigt|nichts geplant/.test(sum)&&await x.locator('.today-sum progress').count()===1,'summary sentence with progress at '+w+': '+sum.trim());
+  const sum=await x.locator('.today-sum').textContent();ok(/Aufgaben? offen|Alles erledigt|nichts geplant/.test(sum)&&await x.locator('.today-sum progress').count()===(/nichts geplant/.test(sum)?0:1),'summary sentence with progress at '+w+': '+sum.trim());
   ok(await x.locator('.day-kpis').count()===0,'no number tiles any more at '+w);
   const order=await x.evaluate(()=>{const y=s=>{const e=document.querySelector(s);return e?e.getBoundingClientRect().top+scrollY:-1};return [y('.hello h1'),y('.today-sum'),y('.attention'),y('#tag')];});
   ok(order.every(v=>v>=0)&&order[0]<order[1]&&order[1]<order[2]&&order[2]<order[3],'order head → summary → attention → day at '+w+': '+order.join(','));

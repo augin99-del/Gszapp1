@@ -989,3 +989,4 @@ button[aria-busy="true"]::after,.btn[aria-busy="true"]::after{content:"";width:1
 .p-index button.primary:hover,.p-index .btn.primary:hover,.p-index .top-add:hover{background:var(--c-accent-2);border-color:var(--c-accent-2)}
 .p-index .top-add,.p-index .fab{background:var(--c-accent-fill)!important}
 .p-index .top-add,.p-index .top-search,.p-index .logout-button{min-height:44px;min-width:44px}
+.p-index button.small,.p-index .btn.small{min-height:44px}
