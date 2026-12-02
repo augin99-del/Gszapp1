@@ -9,7 +9,7 @@ try{const c=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,heig
  let main=await p.textContent('main');ok(main.includes('Braucht Aufmerksamkeit')&&await p.locator('.att-group').count()>=1,'grouped attention');ok(await p.locator('.att',{hasText:'Einrichtung:'}).count()===1,'setup hint on Heute');
  ok(await p.locator('.att-group.att-info + .att-list .att',{hasText:'Einrichtung:'}).count()===1,'setup hint is info');
  if(shots)await p.screenshot({path:shots+'/heute.png',fullPage:true});
- await p.locator('.att',{hasText:'Einrichtung:'}).click();ok(p.url().includes('einrichtung.php'),'to setup');main=await p.textContent('main');ok(/\d+ von \d+ erledigt/.test(main)&&main.includes('Wecker läuft')&&await p.locator('.setup-list li').count()>=12,'setup list');
+ await p.locator('.att-more',{has:p.locator('.att',{hasText:'Einrichtung:'})}).locator('summary').click();await p.locator('.att',{hasText:'Einrichtung:'}).click();ok(p.url().includes('einrichtung.php'),'to setup');main=await p.textContent('main');ok(/\d+ von \d+ erledigt/.test(main)&&main.includes('Wecker läuft')&&await p.locator('.setup-list li').count()>=12,'setup list');
  ok(await p.locator('.setup-list li:not(.ok) a.btn').count()>=1,'fix links');if(shots)await p.screenshot({path:shots+'/einrichtung.png',fullPage:true});
  await p.getByRole('button',{name:'Hinweis auf „Heute“ ausblenden'}).click();await p.goto(base+'/index.php');ok(await p.locator('.att',{hasText:'Einrichtung:'}).count()===0,'hidden on Heute');
  await p.goto(base+'/einrichtung.php');await p.getByRole('button',{name:'Hinweis auf „Heute“ wieder anzeigen'}).click();await p.goto(base+'/index.php');ok(await p.locator('.att',{hasText:'Einrichtung:'}).count()===1,'shown again');

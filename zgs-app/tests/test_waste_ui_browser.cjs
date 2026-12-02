@@ -11,7 +11,8 @@ try{
  // 1) Kalender mit Abweichungen (fehlende bisherige Termine) → verständlicher Hinweis, nur „Ohne Aufgaben übernehmen“
  const t1=preview(1,[[8,'Papiertonne','a1@example.invalid'],[8,'Gelber Sack','a2@example.invalid'],[15,'Restmüll','a3@example.invalid'],[22,'Sperrmüll Info','a4@example.invalid']]);
  for(const [w,h] of [[390,844],[820,1180],[1180,820],[1440,900]]){const c=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:w,height:h}});const p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));await login(p);
-  await p.goto(base+'/index.php');const att=p.getByRole('link',{name:'Neue Abfuhrtermine prüfen'});ok(await att.count()===1,'Heute points to the new dates '+w);await att.click();ok(p.url().includes('import='),'one tap opens the check '+w);
+  await p.goto(base+'/index.php');const grp=p.locator('.att-more',{has:p.locator('.att',{hasText:'Neue Abfuhrtermine prüfen'})});if(await grp.count())await grp.locator('summary').click(); // „Diese Woche“ ist eingeklappt
+  const att=p.getByRole('link',{name:'Neue Abfuhrtermine prüfen'});ok(await att.count()===1,'Heute points to the new dates '+w);await att.click();ok(p.url().includes('import='),'one tap opens the check '+w);
   const main=await p.textContent('main');ok(main.includes('Neue Abfuhrtermine prüfen')&&main.includes('Heiligenhäuschenweg 2–4'),'object named '+w);
   ok(!technical.test(main),'no ISO dates, UTC, ids or jargon on the page '+w+': '+(main.match(technical)||[''])[0]);
   ok(await p.locator('.waste-dates li').count()===3&&(await p.locator('.waste-dates li').first().textContent()).includes('Papiertonne, Gelbe Tonne'),'dates grouped per day with bin names '+w);

@@ -1,5 +1,12 @@
 # Changelog
 
+## 02.12.2026 – Design-System v1 und Seite „Heute“ (nur Darstellung, Schema bleibt 540)
+- Neu: `DESIGN-SYSTEM.md` – benannte Werte für Farben, Schrift, Abstände, Rundungen, Schatten und feste Bausteine.
+- „Heute“: Datum als Satz („Heute ist …“), statt vier Zahlenkacheln ein Satz mit Fortschrittsbalken; „Braucht
+  Aufmerksamkeit“ steht vor dem Tagesplan, „Jetzt erledigen“ offen, „Diese Woche“ und „Zur Info“ eingeklappt; der Tag
+  als Fahrplan (Linie mit einem Punkt je Einsatz); Überschriften ohne Großbuchstaben; alle Tippflächen ≥ 44 px;
+  gefüllte grüne Knöpfe mit ausreichendem Kontrast; Umsatz- und Website-Zahlen am Handy ausgeblendet.
+
 ## 01.12.2026 – Sicherheitsprüfung (keine Codeänderung)
 - Bericht `docs/SICHERHEITSPRUEFUNG-2026-12.md`: kein kritischer oder hoher Fund; 1 mittel, 4 niedrig, 2 Hinweise.
 
