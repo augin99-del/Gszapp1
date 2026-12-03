@@ -20,15 +20,15 @@ try{const c=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,heig
  await p.goto(base+`/workers.php?id=${wid}`);const z=p.locator('#zugang');await z.locator('[name=login]').fill('max');await z.locator('[name=password]').fill('Helfer-Test-2026');await Promise.all([p.waitForNavigation(),z.getByRole('button',{name:'Zugang speichern'}).click()]);
  const hc=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:390,height:844},isMobile:true,hasTouch:true});const h=await hc.newPage();h.on('pageerror',e=>errors.push(e.message));
  await h.goto(base+'/helfer.php');await h.locator('[name=login]').fill('max');await h.locator('[name=password]').fill('Helfer-Test-2026');await Promise.all([h.waitForNavigation(),h.getByRole('button',{name:'Anmelden'}).tap()]);
- const t1=h.locator('article.pub-task',{hasText:'Treppenhaus wischen'});await Promise.all([h.waitForNavigation(),t1.getByRole('button',{name:'Start'}).tap()]);
- ok((await t1.textContent()).includes('Checkliste · 0 von 2 erledigt'),'helper sees checklist');await Promise.all([h.waitForNavigation(),t1.locator('button.wk-ck',{hasText:'Licht im Keller prüfen'}).tap()]);
- ok((await h.locator('article.pub-task',{hasText:'Treppenhaus wischen'}).textContent()).includes('1 von 2 erledigt'),'ticked');
- const t1b=h.locator('article.pub-task',{hasText:'Treppenhaus wischen'});await t1b.locator('summary',{hasText:'Mangel melden'}).tap();const df=t1b.locator('.wk-defect form');await df.locator('[name=location]').fill('2. OG');await df.locator('[name=message]').fill('Licht im Flur defekt');
- await Promise.all([h.waitForNavigation(),df.getByRole('button',{name:'Mangel melden'}).tap()]);ok((await h.textContent('main')).includes('Mangel gemeldet'),'defect reported');
+ const t1=h.locator('article.hf-task',{hasText:'Treppenhaus wischen'});await Promise.all([h.waitForNavigation(),t1.getByRole('button',{name:'Start'}).tap()]);
+ ok((await t1.textContent()).includes('Checkliste 0 von 2'),'helper sees checklist');await Promise.all([h.waitForNavigation(),t1.locator('button.wk-ck',{hasText:'Licht im Keller prüfen'}).tap()]);
+ ok((await h.locator('article.hf-task',{hasText:'Treppenhaus wischen'}).textContent()).includes('Checkliste 1 von 2'),'ticked');
+ const t1b=h.locator('article.hf-task',{hasText:'Treppenhaus wischen'});await t1b.locator('summary',{hasText:'Mangel melden'}).tap();const df=t1b.locator('.hf-defect form');await df.locator('[name=location]').fill('2. OG');await df.locator('[name=message]').fill('Licht im Flur defekt');
+ await Promise.all([h.waitForNavigation(),df.getByRole('button',{name:'Mangel senden'}).tap()]);ok((await h.textContent('main')).includes('Mangel gemeldet'),'defect reported');
  if(shots)await h.screenshot({path:shots+'/helfer-checkliste.png',fullPage:true});
- await Promise.all([h.waitForNavigation(),h.locator('article.pub-task',{hasText:'Treppenhaus wischen'}).getByRole('button',{name:'Fertig'}).tap()]);ok((await h.textContent('main')).includes('1 Punkt(e) der Checkliste nicht abgehakt'),'finish notes open point');
- const t2=h.locator('article.pub-task',{hasText:'Winterdienst'});await Promise.all([h.waitForNavigation(),t2.getByRole('button',{name:'Start'}).tap()]);
- const wf=h.locator('article.pub-task',{hasText:'Winterdienst'});ok((await wf.textContent()).includes('Streuprotokoll')&&(await wf.textContent()).includes('Muss bis 06:00 Uhr'),'winter fields');
+ await Promise.all([h.waitForNavigation(),h.locator('article.hf-task',{hasText:'Treppenhaus wischen'}).getByRole('button',{name:'Fertig'}).tap()]);ok((await h.textContent('main')).includes('1 Punkt der Checkliste ist nicht abgehakt'),'finish notes open point');
+ const t2=h.locator('article.hf-task',{hasText:'Winterdienst'});await Promise.all([h.waitForNavigation(),t2.getByRole('button',{name:'Start'}).tap()]);
+ const wf=h.locator('article.hf-task',{hasText:'Winterdienst'});ok((await wf.textContent()).includes('Streuprotokoll')&&(await wf.textContent()).includes('Muss bis 06:00 Uhr'),'winter fields');
  await wf.locator('[name=cleared]').check();await wf.locator('[name=areas]').fill('Gehweg vorne, Eingang');if(shots)await h.screenshot({path:shots+'/helfer-winter.png',fullPage:true});
  await Promise.all([h.waitForNavigation(),wf.getByRole('button',{name:'Fertig'}).tap()]);ok((await h.textContent('main')).includes('Streuprotokoll gespeichert'),'winter saved');
  // Inhaber: Meldung, Streuprotokoll, Leistungsnachweis

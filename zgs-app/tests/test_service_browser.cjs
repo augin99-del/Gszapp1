@@ -62,9 +62,9 @@ try{const c=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:390,heigh
  r=await h.goto(base+'/index.php');ok(!(await h.textContent('body')).includes('Heute')||(await h.locator('[name=password]').count())===1,'helper has no access to the Zentrale');
  r=await h.goto(base+'/meldungen.php');ok((await h.locator('[name=password]').count())===1,'helper cannot open admin pages');
  await h.goto(base+'/helfer.php');await Promise.all([h.waitForNavigation(),h.getByRole('button',{name:'Start'}).tap()]);ok((await h.textContent('main')).includes('Läuft seit'),'started');
- const before=h.locator('form').filter({has:h.locator('[name=label][value=before]')});await before.locator('[name=photo]').setInputFiles({name:'a.jpg',mimeType:'image/jpeg',buffer:jpg});await Promise.all([h.waitForNavigation(),before.getByRole('button',{name:'Hochladen'}).tap()]);
- ok((await h.textContent('main')).includes('1 vorher'),'before photo');await h.locator('[name=note]').fill('Licht 2. OG defekt');await Promise.all([h.waitForNavigation(),h.getByRole('button',{name:'Fertig'}).tap()]);
- hm=await h.textContent('main');ok(hm.includes('Erledigt – danke')&&hm.includes('alles erledigt'),'finished');const wl=q("SELECT * FROM work_logs WHERE worker_id IS NOT NULL")[0];
+ const before=h.locator('form').filter({has:h.locator('[name=label][value=before]')});await Promise.all([h.waitForNavigation(),before.locator('[name=photo]').setInputFiles({name:'a.jpg',mimeType:'image/jpeg',buffer:jpg})]); // Foto lädt nach der Auswahl selbst hoch
+ ok((await before.textContent()).includes('1 Foto'),'before photo');await h.locator('[name=note]').fill('Licht 2. OG defekt');await Promise.all([h.waitForNavigation(),h.getByRole('button',{name:'Fertig'}).tap()]);
+ hm=await h.textContent('main');ok(hm.includes('Erledigt – danke')&&hm.includes('Alles erledigt'),'finished');const wl=q("SELECT * FROM work_logs WHERE worker_id IS NOT NULL")[0];
  ok(wl.ended_at&&wl.notes==='Licht 2. OG defekt'&&q(`SELECT done FROM tasks WHERE title='Treppenhaus wischen'`)[0].done==1,'work log and task done');
  q(`UPDATE worker_accounts SET active=0 WHERE worker_id=${wid}`);await h.goto(base+'/helfer.php');ok((await h.locator('[name=password]').count())===1,'switched-off helper is logged out at once');
  // D: Schlüsseldienst-Einsatz
