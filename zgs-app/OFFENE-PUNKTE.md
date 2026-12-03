@@ -37,3 +37,6 @@ Diese Punkte konnten bei der Entwicklung nicht geprüft werden und werden hier n
     die Datei `complete.json` liegen (siehe docs/SICHERHEITSPRUEFUNG-2026-12.md, Punkt 6). Nicht von hier aus prüfbar.
 16. **Sicherheit – Funde 1–5** (mittel/niedrig) aus docs/SICHERHEITSPRUEFUNG-2026-12.md: Entscheidung des Inhabers, ob und wann
     sie behoben werden. Punkt 4 ändert Standardwerte und braucht vorher einen Blick in die Live-Einstellungen.
+18. **Aushang „Mangel melden.“ nach Vorlage des Inhabers** (`docs/vorlagen/aushang-mangel-melden-entwurf.png`, 03.12.2026):
+    QR-Aushang je Haus in diesem Aufbau erzeugen (echter QR-Code, Objektname, Preise/Telefon aus den Einstellungen)
+    und vorher Texte/Druck prüfen. Entscheidung Inhaber: später, zusammen mit der Seite „Häuser: QR & Portal“.
