@@ -1,5 +1,14 @@
 # Changelog
 
+## 03.12.2026 – Helfer-App nach Design-System v1 (nur Darstellung, Schema bleibt 540)
+- Kopf mit Firmenname, „Abmelden“ als schlichter Textknopf; Begrüßung mit Datum und „Noch N Aufgaben offen.“
+- Jede Aufgabe zeigt ihren Zustand oben: „Offen“, „Läuft seit 9:42 Uhr“, „Erledigt um …“; erledigte Aufgaben eingeklappt am Ende.
+- Statt Adresse mit Postleitzahl ein Knopf „Route“ (öffnet die Karten-App).
+- Foto vorher/nachher: eine große Fläche je Foto; nach der Aufnahme lädt es von selbst hoch und zeigt „✓ 1 Foto“.
+- Vor „Fertig“ steht, was noch fehlt (offene Checklisten-Punkte, kein Foto nachher).
+- Beim Senden zeigt der Knopf, dass er arbeitet, und sendet nicht doppelt; ohne Netz erscheint ein Hinweis und die Knöpfe sind gesperrt.
+- Kleines Skript `public/helfer.js` (nur eigene Datei, nichts von außen); ohne JavaScript funktioniert alles wie bisher.
+
 ## 02.12.2026 – Design-System v1 und Seite „Heute“ (nur Darstellung, Schema bleibt 540)
 - Neu: `DESIGN-SYSTEM.md` – benannte Werte für Farben, Schrift, Abstände, Rundungen, Schatten und feste Bausteine.
 - „Heute“: Datum als Satz („Heute ist …“), statt vier Zahlenkacheln ein Satz mit Fortschrittsbalken; „Braucht

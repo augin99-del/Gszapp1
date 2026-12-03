@@ -39,3 +39,5 @@ Diese Punkte konnten bei der Entwicklung nicht geprüft werden und werden hier n
     sie behoben werden. Punkt 4 ändert Standardwerte und braucht vorher einen Blick in die Live-Einstellungen.
 17. **Design v1 „Heute“ am Gerät ansehen:** iPhone (Safari und Home-Bildschirm), iPad hoch/quer, MacBook. Besonders:
     Fortschrittsbalken, Aufklappen von „Diese Woche“/„Zur Info“, Fahrplan-Linie, Tippen auf „Verschieben“ und den Haken.
+19. **Helfer-App am Handy eines Mitarbeiters ausprobieren:** iPhone und – falls vorhanden – Android: „Foto vorher“ tippen
+    (öffnet die Kamera direkt?), Foto lädt ohne weiteren Tipp, Flugmodus an → Hinweis „Kein Netz“, wieder aus → Knöpfe frei.
