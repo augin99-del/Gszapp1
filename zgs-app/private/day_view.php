@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+/** Art einer Aufgabe für Farbe/Punkt: waste, winter, outdoor, clean oder work (aus dem kleingeschriebenen Titel). */
+function gszTaskKind(string $k):string {return preg_match('/tonne|müll|abfall|abfuhr|biotonne|papier/u',$k)?'waste':(preg_match('/winter|streu|räum|glätte/u',$k)?'winter':(preg_match('/außen|grün|rasen|hecke|laub|garten|beet/u',$k)?'outdoor':(preg_match('/treppen|reinig|fenster|glas|wisch|putz/u',$k)?'clean':'work')));}
 /** Tagesansicht als ruhige Blockliste: Objektname groß, Tätigkeit klein, ein Tipp erledigt, ein Tipp verschiebt. */
 require_once __DIR__.'/planning_engine.php';require_once __DIR__.'/operations.php';
 const GSZ_WEEKDAYS=['','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
@@ -18,7 +20,7 @@ function gszBlockForm(string $action,array $t,string $return,string $extra=''):s
 function gszRenderBlock(array $t,string $return,string $extra=''):string {
  $done=(bool)$t['done'];$obj=$t['property_name']?:'Ohne Objekt';$when=$t['start_time']?'<span class="when">'.e(substr((string)$t['start_time'],0,5)).'</span>':'';
  $move='';if(!$done){$tomorrow=planDate((string)$t['due_date'],1);$move='<details class="move"><summary>Verschieben</summary><div class="move-sheet"><form method="post" action="planner.php">'.gszBlockForm('move',$t,$return,'<input type="hidden" name="to_date" value="'.e($tomorrow).'">').'<button class="small">Auf morgen</button></form><form method="post" action="planner.php">'.gszBlockForm('move',$t,$return).'<label class="sr-only" for="mv'.(int)$t['id'].'">Neues Datum</label><input id="mv'.(int)$t['id'].'" type="date" name="to_date" value="'.e($tomorrow).'" required><button class="small">Verschieben</button></form></div></details>';}
- $k=mb_strtolower((string)$t['title']);$kind=preg_match('/tonne|müll|abfall|abfuhr|biotonne|papier/u',$k)?'waste':(preg_match('/winter|streu|räum|glätte/u',$k)?'winter':(preg_match('/außen|grün|rasen|hecke|laub|garten|beet/u',$k)?'outdoor':(preg_match('/treppen|reinig|fenster|glas|wisch|putz/u',$k)?'clean':'work')));
+ $k=mb_strtolower((string)$t['title']);$kind=gszTaskKind($k);
  return '<article class="block'.($done?' is-done':'').'" data-kind="'.$kind.'"><div class="what"><a class="obj" href="task.php?id='.(int)$t['id'].'">'.e($obj).'</a><span class="act">'.$when.e($t['title']).'</span>'.$extra.$move.'</div><div class="acts"><form method="post" action="planner.php">'.gszBlockForm('toggle',$t,$return,'<input type="hidden" name="done" value="'.($done?'0':'1').'">').'<button class="check" aria-label="'.e(($done?'Wieder öffnen: ':'Erledigt: ').$obj).'" title="'.($done?'Wieder öffnen':'Erledigt').'">'.gszNavIcon('check').'</button></form></div></article>';
 }
 function gszRenderDay(PDO $pdo,string $day,string $return):string {

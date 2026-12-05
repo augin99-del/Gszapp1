@@ -45,3 +45,5 @@ Diese Punkte konnten bei der Entwicklung nicht geprüft werden und werden hier n
     mit Netz erneut senden. Hausverwaltung: „Als erledigt markieren“.
 21. **Firmenname in der Einstellung „Firma“** steht noch auf „Gebäudeservice Zentrum“ und erscheint so auf Meldeseite, Portal,
     Quittung und Mails. Ändern unter Einstellungen (Live-Datenbank – bewusst nicht vom Code geändert).
+22. **Woche/Route am Gerät ansehen** (iPhone, iPad, MacBook). Offen: Die Routen-Vorschau zeigt noch Begriffe aus der Berechnung
+    („Offline-Heuristik / Schätzpuffer“) – Umbenennen braucht eine Änderung an der Logik-Datei und kommt in einem eigenen Schritt.

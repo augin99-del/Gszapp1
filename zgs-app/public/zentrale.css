@@ -991,3 +991,37 @@ button[aria-busy="true"]::after,.btn[aria-busy="true"]::after{content:"";width:1
 .p-index .top-add,.p-index .top-search,.p-index .logout-button{min-height:44px;min-width:44px}
 .p-index button.small,.p-index .btn.small{min-height:44px}
 .p-index .att-more>summary{margin:0}
+
+/* ---------- Woche, Tag, Route, Termine (Design-System v1) ---------- */
+@media (max-width:1023px){.p-planner .top-title,.p-route .top-title,.p-appointments .top-title,.p-task .top-title{visibility:hidden}}
+.p-planner .top-add,.p-route .top-add,.p-appointments .top-add,.p-task .top-add{background:var(--c-accent-fill)!important}
+.p-planner .top-add,.p-planner .top-search,.p-planner .logout-button,.p-route .top-add,.p-route .top-search,.p-route .logout-button,.p-appointments .top-add,.p-appointments .top-search,.p-appointments .logout-button,.p-task .top-add,.p-task .top-search,.p-task .logout-button{min-height:44px;min-width:44px}
+.p-planner button.primary,.p-planner .btn.primary,.p-route button.primary,.p-route .btn.primary,.p-appointments button.primary,.p-appointments .btn.primary,.p-task button.primary,.p-task .btn.primary{background:var(--c-accent-fill);border-color:var(--c-accent-fill)}
+.p-planner button.small,.p-planner .btn.small,.p-route button,.p-appointments button,.p-appointments .btn,.p-task button{min-height:44px}
+/* Woche: Punkt je Art wie auf „Heute“, vergangene freie Tage in einer Zeile */
+.p-planner .week-day h2{font-size:var(--fs-m)}
+.p-planner .week-day h2 a{display:inline-block;padding:12px 0;margin:-12px 0}
+.p-planner .row[data-kind]{position:relative;padding-left:calc(var(--s-4) + 18px)}
+.p-planner .row[data-kind]::before{content:"";position:absolute;left:var(--s-4);top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--k-work)}
+.p-planner .row[data-kind="clean"]::before{background:var(--k-clean)}.p-planner .row[data-kind="waste"]::before{background:var(--k-waste)}
+.p-planner .row[data-kind="outdoor"]::before{background:var(--k-outdoor)}.p-planner .row[data-kind="winter"]::before{background:var(--k-winter)}
+.p-planner .row[data-kind="appointment"]::before{background:var(--k-appointment)}.p-planner .row.is-done::before{background:var(--k-done)}
+.week-free{margin:0 0 var(--s-4);color:var(--c-muted);font-size:var(--fs-s)}
+.p-planner .week-day .muted{margin:0}
+/* Tag: Fahrplan wie auf „Heute“ */
+.p-planner #tag .blocks{position:relative;padding-left:26px}
+.p-planner #tag .blocks::before{content:"";position:absolute;left:8px;top:20px;bottom:20px;width:2px;border-radius:2px;background:var(--c-line-2)}
+.p-planner #tag .block{overflow:visible;padding-left:var(--s-4)}
+.p-planner #tag .block::before{left:-25px;top:22px;bottom:auto;width:14px;height:14px;border-radius:50%;border:3px solid var(--c-bg);box-sizing:content-box;transform:translateX(-3px)}
+.p-planner #tag .block.is-appointment{border-left:1px solid var(--c-line)}
+.p-planner #tag .block .obj{padding:10px 0;margin:-10px 0}
+.p-planner #tag .move>summary{display:inline-flex;align-items:center;min-height:44px}
+.p-planner details.card>summary,.p-route details.card>summary,.p-appointments details.card>summary{min-height:44px;display:flex;align-items:center}
+/* Termine */
+.appt-list{display:grid;margin:0 calc(-1 * var(--s-4)) calc(-1 * var(--s-4))}
+.appt-row{display:flex;gap:var(--s-3);align-items:center;min-height:56px;padding:var(--s-3) var(--s-4);border-top:1px solid var(--c-line);text-decoration:none;color:var(--c-ink)}
+.appt-row:hover{background:#f7f9f6}
+.appt-when{flex:none;width:7.5rem;display:grid;font-weight:650}.appt-when small,.appt-what small{color:var(--c-muted);font-weight:500;font-size:var(--fs-s)}
+.appt-what{min-width:0;display:grid}.appt-row.is-cancelled .appt-what{text-decoration:line-through;color:var(--c-muted)}
+.p-appointments .actions{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0 0 var(--s-4)}
+.p-route main>header a,.p-appointments main>header a{display:inline-block;padding:12px 0;margin:-12px 0}

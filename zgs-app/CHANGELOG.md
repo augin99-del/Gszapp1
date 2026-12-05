@@ -1,5 +1,11 @@
 # Changelog
 
+## 05.12.2026 – Woche, Tag, Route und Termine nach Design-System v1 (nur Darstellung)
+- Woche: vergangene freie Tage in einer Zeile, farbiger Punkt je Art (Reinigung, Abfall, Außenanlage, Winter, Termin) wie auf „Heute“.
+- Tag: Fahrplan-Linie wie auf „Heute“.
+- Route und Termine in Alltagssprache; keine privaten Ortsangaben in den Feldern; Termine mit Wochentag statt „2026-12-05“.
+- Tippflächen ≥ 44 px, Knöpfe mit besserem Kontrast. Gemeinsame Funktion `gszTaskKind()` für die Art einer Aufgabe (gleiche Regeln wie bisher).
+
 ## 05.12.2026 – Portal für Mieter und Hausverwaltungen nach Design-System v1 (nur Darstellung)
 - QR-Meldeseite und Hausverwaltungs-Portal zeigen nur den Objektnamen, keine Adresse mit Postleitzahl.
 - Ohne Netz: Hinweis, nichts wird gesendet, die Eingaben bleiben stehen; mit Netz einfach noch einmal senden.
