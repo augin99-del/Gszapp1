@@ -14,13 +14,13 @@ if(($_SERVER['REQUEST_METHOD']??'')==='POST'){
  catch(Throwable $e){error_log('melden: '.$e->getMessage());$error='Senden hat nicht geklappt. Bitte erneut versuchen oder anrufen.';}
 }
 $tile=function(string $name,array $items)use($old):string{$o='';$i=0;foreach(array_keys($items) as $label){$id=$name.'-'.(++$i);$o.='<label class="tile" for="'.$id.'"><input type="radio" id="'.$id.'" name="'.$name.'" value="'.pe($label).'"'.(($old[$name]??'')===$label?' checked':'').'><span><i>'.gszDefectIcon($label,$name==='kind').'</i>'.pe($label).'</span></label>';}return $o;};
-gszPublicStart('Schaden melden',$company);
+gszPublicStart('Schaden melden',$company,'melden');
 if($done!==null):?>
 <section class="pub-card pub-done" role="status"><div class="pub-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>Danke! Ihre Meldung ist angekommen.</h1>
 <p>Wir kümmern uns darum.<?=$hv?' Die Hausverwaltung sieht den Stand ebenfalls.':''?></p>
 <a class="pub-btn ghost" href="melden.php?k=<?=pe($token)?>">Noch etwas melden</a></section>
 <?php else:?>
-<section class="pub-hero"><p class="pub-hero-kicker">Schadensmeldung</p><h1>Was ist im Haus kaputt?</h1><p class="pub-hero-house"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18 M5 21V7l7-4v18 M12 9h7v12 M8 9h1 M8 13h1 M8 17h1 M15 13h1 M15 17h1"/></svg><span><?=pe($prop['name'])?><?=$prop['address']!==''&&$prop['address']!==$prop['name']?'<small>'.pe($prop['address']).'</small>':''?></span></p>
+<section class="pub-hero"><p class="pub-hero-kicker">Schadensmeldung</p><h1>Was ist im Haus kaputt?</h1><p class="pub-hero-house"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18 M5 21V7l7-4v18 M12 9h7v12 M8 9h1 M8 13h1 M8 17h1 M15 13h1 M15 17h1"/></svg><span><?=pe($prop['name'])?></span></p>
 <ul class="pub-hero-facts"><li>Dauert 1 Minute</li><li>Ohne Anmeldung</li><li>Mit Foto</li></ul></section>
 <?php if($tel!==''):?><a class="pub-sos" href="tel:<?=pe($tel)?>"><span><b>Notfall?</b> Wasserrohrbruch, Heizungsausfall, Sturm</span><strong>Jetzt anrufen</strong></a><?php endif?>
 <?php if($error):?><p class="pub-card pub-err" role="alert"><?=pe($error)?></p><?php endif?>

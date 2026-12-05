@@ -17,15 +17,15 @@ $card=function(array $d,bool $open)use($k,$when,$btn):string{$st=gszDefectState(
  $h='<article class="pub-card pub-defect'.($open?'':' is-done').'" id="m'.$id.'"><div class="pub-row"><strong>'.pe($d['location']!==''?$d['location']:'Meldung').'</strong><span class="pub-tag '.pe($st).'">'.pe(GSZ_DEFECT_STATUS[$st]).'</span></div>';
  $h.='<p class="pub-msg">'.nl2br(pe((string)$d['message'])).'</p><p class="pub-note">Gemeldet am '.pe($when((string)$d['created_at'])).'</p>';
  if($d['photo_name'])$h.='<a class="pub-defect-photo" href="portal_photo.php?k='.$k.'&amp;d='.$id.'"><img src="portal_photo.php?k='.$k.'&amp;d='.$id.'" alt="Foto zur Meldung" loading="lazy"></a>';
- $h.=$open?$btn($id,'done','✓ Erledigt – abhaken','pub-done-btn'):$btn($id,'reopen','Doch nicht erledigt – wieder öffnen','ghost');
+ $h.=$open?$btn($id,'done','Als erledigt markieren','pub-done-btn'):$btn($id,'reopen','Doch nicht erledigt – wieder öffnen','ghost');
  return $h.'</article>';};
-gszPublicStart('Mieter-Meldungen',$company);$ok=(string)($_GET['ok']??'');?>
-<section class="pub-intro"><h1>Mieter-Meldungen</h1><p class="pub-house"><span aria-hidden="true">🏢</span> <?=pe($prop['name'])?><?=$prop['address']!==''&&$prop['address']!==$prop['name']?'<small>'.pe($prop['address']).'</small>':''?></p></section>
+gszPublicStart('Mieter-Meldungen',$company,'portal');$ok=(string)($_GET['ok']??'');?>
+<section class="pub-intro"><h1>Mieter-Meldungen</h1><p class="pub-house"><?=pe($prop['name'])?></p></section>
 <?php if($ok==='abgehakt'):?><p class="pub-card pub-ok" role="status">Erledigt – danke! <?=pe($company)?> sieht das sofort.</p><?php elseif($ok==='geoeffnet'):?><p class="pub-card pub-ok" role="status">Meldung ist wieder offen.</p><?php elseif($ok==='fehler'):?><p class="pub-card pub-err" role="alert">Das hat nicht geklappt. Bitte Seite neu laden.</p><?php endif?>
-<div class="pub-kpis pub-kpis-2"><div><strong><?=count($list['open'])?></strong>offen</div><div><strong><?=count($list['done'])?></strong>erledigt (60 Tage)</div></div>
-<h2>Offen</h2>
-<?php if(!$list['open']):?><section class="pub-card"><p>Keine offenen Meldungen. 👍</p></section><?php endif?>
+<?php $no=count($list['open']);?><p class="pub-sum"><?=$no===0?'Keine offenen Meldungen.':($no===1?'1 offene Meldung.':$no.' offene Meldungen.')?></p>
+
+<?php if(!$list['open']):?><section class="pub-card pub-empty"><p>Gerade ist nichts zu tun. Neue Meldungen der Mieter erscheinen hier, sobald sie eingehen.</p></section><?php endif?>
 <?php foreach($list['open'] as $d)echo $card($d,true);?>
 <?php if($list['done']):?><details class="pub-donelist"><summary>Erledigt (<?=count($list['done'])?>)</summary><?php foreach($list['done'] as $d)echo $card($d,false);?></details><?php endif?>
-<p class="pub-note">Mieter melden über den QR-Code im Treppenhaus. Dieser Link gilt nur für dieses Haus – bitte nicht weitergeben. Bei Bedarf erzeugen wir einen neuen.</p>
+<p class="pub-note">Mieter melden über den QR-Code im Hausflur. Dieser Link gilt nur für dieses Haus. Bitte nicht weitergeben – auf Wunsch erzeugen wir einen neuen.</p>
 <?php gszPublicEnd($phone);

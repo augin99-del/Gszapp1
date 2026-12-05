@@ -41,3 +41,7 @@ Diese Punkte konnten bei der Entwicklung nicht geprüft werden und werden hier n
     Fortschrittsbalken, Aufklappen von „Diese Woche“/„Zur Info“, Fahrplan-Linie, Tippen auf „Verschieben“ und den Haken.
 19. **Helfer-App am Handy eines Mitarbeiters ausprobieren:** iPhone und – falls vorhanden – Android: „Foto vorher“ tippen
     (öffnet die Kamera direkt?), Foto lädt ohne weiteren Tipp, Flugmodus an → Hinweis „Kein Netz“, wieder aus → Knöpfe frei.
+20. **Portal am Handy ausprobieren:** QR-Aushang scannen, Meldung im Keller ohne Netz absenden (Hinweis erscheint, Eingaben bleiben),
+    mit Netz erneut senden. Hausverwaltung: „Als erledigt markieren“.
+21. **Firmenname in der Einstellung „Firma“** steht noch auf „Gebäudeservice Zentrum“ und erscheint so auf Meldeseite, Portal,
+    Quittung und Mails. Ändern unter Einstellungen (Live-Datenbank – bewusst nicht vom Code geändert).

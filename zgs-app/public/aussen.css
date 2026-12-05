@@ -138,3 +138,26 @@ input[type=file]{padding:10px;background:var(--bg)}button,.pub-btn{display:inlin
 .p-helfer .wk-ck.on{background:var(--brand-2);border-color:var(--hf-fill)}.p-helfer .wk-ck.on span{background:var(--hf-fill);border-color:var(--hf-fill);color:var(--hf-fill-ink)}
 .hf-check form{margin:0}
 .p-helfer [hidden]{display:none!important}
+/* ===== Portal und Meldeseite nach Design-System v1 (body.p-melden, .p-portal, .p-gone) ===== */
+.pub-offline{margin:0;padding:12px 16px;background:#fff4e5;color:#3b2a10;font-weight:600;border-bottom:1px solid var(--line)}.pub-offline[hidden]{display:none}
+@media (prefers-color-scheme:dark){.pub-offline{background:#3a2a14;color:#f6e3c4}}
+.p-melden [hidden],.p-portal [hidden]{display:none!important}
+.p-melden .pub-hero-kicker{text-transform:none;letter-spacing:0;font-size:.9375rem;font-weight:600}
+.p-melden .pub-hero-house{align-items:center}
+.p-melden button[aria-busy="true"],.p-portal button[aria-busy="true"]{opacity:.75;pointer-events:none}
+.p-portal button[aria-busy="true"]::after{content:"";width:14px;height:14px;margin-left:8px;display:inline-block;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:pub-spin .8s linear infinite}
+@keyframes pub-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.p-portal button[aria-busy="true"]::after{animation:none}}
+.p-portal .pub-house{background:transparent;padding:0;color:var(--muted);font-weight:600;font-size:1.0625rem}
+.p-portal .pub-intro h1{margin-bottom:2px}
+.pub-sum{margin:12px 0 8px;font-size:1.0625rem;font-weight:600}
+.p-portal h2{font-size:1.0625rem;margin:18px 0 8px}
+.p-portal .pub-defect{border-radius:16px}
+.p-portal .pub-done-btn{min-height:48px}
+.p-portal button.ghost{min-height:48px}
+.p-portal .pub-donelist>summary{display:flex;align-items:center;min-height:48px;font-weight:650;cursor:pointer}
+.p-portal .pub-empty p{margin:0}
+.pub-foot a{display:inline-block;padding:12px 0;margin:-12px 0}
+.p-melden .pub-note a{display:inline-block;padding:12px 0;margin:-12px 0}
+.p-gone .pub-card h1{font-size:1.25rem}
+@media (prefers-color-scheme:light){.p-melden button:not(.ghost),.p-portal button:not(.ghost),.p-gone button:not(.ghost){background:#357a28}}
