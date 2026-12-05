@@ -6,7 +6,7 @@ Nichts davon ist ein Test auf STRATO, auf echten Geräten oder mit echten Bank-/
 | Modul | Seiten | Stand |
 |---|---|---|
 | Heute (Tagesansicht) | index.php | **Design-System v1** (12/2026); lokal geprüft in 390/820/1180/1440 px, kein Gerätetest |
-| Woche / Planung / Route / Termine | planner.php, route.php, appointments.php, task.php | Darstellung neu, Logik unverändert; lokal geprüft |
+| Woche / Planung / Route / Termine | planner.php, route.php, appointments.php, task.php | **Design-System v1** (12/2026); lokal geprüft in 390/820/1180/1440 px, kein Gerätetest |
 | Objekte, Kunden | objects.php (neu), property.php, customers.php, object_import.php | Darstellung neu, Logik unverändert; lokal geprüft |
 | Regelaufgaben, Helfer, Arbeitsnachweise | recurring.php, workers.php, worklogs.php, worklog_*.php | unverändert; lokal geprüft |
 | Portal Mieter/Hausverwaltung | melden.php, portal.php, aussen.js, aussen.css | **Design-System v1** (12/2026); lokal geprüft in 390/820/1180/1440 px, kein Gerätetest |
