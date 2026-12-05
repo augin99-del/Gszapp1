@@ -20,7 +20,7 @@ try{const c=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,heig
  ok(await x.locator('.row[data-kind]').count()>=3&&await x.locator('.row[data-kind="waste"]').count()>=1,'week rows carry their kind');
  ok(!/(Gestern|Heute|Morgen) ·/.test(wk),'day headings without middot');
  const free=await x.locator('.week-free').count(),frei=(wk.match(/Nichts geplant\./g)||[]).length;ok(free<=1,'past free days merged into one line ('+free+'/'+frei+')');
- await x.goto(base+'/appointments.php');const ap=await x.textContent('main');ok(await x.locator('.appt-row').count()>=1&&!/\d{4}-\d{2}-\d{2}/.test(ap)&&/Heute, \d+\.\d+\./.test(ap),'appointments as list with weekday, no ISO date');
+ await x.goto(base+'/appointments.php');const ap=await x.textContent('main');ok(await x.locator('.appt-row').count()>=1&&!/\d{4}-\d{2}-\d{2}/.test(ap)&&/(Heute|Morgen|Mo|Di|Mi|Do|Fr|Sa|So), \d+\.\d+\./.test(ap)&&!/[a-z]+, \d+\. [A-Z][a-z]+, \d/.test(ap),'appointments as list with weekday, no ISO date');
  await x.goto(base+'/planner.php');ok(await x.locator('#tag .blocks').count()>=1,'day view uses the route-style timeline container');
  ok(!errors.length,'no page errors '+errors.join('|'));console.log('woche design browser checks passed: '+n);
 }catch(e){e.message='after check '+n+': '+e.message;throw e;}finally{await b.close();}})().catch(e=>{console.error(String(e.message).replace(/\s+/g,' ').slice(0,400));process.exit(1)});

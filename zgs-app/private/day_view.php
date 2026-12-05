@@ -7,6 +7,8 @@ require_once __DIR__.'/planning_engine.php';require_once __DIR__.'/operations.ph
 const GSZ_WEEKDAYS=['','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 const GSZ_MONTHS=['','Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 function gszDayLabel(string $day,bool $withYear=false):string {$d=new DateTimeImmutable($day);return GSZ_WEEKDAYS[(int)$d->format('N')].', '.(int)$d->format('j').'. '.GSZ_MONTHS[(int)$d->format('n')].($withYear?' '.$d->format('Y'):'');}
+/** Kurzes Datum für Listen: „Heute, 5.12.“, „Morgen, 6.12.“ oder „Mo, 7.12.“ (kein doppeltes Datum). */
+function gszShortDay(string $day,?string $today=null):string {$r=gszRelativeDay($day,$today);$d=new DateTimeImmutable($day);return (in_array($r,['Heute','Morgen','Gestern'],true)?$r:mb_substr(GSZ_WEEKDAYS[(int)$d->format('N')],0,2)).', '.$d->format('j.n.');}
 function gszRelativeDay(string $day,?string $today=null):string {$today??=date('Y-m-d');return match(true){$day===$today=>'Heute',$day===planDate($today,1)=>'Morgen',$day===planDate($today,-1)=>'Gestern',default=>gszDayLabel($day)};}
 /** Blöcke eines Tages in Planungsreihenfolge (gleiche Reihenfolge wie die bisherige Tagesplanung). */
 function gszDayBlocks(PDO $pdo,string $day):array {

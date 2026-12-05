@@ -20,7 +20,7 @@ try{
   ok(await p.locator('article.block .check').first().evaluate(e=>{const r=e.getBoundingClientRect();return r.width>=44&&r.height>=44}),'done button at least 44×44 '+w);
   ok(await p.locator('.obj').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize))>await p.locator('.act').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)),'object name larger than activity '+w);
   ok(main.includes('Braucht Aufmerksamkeit')&&main.includes('neue Mails'),'attention section with new mails '+w);
-  await p.goto(base+'/planner.php?view=week');const week=await p.textContent('main');ok(await p.locator('section.week-day h2 a').count()===7,'week shows seven days '+w);ok(!addressBits.some(x=>week.includes(x)),'no address in week '+w);
+  await p.goto(base+'/planner.php?view=week');const week=await p.textContent('main');ok(await p.locator('section.week-day h2 a').count()+await p.evaluate(()=>[...document.querySelectorAll('.week-free')].reduce((a,e)=>a+(+e.dataset.days||0),0))===7,'week shows seven days '+w);ok(!addressBits.some(x=>week.includes(x)),'no address in week '+w);
   await p.goto(base+'/objects.php');const objs=await p.textContent('main');ok(!addressBits.some(x=>objs.includes(x)),'object list shows names only '+w);
   await p.goto(base+'/property.php?id=1');ok((await p.textContent('main')).includes('33378'),'address visible on object detail page '+w);
   await c.close();}

@@ -1021,7 +1021,7 @@ button[aria-busy="true"]::after,.btn[aria-busy="true"]::after{content:"";width:1
 .appt-list{display:grid;margin:0 calc(-1 * var(--s-4)) calc(-1 * var(--s-4))}
 .appt-row{display:flex;gap:var(--s-3);align-items:center;min-height:56px;padding:var(--s-3) var(--s-4);border-top:1px solid var(--c-line);text-decoration:none;color:var(--c-ink)}
 .appt-row:hover{background:#f7f9f6}
-.appt-when{flex:none;width:7.5rem;display:grid;font-weight:650}.appt-when small,.appt-what small{color:var(--c-muted);font-weight:500;font-size:var(--fs-s)}
+.appt-when{flex:none;width:6.5rem;display:grid;font-weight:650}.appt-when small,.appt-what small{color:var(--c-muted);font-weight:500;font-size:var(--fs-s)}
 .appt-what{min-width:0;display:grid}.appt-row.is-cancelled .appt-what{text-decoration:line-through;color:var(--c-muted)}
 .p-appointments .actions{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0 0 var(--s-4)}
 .p-route main>header a,.p-appointments main>header a{display:inline-block;padding:12px 0;margin:-12px 0}
