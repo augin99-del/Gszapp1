@@ -1,5 +1,11 @@
 # Changelog
 
+## 05.12.2026 – Portal für Mieter und Hausverwaltungen nach Design-System v1 (nur Darstellung)
+- QR-Meldeseite und Hausverwaltungs-Portal zeigen nur den Objektnamen, keine Adresse mit Postleitzahl.
+- Ohne Netz: Hinweis, nichts wird gesendet, die Eingaben bleiben stehen; mit Netz einfach noch einmal senden.
+- Portal: Satz „2 offene Meldungen.“ statt Zahlenkacheln, Knopf „Als erledigt markieren“ mit Ladezustand, kein Doppel-Senden.
+- Ungültiger Link: „Dieser Link gilt nicht mehr.“ mit nächstem Schritt; „Schadensmeldung“ normal statt in Großbuchstaben; grüne Knöpfe mit besserem Kontrast.
+
 ## 03.12.2026 – Helfer-App nach Design-System v1 (nur Darstellung, Schema bleibt 540)
 - Kopf mit Firmenname, „Abmelden“ als schlichter Textknopf; Begrüßung mit Datum und „Noch N Aufgaben offen.“
 - Jede Aufgabe zeigt ihren Zustand oben: „Offen“, „Läuft seit 9:42 Uhr“, „Erledigt um …“; erledigte Aufgaben eingeklappt am Ende.

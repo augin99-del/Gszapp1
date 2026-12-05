@@ -9,6 +9,7 @@ Nichts davon ist ein Test auf STRATO, auf echten Geräten oder mit echten Bank-/
 | Woche / Planung / Route / Termine | planner.php, route.php, appointments.php, task.php | Darstellung neu, Logik unverändert; lokal geprüft |
 | Objekte, Kunden | objects.php (neu), property.php, customers.php, object_import.php | Darstellung neu, Logik unverändert; lokal geprüft |
 | Regelaufgaben, Helfer, Arbeitsnachweise | recurring.php, workers.php, worklogs.php, worklog_*.php | unverändert; lokal geprüft |
+| Portal Mieter/Hausverwaltung | melden.php, portal.php, aussen.js, aussen.css | **Design-System v1** (12/2026); lokal geprüft in 390/820/1180/1440 px, kein Gerätetest |
 | Helfer-App (Mitarbeiter) | helfer.php, helfer.js, aussen.css | **Design-System v1** (12/2026); lokal geprüft in 390/820/1180/1440 px, kein Gerätetest |
 | Abfall360 | waste.php, waste_setup.php, waste_export.php (neu) | **geändert:** ein Block je Objekt/Tag/Richtung, ICS/CSV-Export; lokal geprüft. Echte Anbieterabrufe nicht real geprüft |
 | Mail | mail.php, compose.php, connections.php | **geändert:** Passwort einmal (Vault), Schutzschaltung, neue Liste; lokal geprüft ohne echtes Postfach |
