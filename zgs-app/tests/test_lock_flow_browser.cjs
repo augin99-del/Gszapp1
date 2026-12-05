@@ -1,0 +1,27 @@
+const {chromium}=require('playwright');
+// Türöffnung (Schema 490): Anruf → Preis → Annahme → vor Ort Unterschrift (Canvas) → Abschluss → Quittung per Link. Synthetische Daten.
+(async()=>{const base=process.env.GSZ_TEST_URL;if(!base||!/^https:\/\/127\.0\.0\.1:/.test(base))throw Error('Loopback fixture only');let n=0;const ok=(v,s)=>{n++;if(!v)throw Error(s)};
+const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});const errors=[];const shots=process.env.GSZ_SHOTS||'';
+try{const c=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:390,height:844},isMobile:true,hasTouch:true});const p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.dismiss());
+ await p.goto(base+'/index.php');await p.locator('[name=email]').fill('owner@example.invalid');await p.locator('[name=password]').fill('Local-Test-Only-2026!');await p.getByRole('button',{name:/^Anmelden$/}).click();
+ await p.goto(base+'/einsaetze.php');await p.getByRole('link',{name:/Türöffnung: Anruf/}).click();await p.waitForURL(/tuer\.php/);
+ const f=p.locator('form.tuer-quote');await f.locator('[name=place]').fill('Paderborn');await f.getByRole('button',{name:'Preis berechnen'}).click();
+ let main=await p.textContent('main');ok(main.includes('Am Telefon sagen')&&main.includes('Anfahrt 30 €')&&main.includes('45 km'),'quote with travel');
+ if(shots)await p.screenshot({path:shots+'/tuer-1.png',fullPage:true});
+ const acc=p.locator('form',{has:p.locator('[name=action][value=accept]')});await acc.locator('[name=customer]').fill('Erika Probe');await acc.locator('[name=phone]').fill('0170 1234567');await acc.getByRole('button',{name:/Einsatz annehmen/}).click();
+ await p.waitForURL(/tuer\.php\?id=\d+/);main=await p.textContent('main');ok(main.includes('Einsatz angenommen')&&main.includes('Vor Ort – vor Arbeitsbeginn'),'accepted');
+ const cf=p.locator('#confirm-form');await cf.locator('[name=address]').fill('Probeweg 1, Paderborn');await cf.locator('[name=authorized_by]').selectOption('ausweis');await cf.locator('[name=price_ok]').check();
+ await cf.getByRole('button',{name:/Preis bestätigt/}).click();ok(p.url().includes('tuer.php?id='),'blocked without signature (stays)');ok((await p.textContent('main')).includes('Vor Ort – vor Arbeitsbeginn'),'still step 2');
+ const box=await p.locator('canvas[data-sign-for]').boundingBox();await p.mouse.move(box.x+20,box.y+box.height/2);await p.mouse.down();for(let i=1;i<=12;i++)await p.mouse.move(box.x+20+i*20,box.y+box.height/2+(i%2?18:-18));await p.mouse.up();
+ if(shots)await p.screenshot({path:shots+'/tuer-2.png',fullPage:true});
+ await Promise.all([p.waitForNavigation(),cf.getByRole('button',{name:/Preis bestätigt/}).click()]);main=await p.textContent('main');ok(main.includes('Preis bestätigt und unterschrieben')&&main.includes('3 · Abschluss'),'signed');
+ const ff=p.locator('form',{has:p.locator('[name=action][value=finish]')});await ff.locator('[name=followup_consent]').check();await ff.getByRole('button',{name:/Erledigt – Quittung/}).click();
+ main=await p.textContent('main');ok(main.includes('Erledigt!')&&main.includes('Quittung (PDF)')&&main.includes('Sicherheits-Check vereinbart'),'finished');
+ if(shots)await p.screenshot({path:shots+'/tuer-3.png',fullPage:true});
+ const href=await p.locator('a',{hasText:'Quittung (PDF)'}).getAttribute('href');const anon=await b.newContext({ignoreHTTPSErrors:true});const r=await anon.request.get(base+'/'+href);ok(r.status()===200&&(await r.body()).subarray(0,4).toString()==='%PDF','public receipt link works without login');
+ ok((await anon.request.get(base+'/quittung.php?t='+'0'.repeat(32))).status()===404,'wrong token 404');await anon.close();
+ ok(await p.getByRole('button',{name:/Quittung \+ Bewertung per WhatsApp/}).count()===1,'whatsapp button');
+ await p.goto(base+'/einsaetze.php');ok((await p.textContent('main')).includes('Paderborn'),'listed in Einsätze');
+ ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'390px');
+ ok(!errors.length,'no page errors '+errors.join('|'));console.log('lock flow browser checks passed: '+n);
+}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});

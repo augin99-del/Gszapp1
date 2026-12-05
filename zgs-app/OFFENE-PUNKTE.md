@@ -23,3 +23,20 @@ Diese Punkte konnten bei der Entwicklung nicht geprüft werden und werden hier n
    Anbieter dieselbe Termin-ID mit neuem Datum liefert. Ob der amtliche Kalender (Abfallnavi) das so tut, ist nicht
    real beobachtet. Sonst erscheint die Änderung wie bisher als „Neue Abfuhrtermine prüfen“.
 9. Historische Hinweise in `docs/archiv/` beschreiben ältere Stände und sind keine aktuelle Anleitung.
+10. **Google Search Console**: Anbindung nur mit nachgestellten Google-Antworten getestet. Erster echter Abruf mit dem
+    Dienstkonto des Inhabers steht aus (Schlüssel hochladen → Website wählen → Daten erscheinen).
+11. ~~**Geo-Grid (540) – erste echte Messung**~~ – laut Inhaber am 30.11.2026 durchgelaufen (Ergebnis noch nicht
+    gemeinsam angesehen). Ursprünglich: DataForSEO-Zugang unter Verbindungen eintragen, „Verbindung testen“
+    (kostenlos), Gebiet einrichten, „Jetzt messen“ (≈ 0,12 $). Feldnamen und Zoom sind nur aus Doku-Auszügen
+    übernommen (docs/ANNAHMEN-GEOGRID-540.md) und bis dahin vorläufig.
+12. **Geo-Grid – Abgleich von Hand**: 3 Messpunkte in Google Maps am Handy nachsehen (Standort am Punkt, gleicher
+    Suchbegriff) und mit der Position in der Zentrale vergleichen.
+13. **Geo-Grid – Gerätetest iPhone**: Karte, Antippen eines Punktes, „Das bin ich“ und Rückfall-Raster in Safari.
+14. ~~**STRATO – ausgehendes HTTPS per cURL**~~ – funktioniert, da die erste Messung laut Inhaber durchlief. Ursprünglich: nicht geprüft; zeigt sich beim ersten „Verbindung testen“ (Systemstatus).
+15. **Sicherheit – Einrichtungssperre auf STRATO prüfen:** Im Dateimanager muss unter `private/` im Einrichtungsordner
+    die Datei `complete.json` liegen (siehe docs/SICHERHEITSPRUEFUNG-2026-12.md, Punkt 6). Nicht von hier aus prüfbar.
+16. **Sicherheit – Funde 1–5** (mittel/niedrig) aus docs/SICHERHEITSPRUEFUNG-2026-12.md: Entscheidung des Inhabers, ob und wann
+    sie behoben werden. Punkt 4 ändert Standardwerte und braucht vorher einen Blick in die Live-Einstellungen.
+18. **Aushang „Mangel melden.“ nach Vorlage des Inhabers** (`docs/vorlagen/aushang-mangel-melden-entwurf.png`, 03.12.2026):
+    QR-Aushang je Haus in diesem Aufbau erzeugen (echter QR-Code, Objektname, Preise/Telefon aus den Einstellungen)
+    und vorher Texte/Druck prüfen. Entscheidung Inhaber: später, zusammen mit der Seite „Häuser: QR & Portal“.

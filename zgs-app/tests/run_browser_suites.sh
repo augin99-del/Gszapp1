@@ -5,9 +5,9 @@ set -u
 cd "$(dirname "$0")/.."
 SOCK="${GSZ_TEST_SOCKET:-/run/mysqld/mysqld.sock}"; CERT="${GSZ_TEST_CERT:-/tmp/claude-0/tls/cert.pem}"; KEY="${GSZ_TEST_KEY:-/tmp/claude-0/tls/key.pem}"
 declare -A FIX=(
- [test_zentrale_ui_browser]=tests/dev/screens_fixture.php [test_zentrale_flows_browser]=tests/dev/screens_fixture.php [test_mail_ui_browser]=tests/dev/screens_fixture.php [test_waste_ui_browser]=tests/dev/screens_fixture.php [test_object_rules_browser]=tests/dev/screens_fixture.php
+ [test_zentrale_ui_browser]=tests/dev/screens_fixture.php [test_zentrale_flows_browser]=tests/dev/screens_fixture.php [test_mail_ui_browser]=tests/dev/screens_fixture.php [test_waste_ui_browser]=tests/dev/screens_fixture.php [test_object_rules_browser]=tests/dev/screens_fixture.php [test_gsc_browser]=tests/dev/screens_fixture.php [test_notes_browser]=tests/dev/screens_fixture.php [test_stays_browser]=tests/dev/screens_fixture.php [test_projects_browser]=tests/dev/screens_fixture.php [test_leads_browser]=tests/dev/screens_fixture.php [test_service_browser]=tests/dev/screens_fixture.php [test_push_browser]=tests/dev/screens_fixture.php [test_estate_portfolio_browser]=tests/dev/screens_fixture.php [test_contracts_browser]=tests/dev/screens_fixture.php [test_offers_keys_browser]=tests/dev/screens_fixture.php [test_billing_browser]=tests/dev/screens_fixture.php [test_proof_browser]=tests/dev/screens_fixture.php [test_lock_flow_browser]=tests/dev/screens_fixture.php [test_lock_systems_browser]=tests/dev/screens_fixture.php [test_control_browser]=tests/dev/screens_fixture.php [test_team_browser]=tests/dev/screens_fixture.php [test_sales_browser]=tests/dev/screens_fixture.php [test_company_browser]=tests/dev/screens_fixture.php [test_cleanup_browser]=tests/dev/screens_fixture.php
  [test_browser]=tests/prepare_browser.php [test_estate_browser]=tests/prepare_estate_browser.php [test_estate_settlement_browser]=tests/prepare_estate_settlement_browser.php
- [test_estate_export_browser]=tests/prepare_estate_settlement_browser.php [test_waste_connections_browser]=tests/prepare_waste_connections_browser.php
+ [test_estate_export_browser]=tests/prepare_estate_settlement_browser.php [test_seo_browser]=tests/prepare_seo_browser.php [test_waste_connections_browser]=tests/prepare_waste_connections_browser.php
 )
 suites=("$@"); [ ${#suites[@]} -eq 0 ] && suites=($(ls tests/*_browser.cjs | xargs -n1 basename | sed 's/\.cjs$//'))
 pass=0; fail=0; failed=(); port=8700
@@ -18,6 +18,8 @@ for s in "${suites[@]}"; do
   db="${pre}b$(date +%s%N | tail -c 8)"; mysql -uroot -S "$SOCK" -e "CREATE DATABASE \`$db\` CHARACTER SET utf8mb4" || exit 2
   dsn="mysql:unix_socket=$SOCK;dbname=$db"
   if [ "$fixture" = tests/dev/screens_fixture.php ]; then fout=$(GSZ_TEST_DSN="$dsn" php "$fixture" "$PWD" 2>&1); else fout=$(GSZ_TEST_DSN="$dsn" php "$fixture" 2>&1); fi
+  # Einmal-Übernahme der Inhaber-Werte (owner_setup.php) in Testdaten als erledigt markieren – eigene PHP-Suite prüft sie.
+  mysql -uroot -S "$SOCK" "$db" -e "INSERT INTO app_settings(setting_key,setting_value) VALUES('owner_setup_done','2026-11-30') ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)" 2>/dev/null || true
   sess=$(mktemp -d); qpass="qa$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n')"
   mysql -uroot -S "$SOCK" -e "CREATE OR REPLACE USER 'gszqa'@'localhost' IDENTIFIED BY '$qpass'; GRANT ALL ON \`$db\`.* TO 'gszqa'@'localhost';"
   env GSZ_MAIL_FROM=owner@example.invalid GSZ_DEV_STRICT_HTTPS=1 GSZ_DB_SOCKET="$SOCK" GSZ_DB_NAME="$db" GSZ_DB_USER=gszqa GSZ_DB_PASS="$qpass" GSZ_DB_HOST=localhost php -d session.save_path="$sess" -d display_errors=stderr -S 127.0.0.1:$port -t public tests/dev/router.php >/tmp/claude-0/bsrv-$s.log 2>&1 &
