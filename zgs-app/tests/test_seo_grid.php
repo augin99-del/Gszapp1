@@ -58,8 +58,8 @@ seoCollect($p,$fk,60,$now+8*86400+600);sg((int)$p->query("SELECT COUNT(*) FROM s
 $fk->readyIds=[];seoCollect($p,$fk,0,$now+9*86400+60);$sts=$p->query("SELECT run_status FROM seo_runs WHERE batch_key='$b3'")->fetchAll(PDO::FETCH_COLUMN);sg(in_array('teilweise',$sts,true)&&!in_array('wartet',$sts,true),'after 24h: teilweise/fehlgeschlagen: '.implode(',',$sts));
 // Anbieter-Fehlercode je Aufgabe
 // Kostenbremse
-seoSetCap($p,$a,300);sg(!seoCostPreview($p,$G)['fits'],'preview: does not fit');sgBad(fn()=>seoMeasure($p,$fk,$gid,$a,null,$now+10*86400),GszSeoCapReached::class,'cap reached → nothing created');
-sg((int)$p->query("SELECT COUNT(*) FROM seo_runs WHERE created_at>='".gmdate('Y-m-d H:i:s',$now+10*86400-5)."'")->fetchColumn()===0,'no runs after cap');
+$runsBefore=(int)$p->query('SELECT COUNT(*) FROM seo_runs')->fetchColumn();seoSetCap($p,$a,300);sg(!seoCostPreview($p,$G)['fits'],'preview: does not fit');sgBad(fn()=>seoMeasure($p,$fk,$gid,$a,null,$now+10*86400),GszSeoCapReached::class,'cap reached → nothing created');
+sg((int)$p->query('SELECT COUNT(*) FROM seo_runs')->fetchColumn()===$runsBefore,'no runs after cap');
 sg(seoMeasure($p,$fk,$gid,$a,null,strtotime('2027-01-05 10:00:00 UTC'))['queries']===196,'new month: allowed again');seoSetCap($p,$a,2000);
 // Abgelehnte Anmeldung: Schutzschaltung
 seoAuthReset();$p->exec("UPDATE seo_runs SET run_status='vollstaendig'");$fk2=new FakeSeo();$fk2->fail=new GszSeoProviderError('DataForSEO hat die Anmeldung abgelehnt.',40100,true);
