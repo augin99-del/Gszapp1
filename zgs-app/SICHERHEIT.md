@@ -34,3 +34,11 @@ fremder Konto-IBAN wird abgelehnt.
 ## Paket
 Das STRATO-ZIP enthält keine `config.php`, keine `server-config/`, `secrets/`, `uploads/`, `backups/`, keine Logs,
 keine Testdaten-Dumps. Das Dateimanifest (`private/release_integrity.json`) wird vor jedem Update geprüft.
+
+## Lese-Zugang für das iPhone-Widget (Claude)
+- Nur ein Werkzeug, nur lesen (`private/widget_api.php`). Datenumfang fest im Code, per Test geprüft.
+- Anmeldung nach OAuth 2.1 mit PKCE (S256). Rückgabe ausschließlich an die festen Claude-Adressen; andere Programme werden abgelehnt.
+- Verbinden geht nur im 15-Minuten-Fenster, das der Inhaber mit seinem Passwort öffnet. 8 Fehlversuche schließen es, unabhängig von der IP.
+- Zugriffsschlüssel 1 Stunde, Erneuerung bei jeder Nutzung, nach 180 Tagen ohne Nutzung neu verbinden. Wird ein alter Schlüssel erneut benutzt, endet die Verbindung.
+- Gespeichert werden nur Hash-Werte in `private/secrets/claude-zugang.json` (0600). Ein neues Zentrale-Passwort beendet alle Verbindungen.
+- Die gelesenen Daten (auch Objektnamen, Absender und Betreffzeilen) werden an Claude/Anthropic übertragen. Datenschutz dazu ist vom Inhaber zu klären (Kundendaten, AV-Verträge).

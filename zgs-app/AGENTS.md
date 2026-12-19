@@ -6,6 +6,7 @@ Zuerst START-HIER.md, MODULE-STATUS.md, OFFENE-PUNKTE.md, docs/FAHRPLAN-ZENTRALE
   entfernt ausschließlich die Finanztabellen. Neue Migrationen als 510 usw. mit eigenem Marker, Vertrag in
   `private/setup_schema_contracts.json` über `tests/prepare_setup_contracts.php` und `private/schema_requirements.php` über
   `tests/dev/generate_schema_requirements.php` neu erzeugen.
+- iPhone-Widget/Claude-Lesezugang ohne Schemaänderung: `private/widget_api.php`, `public/widget.php`, `mcp.php`, `mcp_authorize.php`, `mcp_token.php`, `mcp_register.php`, `mcp_meta.php`, `.htaccess`. Datenumfang nur nach Rücksprache mit dem Inhaber erweitern.
 - Nach jeder Codeänderung `php tests/dev/build_release_manifest.php` (Dateimanifest) – sonst verweigert das Update.
 - Tests: `tests/run_php_suites.sh` und `tests/run_browser_suites.sh` (lokale MariaDB, nur leere `gsz_test_*`-Datenbanken,
   synthetische Daten). Siehe tests/README.md.

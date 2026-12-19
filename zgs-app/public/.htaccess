@@ -2,3 +2,12 @@ Options -Indexes
 <FilesMatch "^(config|schema|\.env|composer\.).*">
 Require all denied
 </FilesMatch>
+# Lese-Zugang für das iPhone-Widget: Anmelde-Schlüssel an PHP durchreichen und Standard-Adressen auf mcp_meta.php leiten.
+<IfModule mod_setenvif.c>
+SetEnvIf Authorization "(.+)" HTTP_AUTHORIZATION=$1
+</IfModule>
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^\.well-known/oauth-protected-resource(/mcp\.php)?$ mcp_meta.php?d=resource [L]
+RewriteRule ^\.well-known/(oauth-authorization-server|openid-configuration)$ mcp_meta.php?d=server [L]
+</IfModule>

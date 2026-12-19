@@ -40,3 +40,7 @@ Diese Punkte konnten bei der Entwicklung nicht geprüft werden und werden hier n
 18. **Aushang „Mangel melden.“ nach Vorlage des Inhabers** (`docs/vorlagen/aushang-mangel-melden-entwurf.png`, 03.12.2026):
     QR-Aushang je Haus in diesem Aufbau erzeugen (echter QR-Code, Objektname, Preise/Telefon aus den Einstellungen)
     und vorher Texte/Druck prüfen. Entscheidung Inhaber: später, zusammen mit der Seite „Häuser: QR & Portal“.
+19. **iPhone-Widget – auf STRATO prüfen** (lokal nur mit nachgestelltem Claude getestet, auch über Apache mit PHP als CGI):
+    a) `https://gszintern.de/.well-known/oauth-authorization-server` muss Text mit „issuer“ zeigen, keine Fehlerseite.
+    b) Verbindung in Claude herstellen; danach muss unter Einstellungen → iPhone-Widget „Zuletzt gelesen“ erscheinen.
+    c) Blockt STRATO Anfragen von Claude (Adressbereich 160.79.104.0/21), scheitert a) nicht, aber b).

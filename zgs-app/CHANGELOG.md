@@ -1,5 +1,11 @@
 # Changelog
 
+## 19.12.2026 – Lese-Zugang für das iPhone-Widget (Schema bleibt 540, keine Migration)
+- Neue Seite Einstellungen → iPhone-Widget: Verbindung mit Claude für 15 Minuten freigeben, letzte Nutzung sehen, jederzeit trennen.
+- Claude liest über `mcp.php` nur: Tagesplan heute/morgen (Objektname, Tätigkeit, Uhrzeit), Zahl überfälliger Aufgaben und von ungelesenen Mails Absendername, Betreff, Zeit. Keine Adressen, Notizen, Mailtexte, Anhänge, Finanzen. Keine Schreibfunktion.
+- Nach einem Abruf laufen Mailabruf und Tagesaufgaben wie beim Öffnen der Zentrale nach (gleich gedrosselt), sofern der Server das nach der Antwort erlaubt (FastCGI); sonst bleibt es beim Wecker.
+- `.htaccess`: Anmelde-Schlüssel an PHP durchreichen, zwei Standard-Adressen unter `/.well-known/`.
+
 ## 01.12.2026 – Sicherheitsprüfung (keine Codeänderung)
 - Bericht `docs/SICHERHEITSPRUEFUNG-2026-12.md`: kein kritischer oder hoher Fund; 1 mittel, 4 niedrig, 2 Hinweise.
 
