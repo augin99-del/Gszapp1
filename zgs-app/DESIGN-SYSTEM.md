@@ -85,6 +85,25 @@ Systemschrift `--font`. Stufen: `--fs-xs` 13 px · `--fs-s` 15 px · `--fs-m` 17
 5. Kontrast Text ≥ 4,5 : 1; grüne Schrift immer `--c-accent-2`.
 6. Keine festen Farbwerte in neuen Regeln – nur Tokens.
 
+## 4a. Dunkel (Design v2, 24.12.2026)
+Die Zentrale (zentrale.css) ist dunkel; Helfer-App und Portal (aussen.css) bleiben hell, weil dort bei Tageslicht und ohne
+Vorkenntnis gearbeitet wird. Die Werte stehen im letzten Abschnitt von zentrale.css; feste helle Farben im übrigen Stylesheet
+wurden durch benannte Werte ersetzt.
+
+| Name | Wert | Zweck |
+|---|---|---|
+| --c-bg | #101412 | Seitengrund (mit leichtem grünen/violetten Schimmer) |
+| --c-surface / --c-surface-2 | #191e1b / #222924 | Karten / Felder, Hover |
+| --c-ink / --c-ink-2 / --c-muted | #eef2ee / #c9d3cc / #9aa79f | Text: 14,9 / 11,0 / 6,8 : 1 auf Karte |
+| --c-line / --c-line-2 | #2a322d / #3c4640 | Linien |
+| --c-accent / --c-accent-text | #62bd4f / #86d673 | Grün als Schrift, Punkt, Fortschritt |
+| --c-accent-fill | #357a28 | Grün gefüllt mit weißer Schrift (5,3:1) |
+| --c-danger / -warn / -info (+ -soft) | #ff9182 / #f5ab64 / #9dbcff | Hinweise, je ≥ 6,8:1 auf ihrem Grund |
+| --t-plum / --t-sky / --t-amber / --t-moss | Kacheln „Heute“ | Tag (weiß), Anfragen (dunkelblau), Meldungen (dunkelbraun), Vortage (weiß); je ≥ 5,9:1 |
+
+Regeln: Kacheln nur für Zahlen, die zu einer Handlung führen, und jede Kachel ist ein Link. Höchstens vier Kacheln.
+Ausdruck ist hell. Das Logo bleibt auf weißem Grund.
+
 ## 5. Offen
 
 - `aussen.css` (Helfer-App, Portal, Meldung) auf dieselben Namen umstellen – Phase 3, Seiten 1 und 2.

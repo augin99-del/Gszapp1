@@ -1,5 +1,12 @@
 # Changelog
 
+## 24.12.2026 – Zentrale im dunklen Stil (Design v2, nur Darstellung)
+- Alle Seiten der Zentrale haben einen dunklen Hintergrund mit ruhigen Glasflächen; Leisten oben und unten als dunkles Glas.
+- „Heute“: farbige Kacheln für den Tag (offen/erledigt mit Fortschritt), neue Anfragen, offene Mieter-Meldungen und Aufgaben von Vortagen. Jede Kachel führt zur passenden Seite. Die Zahlen berechnete die Seite schon vorher.
+- Grüne Hauptknöpfe mit weißer Schrift (5,3:1); Texte auf dunklem Grund mindestens 4,5:1. Ausdrucke bleiben hell.
+- Helfer-App und Mieter-Portal bleiben hell (eigenes Stylesheet). Logo unverändert auf weißem Grund.
+- iPhone-Statusleiste und App-Symbol-Start dunkel (theme-color, manifest.json).
+
 ## 05.12.2026 – Woche, Tag, Route und Termine nach Design-System v1 (nur Darstellung)
 - Woche: vergangene freie Tage in einer Zeile, farbiger Punkt je Art (Reinigung, Abfall, Außenanlage, Winter, Termin) wie auf „Heute“.
 - Tag: Fahrplan-Linie wie auf „Heute“.
