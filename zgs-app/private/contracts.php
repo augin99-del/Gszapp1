@@ -32,9 +32,10 @@ function gszContractSourceData(PDO $pdo,int $property):array {
  if(!$p)throw new RuntimeException('Objekt nicht gefunden.');$s=gszContractServicesFromProperty($pdo,$property);$client=(string)($p['customer_name']??'');
  return ['property_id'=>$property,'customer_id'=>$p['customer_id']?(int)$p['customer_id']:null,'client_name'=>$client,'client_address'=>(string)($p['billing_address']??''),'object_name'=>(string)$p['name'],'object_address'=>(string)$p['address'],'services'=>$s['text'],'winter_service'=>$s['winter']?1:0,'customer_kind'=>$client!==''?gszContractGuessKind($client):'business'];
 }
-/** Legt einen Entwurf an (oder gibt den vorhandenen zurück). $auto=true beim automatischen Anlegen mit dem Objekt. */
+/** Legt einen Entwurf an (oder gibt den laufenden Vertrag zurück: Entwurf, versendet, aktiv). $auto=true beim automatischen Anlegen mit dem Objekt. */
 function gszContractCreate(PDO $pdo,?int $admin,int $property,bool $auto=false):int {
- if($existing=gszContractForProperty($pdo,$property))return (int)$existing['id'];
+ // Nur laufende Verträge wiederverwenden. Ist der letzte gekündigt oder beendet, entsteht ein neuer Entwurf (Anschlussvertrag).
+ if(($existing=gszContractForProperty($pdo,$property))&&in_array($existing['status'],['entwurf','versendet','aktiv'],true))return (int)$existing['id'];
  $d=gszContractSourceData($pdo,$property);$consumer=$d['customer_kind']==='consumer';
  $term=max(1,min(60,(int)gszSetting($pdo,'contract_term')?:12));if($consumer)$term=min($term,24);
  $notice=$consumer?1:max(1,min(12,(int)gszSetting($pdo,'contract_notice')?:3));$vat=in_array(gszSetting($pdo,'contract_vat'),['zzgl','inkl','none'],true)?gszSetting($pdo,'contract_vat'):'zzgl';if($consumer&&$vat==='zzgl')$vat='inkl';

@@ -92,7 +92,7 @@ function gszOfferAccept(PDO $pdo,int $admin,array $o,string $day):array {
    ->execute([$o['customer_kind'],$o['client_name'],$o['client_address'],$o['object_name']?:$ct['object_name'],$o['object_address']?:$ct['object_address'],$services,$t[$per]??null,$per,$o['vat_mode'],$o['starts_on'],$consumer?1:0,$consumer?1:0,$consumer?1:0,(trim((string)$ct['special_terms'])!==''?"\n":'').'Grundlage: Angebot '.gszOfferNo($o).' vom '.(new DateTimeImmutable($o['sent_on']?:$day))->format('d.m.Y').'.',$ctId]);}
  $pdo->prepare("UPDATE offers SET status='angenommen',decided_on=?,customer_id=?,property_id=?,contract_id=?,followup_on=NULL,row_version=row_version+1 WHERE id=?")->execute([$day,$cid,$pid,$ctId,(int)$o['id']]);
  if($o['lead_id']){$pdo->prepare('UPDATE leads SET property_id=COALESCE(property_id,?),row_version=row_version+1 WHERE id=?')->execute([$pid,(int)$o['lead_id']]);try{gszLeadStatus($pdo,$admin,(int)$o['lead_id'],'auftrag');}catch(Throwable $e){}}
- return ['customer_id'=>$cid,'property_id'=>$pid,'contract_id'=>$ctId,'new_customer'=>$newC,'new_property'=>$newP,'contract_existed'=>(bool)$existing];
+ return ['customer_id'=>$cid,'property_id'=>$pid,'contract_id'=>$ctId,'new_customer'=>$newC,'new_property'=>$newP,'contract_existed'=>$existing&&(int)$existing['id']===$ctId];
 }
 function gszOfferDelete(PDO $pdo,int $admin,int $id):void {$o=gszOfferGet($pdo,$id);if(!$o||$o['status']!=='entwurf')throw new RuntimeException('Nur Entwürfe können gelöscht werden.');$pdo->prepare('DELETE FROM offers WHERE id=?')->execute([$id]);gszAudit($pdo,$admin,'offer_deleted',['offer'=>$id]);}
 /** Fällige Nachfass-Erinnerungen (für Heute und Push). */
