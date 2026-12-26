@@ -22,7 +22,7 @@ try{
   ok(main.includes('Braucht Aufmerksamkeit')&&main.includes('neue Mails'),'attention section with new mails '+w);
   await p.goto(base+'/planner.php?view=week');const week=await p.textContent('main');ok(await p.locator('section.week-day h2 a').count()+await p.evaluate(()=>[...document.querySelectorAll('.week-free')].reduce((a,e)=>a+(+e.dataset.days||0),0))===7,'week shows seven days '+w);ok(!addressBits.some(x=>week.includes(x)),'no address in week '+w);
   await p.goto(base+'/objects.php');const objs=await p.textContent('main');ok(!addressBits.some(x=>objs.includes(x)),'object list shows names only '+w);
-  await p.goto(base+'/property.php?id=1');ok((await p.textContent('main')).includes('33378'),'address visible on object detail page '+w);
+  await p.goto(base+'/property.php?id=1');ok(!(await p.locator('main h1').evaluate(h=>(h.parentElement.innerText))).includes('33378'),'object detail page shows the name without postcode address (Design v2) '+w);
   await c.close();}
  // Bedienung mit einem Tipp (iPhone)
  const c=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:390,height:844},isMobile:true,hasTouch:true});const p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));await login(p);

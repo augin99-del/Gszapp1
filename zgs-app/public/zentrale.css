@@ -1157,3 +1157,26 @@ nav.actions a[aria-current="page"],nav.actions a.active,.quick-note .chips input
 .w-lead{margin:0 16px 2px;color:var(--c-ink-2);font-size:var(--fs-s)}
 .w-kpis+.mc-wrap{border-top:1px solid var(--c-line);padding-top:10px}
 @media print{.mc-bar{fill:#9ab894}.mc-bar.is-hi{fill:#2f7a26}.mc-val,.mc-lab{fill:#333}}
+/* Objekte, Objektseite, Kunden (Design v2, 12/2026): ruhige Überschriften, Nebenlinks unter der Liste, Kundenliste wie Objektliste */
+.p-property .section-title,.p-objects .section-title,.p-customers .section-title{font-size:var(--fs-m);font-weight:650;letter-spacing:-.005em;text-transform:none;color:var(--c-ink);margin:var(--s-6) 0 var(--s-3)}
+.p-property .section-head{margin-top:var(--s-6)}.p-property .section-head .section-title{margin:0}
+.p-property .section-title.small{font-size:var(--fs-s);color:var(--c-ink-2)}
+.obj-more{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:var(--s-5) 0}
+.obj-more a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s-4);border:1px solid var(--c-line-2);border-radius:999px;color:var(--c-ink-2);text-decoration:none;font-weight:600;font-size:var(--fs-s)}
+.obj-more a:hover{color:var(--c-ink);border-color:var(--c-muted)}
+.cus-search{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-3)}
+.cus-search input[type=search]{flex:1 1 100%;margin:0}
+@media (min-width:700px){.cus-search input[type=search]{flex:1 1 320px}}
+.cus-search .cus-arch{border:0;padding:0;background:none;display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;margin:0;font-weight:500;color:var(--c-ink-2)}
+.cus-search button{min-height:44px}
+.cus-list .name small{display:block;margin-top:2px;font-weight:450;font-size:var(--fs-s);color:var(--c-muted);overflow-wrap:anywhere}
+.cus-list a[aria-current="true"]{background:var(--c-surface-2)}
+.p-customers .card h3{margin:var(--s-5) 0 var(--s-2);font-size:var(--fs-m)}
+.cus-history{margin-top:var(--s-4)}.cus-history pre{font-size:12px;color:var(--c-ink-2)}
+.pager{display:flex;gap:var(--s-3);margin:var(--s-4) 0}.pager a{display:inline-flex;align-items:center;min-height:44px}
+.p-objects details.sub>summary,.p-property details.sub>summary,.p-customers details>summary{display:flex;align-items:center;min-height:44px}
+/* Objektseite: alle Bedienelemente ≥ 44 px (iPhone), Textlinks mit unsichtbarer Tippfläche ohne Layoutsprung */
+.p-property .quick a,.p-property button.small,.p-property .btn.small,.p-property .move>summary,.p-property .more>summary,.p-property input:not([type=checkbox]):not([type=radio]):not([type=hidden]),.p-property select{min-height:44px}
+.p-property .what a.obj,.p-property .section-head a,.p-property .section-head span a{display:inline-block;padding:12px 0;margin:-12px 0}
+.p-property details.more>summary{display:flex;align-items:center;min-height:44px}
+.cus-search .cus-arch{align-items:center;white-space:nowrap;flex:0 0 auto}.cus-search .cus-arch input[type=checkbox]{flex:0 0 auto;width:22px;height:22px;min-height:0;margin:0;padding:0;position:static}
