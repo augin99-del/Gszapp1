@@ -1184,3 +1184,9 @@ nav.actions a[aria-current="page"],nav.actions a.active,.quick-note .chips input
 .p-mail .segmented a{min-height:44px;display:flex;align-items:center;justify-content:center}
 .p-mail main>.att+.mail-shell{margin-top:var(--s-4)}
 .p-compose details>summary{display:flex;align-items:center;min-height:44px}
+/* Abfall (Design v2, 12/2026): ruhige Überschrift, Objektauswahl breit genug, Tippflächen */
+.p-waste .section-title{font-size:var(--fs-m);font-weight:650;letter-spacing:-.005em;text-transform:none;color:var(--c-ink);margin:0}
+.p-waste .waste-filter select{min-width:220px;min-height:44px}
+.p-waste details>summary{display:flex;align-items:center;min-height:44px}
+.p-waste .pager a{display:inline-flex;align-items:center;min-height:44px}
+.p-waste .pager{flex-wrap:wrap}.p-waste .pager a{white-space:nowrap}

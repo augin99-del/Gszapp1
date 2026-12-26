@@ -2383,9 +2383,9 @@
         "public/vertrag.php": "b56725afe84712df5bf06023a6d3008d064e63595451167a03124e11b2a5a707",
         "public/vertrag_pdf.php": "ead5cfbad6d62dc9de17472e4c7e3ab75a7c6024be84e86c37ec261abe941df8",
         "public/vertrieb.php": "0d27a27d8dd275471c1dcefe2f68c01dca7ecd182dcdbd33970189d0885d9037",
-        "public/waste.php": "3b415332db4e762210d9456a3b266e133f1113d817d706315af327cd41543ac6",
+        "public/waste.php": "4a3b36a43a1f0cb3c7254b37dca2b4c4678998203f6277fe10d3ea3db7bde751",
         "public/waste_export.php": "4bc8a596f4d6e8fd367cc81ff775c71fc209bb5f4af59eb6476dd079ae07fb40",
-        "public/waste_setup.php": "d3edbb1c2ea4423570d1447d845e48f65d11ba7ea5d47f6aee94c0830a91ee34",
+        "public/waste_setup.php": "6ba83391bd0d5bd6a35517cb6f90d18ab33fe239d3115adcdd6a5dcfd2e07f05",
         "public/web_calc.php": "b6b1577ff81f5e67df72b31fa4d82aaa54543364354498979f7779240a030e41",
         "public/web_status.php": "33f31fce25b4333eb5a3edeb9c030c33e67f6ae19d5a49dd01b793744b247fc6",
         "public/web_track.php": "fe40ed0b8ccc35ca5ab464a5960e043bebc71b3bb3fd720a789495c8a729ae1a",
@@ -2395,7 +2395,7 @@
         "public/worklog_photo.php": "5080a93ca875e754d774bbdb41689a72dee7922a6ebb9c67e964480029e75b15",
         "public/worklog_photos.php": "32e114e13a94a5bebf18bf5beb025e34bdbc225b494316bdcf26553d1d6bd6b4",
         "public/worklogs.php": "53554eb214d523ff21443a75263016e1d3bed9312ee24ffae10f5981cef2c722",
-        "public/zentrale.css": "fcd55df638ada8416a0abc192784a7283bec4fedfd378768e2407124a30f6f77",
+        "public/zentrale.css": "f0309eb88da4272c29290778ea9e3cb5c4caeaed626a29d880acb5cedcde2015",
         "public/zentrale.js": "50972a6f6e56141acc3894b28fa4f57fa0014133259517de0ce13205d25b9aa4"
     }
 }

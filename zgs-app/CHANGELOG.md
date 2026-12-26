@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.2026 – Abfall im Design v2
+- Überschrift „Nächste Abholungen“ normal statt in Großbuchstaben, Objektauswahl breiter, alle Bedienelemente am iPhone ≥ 44 px.
+- Unter jeder Abholung steht „Tonnen raus heute, 26.12. · rein morgen, 27.12.“, vorher „Raus Heute, 26.12. · rein Morgen“.
+- Weiterblättern heißt „Spätere Abholungen“ bzw. „Frühere Abholungen“, vorher nur „Spätere“.
+- Die Kalender-Einrichtung ohne gewähltes Objekt zeigte den Fachtext „Objekt und Migration360 erforderlich.“ auf weißer Seite. Jetzt führt sie zurück zur Abfall-Seite, mit dem Hinweis „Bitte zuerst ein Objekt wählen: Abfallkalender richtest du beim Objekt ein.“
+- Neuer Test `test_abfall_design_browser` (104 Prüfungen, 4 Breiten). Keine Datenlogik und kein Schema geändert.
+
 ## 26.12.2026 – Mail im Design v2 (kleiner Schritt)
 - Die Mail-Seiten waren schon neu gestaltet und sind im dunklen Stil gut lesbar. Geändert wurde nur, was die Prüfung fand: Die Filter „Alle / Ungelesen / Wichtig“ und „Cc / Bcc“ waren am iPhone 36 px hoch und sind jetzt 44 px. „Postfach einrichten“ klebt nicht mehr an der Ordner-Überschrift.
 - Neuer Test `test_mail_design_browser` (127 Prüfungen; Liste, Nachricht, Neue Mail, Gesendet, leere Suche; 4 Breiten). Keine Logik geändert.
