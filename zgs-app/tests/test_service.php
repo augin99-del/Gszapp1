@@ -45,6 +45,8 @@ sv(!in_array('verworfen',array_column($pd['defects'],'status'),true)&&count($pd[
 sv(count(gszPortalMonths('2026-01-15'))===6&&gszPortalMonths('2026-01-15')[1]==='2025-12'&&gszMonthName('2026-03')==='März 2026','portal months');
 $pdf=gszMonthReportPdf($p,['id'=>1,'name'=>'Musterweg 1','address'=>'Musterweg 1'],$pd);sv(str_starts_with($pdf,'%PDF')&&strlen($pdf)>3000,'monthly report PDF (emoji replaced, not crashing)');
 $pdf=gszAushangPdf($p,['id'=>1,'name'=>'Musterweg 1','address'=>'Musterweg 1'],$t2);sv(str_starts_with($pdf,'%PDF')&&strlen($pdf)>3000,'notice PDF with QR code');
+// Aushang auch ohne Telefon/Preise (Schlüsseldienst-Band entfällt) und mit sehr langem Objektnamen
+$p->exec("DELETE FROM app_settings WHERE setting_key IN ('company_phone','lock_price_day')");$pdf2=gszAushangPdf($p,['id'=>1,'name'=>str_repeat('Sehr langer Objektname ',6),'address'=>''],$t2);sv(str_starts_with($pdf2,'%PDF')&&strlen($pdf2)>3000,'notice PDF without phone and prices');
 gszLinkRenew($p,1,1,'portal',true);sv(gszLinkProperty($p,'portal',$pt)===null&&gszLinks($p,1)['portal_token']===null,'portal switched off');
 // C: Helfer
 $p->exec("INSERT INTO operations_workers(name,kind) VALUES('Max Helfer','employee'),('Erika Andere','employee')");

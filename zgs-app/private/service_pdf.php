@@ -21,7 +21,16 @@ final class GszServicePdf extends tFPDF {
  }
  public function Circle(float $x,float $y,float $r,string $style='F'):void {$this->RoundedRect($x-$r,$y-$r,2*$r,2*$r,$r,$style);}
  /** Text in eine feste Box (x,w), zentriert oder links. */
- public function boxText(float $x,float $y,float $w,float $lh,string $t,float $size,array $rgb=[0,0,0],string $align='C'):float {$this->SetFont('DejaVu','',$size);$this->SetTextColor(...$rgb);$this->SetXY($x,$y);$this->MultiCell($w,$lh,$this->safe($t),0,$align);$this->SetTextColor(0,0,0);return $this->GetY();}
+ public function boxText(float $x,float $y,float $w,float $lh,string $t,float $size,array $rgb=[0,0,0],string $align='C'):float {$this->SetFont('DejaVu','',$size);$this->SetTextColor(...$rgb);if($this->strongW>0)$this->strokeLikeText();$this->SetXY($x,$y);$this->MultiCell($w,$lh,$this->safe($t),0,$align);$this->SetTextColor(0,0,0);return $this->GetY();}
+ /** Fett-Ersatz: nur DejaVuSans regular liegt bei, daher Kontur in Textfarbe (PDF-Textmodus 2). */
+ public float $strongW=0;
+ public function strong(bool $on,float $w=0.25):void {$this->strongW=$on?$w:0;if($on)$this->strokeLikeText();else $this->_out('0 Tr');}
+ private function strokeLikeText():void {$c=(string)$this->TextColor;$this->_out(sprintf('2 Tr %.2F w',$this->strongW));$this->_out(str_ends_with($c,' rg')?substr($c,0,-2).'RG':substr($c,0,-1).'G');}
+ /** Kleinschrift mit Buchstabenabstand (z. B. „OBJEKT“). */
+ public function spaced(float $x,float $y,float $w,string $t,float $size,array $rgb,string $align='L'):void {$this->SetFont('DejaVu','',$size);$this->_out(sprintf('%.2F Tc',1.1));$this->boxText($x,$y,$w,4.5,$t,$size,$rgb,$align);$this->_out('0 Tc');}
+ /** Einfaches Telefon-Symbol aus Linien (keine Symbolschrift nötig). */
+ public function phoneIcon(float $x,float $y,float $r):void {$this->SetLineWidth(0.7);$this->_out(sprintf('%.2F %.2F m %.2F %.2F %.2F %.2F %.2F %.2F c S',($x-$r*0.55)*$this->k,($this->h-($y-$r))*$this->k,($x-$r*1.25)*$this->k,($this->h-($y-$r*0.2))*$this->k,($x+$r*0.2)*$this->k,($this->h-($y+$r*1.25))*$this->k,($x+$r)*$this->k,($this->h-($y+$r*0.55))*$this->k));
+  $this->SetLineWidth(1.3);$this->Line($x-$r*0.75,$y-$r*1.05,$x-$r*0.35,$y-$r*0.65);$this->Line($x+$r*0.65,$y+$r*0.35,$x+$r*1.05,$y+$r*0.75);}
  public function para(float $h,string $t,int $size=10,string $align='L',array $rgb=[0,0,0]):void {$this->SetFont('DejaVu','',$size);$this->SetTextColor(...$rgb);$this->MultiCell(0,$h,$this->safe($t),0,$align);$this->SetTextColor(0,0,0);}
 }
 function gszPdfNew(string $footer=''):GszServicePdf {$p=new GszServicePdf();$p->footerText=$footer;$p->SetMargins(18,16,18);$p->SetAutoPageBreak(true,18);$p->SetTitle('Gebäudeservice Zentrum',true);$p->SetCreator('GSZ-Zentrale',true);return $p;}
@@ -31,33 +40,43 @@ function gszAushangPdf(PDO $pdo,array $prop,string $token):string {$p=gszPdfNew(
 /** Alle Aushänge in einem PDF: je Haus eine Seite. $list: Zeilen mit id, name, address, report_token. */
 function gszAushangAllPdf(PDO $pdo,array $list):string {$p=gszPdfNew();$p->SetAutoPageBreak(false);$n=0;foreach($list as $r)if(!empty($r['report_token'])){gszAushangPage($p,$pdo,$r,(string)$r['report_token']);$n++;}if(!$n)throw new RuntimeException('Noch kein Haus mit QR-Meldung eingerichtet.');return $p->Output('S');}
 function gszAushangPage(GszServicePdf $p,PDO $pdo,array $prop,string $token):void {
- $url=gszReportUrl($pdo,$token);$company=gszSetting($pdo,'company');$phone=gszSetting($pdo,'company_phone');
- $G=[63,143,47];$GD=[43,106,32];$INK=[13,16,14];$MUT=[102,112,104];$SOFT=[237,245,233];$RED=[179,38,30];
+ // Aufbau nach Vorlage des Inhabers (docs/vorlagen/aushang-mangel-melden-entwurf.png): nur Objektname, echter QR-Code, Telefon und Preise aus den Einstellungen.
+ $url=gszReportUrl($pdo,$token);$phone=trim(gszSetting($pdo,'company_phone'));
+ $INK=[17,17,17];$MUT=[68,68,68];$DARK=[28,28,28];$GREEN=[118,196,66];$LIGHT=[205,205,205];
  $p->AddPage();
- // Kopf: Logo auf Weiß, darunter grünes Band mit der Botschaft
- $logo=dirname(__DIR__).'/public/assets/gsz-logo-horizontal.png';if(is_file($logo)){try{$p->Image($logo,18,10,58);}catch(Throwable $e){}}
- $p->boxText(110,13,82,5,'Ihr Hausmeisterservice'."\n".'für dieses Haus',9.5,$MUT,'R');
- $p->SetFillColor(...$G);$p->Rect(0,32,210,46,'F');
- $p->boxText(14,39,182,13,'Schaden im Haus?',34,[255,255,255]);
- $p->boxText(14,55,182,8,'Einfach per Handy melden – in 1 Minute.',17,[230,247,222]);
- $p->boxText(14,65,182,6,'Ohne App · ohne Anmeldung · kostenlos',11,[214,240,203]);
- // QR-Karte
- $p->SetFillColor(255,255,255);$p->SetDrawColor(...$G);$p->SetLineWidth(1.4);$p->RoundedRect(50,86,110,124,7,'FD');$p->SetLineWidth(0.2);
- gszQrPdf($p,$url,57,91,96);
- $p->SetFillColor(...$G);$p->RoundedRect(64,189,82,14,7,'F');$p->boxText(64,192.6,82,7,'Kamera drauf halten',13,[255,255,255]);
+ // Kopf: Logo links (unverändert), Objekt rechts
+ $logo=dirname(__DIR__).'/public/assets/gsz-logo-horizontal.png';if(is_file($logo)){try{$p->Image($logo,15,12,64);}catch(Throwable $e){}}
+ $p->spaced(110,17,85,'OBJEKT',8.5,[90,90,90],'R');$p->strong(true,0.6);$p->boxText(95,21.5,100,7,mb_strimwidth((string)$prop['name'],0,38,'…'),15,$INK,'R');$p->strong(false);
+ $p->SetDrawColor(...$INK);$p->SetLineWidth(0.7);$p->Line(15,37.5,195,37.5);
+ // Botschaft
+ $p->strong(true,3.0);$p->boxText(13,40,182,24.5,"Mangel\nmelden.",74,$INK,'L');$p->strong(false);
+ $p->boxText(15,93,150,8.2,'Etwas kaputt, schmutzig oder gefährlich? Code scannen, kurz beschreiben, fertig.',17.5,$MUT,'L');
+ // QR-Code im Rahmen, darunter der Link für alle ohne Kamera
+ $p->SetLineWidth(0.6);$p->SetFillColor(255,255,255);$p->RoundedRect(15,113,79,79,3,'D');gszQrPdf($p,$url,20.5,115.5,68);
+ $p->boxText(17,184.5,75,3.2,$url,6.2,[110,110,110]);
  // Drei Schritte
- $steps=[['1','Code scannen','Handy-Kamera öffnen und auf den Code richten'],['2','Kurz beschreiben','Ort und Problem antippen, gern ein Foto dazu'],['3','Absenden','Fertig – wir kümmern uns darum']];
- foreach($steps as $i=>[$n,$t,$d]){$cx=40+$i*65;$p->SetFillColor(...$SOFT);$p->Circle($cx,226,8,'F');$p->boxText($cx-8,221.8,16,8,$n,17,$GD);$p->boxText($cx-30,236,60,6,$t,12.5,$INK);$p->boxText($cx-30,242.5,60,4.4,$d,8.6,$MUT);}
- // Beispiele
- $p->boxText(18,256,174,5,'Licht defekt · Haustür klemmt · Wasserfleck · Müllplatz · Schaden im Treppenhaus',9.5,$MUT);
- // Notfall
- $p->SetFillColor(253,236,234);$p->RoundedRect(18,263,174,17,4,'F');
- $p->boxText(22,265,166,4.6,'Notfall? Wasserrohrbruch, Heizungsausfall, Sturmschaden – bitte sofort anrufen:',9.5,$RED);
- $p->boxText(22,270.4,166,7,($phone!==''?$phone.'   ·   ':'').'Gefahr für Leib und Leben: 112',14,$RED);
- // Fuß: Haus, Sprachen, Link
- $p->boxText(18,282,174,4.2,'Haus: '.$prop['name'].($prop['address']!==''?', '.$prop['address']:'').' · '.$company,8.6,$INK);
- $p->boxText(18,286.4,174,3.8,'EN: Report a problem in the building – scan the code.   TR: Binadaki bir sorunu bildirin – kodu tarayın.',7.6,$MUT);
- $p->boxText(18,290.4,174,3.6,$url,6.6,[150,158,152]);
+ $steps=[['1','Code scannen','Mit der Handykamera, ohne App.'],['2','Mangel beschreiben','Ein Satz genügt, gern mit Foto.'],['3','Wir kümmern uns','Die Meldung landet direkt bei uns.']];
+ foreach($steps as $i=>[$n,$t,$d]){$y=133+$i*19;$p->SetLineWidth(0.55);$p->SetDrawColor(...$INK);$p->Circle(110.5,$y,5.6,'D');$p->strong(true,0.6);$p->boxText(104.9,$y-3.1,11.2,6.2,$n,14,$INK);
+  $p->boxText(121,$y-6.2,76,7,$t,16.5,$INK,'L');$p->strong(false);$p->boxText(121,$y+1,76,5.4,$d,12,$MUT,'L');}
+ $p->SetLineWidth(0.3);$p->Line(15,195.5,195,195.5);
+ // Dringend
+ $p->SetLeftMargin(15);$p->SetXY(15,199.5);$p->SetFont('DejaVu','',12);$p->SetTextColor(...$INK);$p->strong(true,0.5);$p->Write(6,$p->safe('Dringend, zum Beispiel Wasserschaden? '));$p->strong(false);$p->SetTextColor(...$MUT);
+ $p->Write(6,$p->safe(($phone!==''?'Bitte direkt anrufen: '.$phone.'. ':'').'Bei Gefahr für Menschen: 112.'));$p->SetTextColor(0,0,0);$p->SetLeftMargin(18);
+ // Schlüsseldienst-Band: nur mit Telefon und Preisen aus den Einstellungen
+ require_once __DIR__.'/lock_flow.php';$pr=[];foreach(['day','evening','night','weekend'] as $t)$pr[$t]=gszLockPrice($pdo,$t);$eur=fn(int $c)=>number_format($c/100,0,',','.').' €';
+ if($phone!==''&&$pr['day']>0){
+  $p->SetFillColor(...$DARK);$p->Rect(0,223,210,74,'F');
+  $p->spaced(15,232,100,'AUSGESPERRT?',10.5,$GREEN,'L');
+  $p->strong(true,1.8);$p->boxText(14,237,185,15,'Türöffnung ab '.$eur(min(array_filter($pr))),42,[255,255,255],'L');
+  $p->SetDrawColor(255,255,255);$p->phoneIcon(17.5,261.2,3.6);$p->strong(true,1.3);$p->SetFont('DejaVu','',30);$tw=$p->GetStringWidth($p->safe($phone));$p->boxText(24,255.5,$tw+4,12,$phone,30,[255,255,255],'L');$p->strong(false);
+  $p->boxText(24+$tw+8,258.5,80,6,'Rund um die Uhr erreichbar',12,$LIGHT,'L');
+  $p->boxText(15,270.5,182,6,'Preis vorab am Telefon · Der Inhaber kommt selbst · Zahlung erst nach geöffneter Tür',10.8,[255,255,255],'L');
+  $parts=['Werktags 6–18 Uhr ab '.$eur($pr['day'])];if($pr['evening'])$parts[]='Mo–Fr 18–22 Uhr ab '.$eur($pr['evening']);
+  if($pr['night']&&$pr['night']===$pr['weekend'])$parts[]='nachts, am Wochenende und an Feiertagen ab '.$eur($pr['night']);else{if($pr['night'])$parts[]='nachts ab '.$eur($pr['night']);if($pr['weekend'])$parts[]='am Wochenende und an Feiertagen ab '.$eur($pr['weekend']);}
+  $t=implode(', ',$parts).'.';
+  $km=(int)gszSetting($pdo,'lock_free_km');$p->boxText(15,279,182,4.4,$t."\n".'Türöffnung ohne Material'.($km>0?', Anfahrt bis '.$km.' km um Gütersloh inklusive':'').'.',9.2,$LIGHT,'L');
+ }
+ $p->SetDrawColor(0,0,0);$p->SetLineWidth(0.2);
 }
 
 /** Bild für das PDF vorbereiten: JPEG/PNG direkt, WebP über GD in ein temporäres JPEG. */
