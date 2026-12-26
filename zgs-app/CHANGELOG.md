@@ -1,5 +1,10 @@
 # Changelog
 
+## 26.12.2026 – Verträge: neuer Vertrag nach Kündigung
+- Fehler behoben: Nach einem gekündigten oder beendeten Vertrag öffnete „Neuer Vertrag“ (auch aus einem angenommenen Angebot) wieder den alten Vertrag. Jetzt entsteht ein neuer Entwurf, der alte bleibt unverändert erhalten. Ein laufender Vertrag (Entwurf, versendet, aktiv) wird wie bisher wiederverwendet, es entstehen keine Doppelten.
+- Objektseite: Bei gekündigtem oder beendetem Vertrag gibt es den Knopf „Neuen Vertrag anlegen“.
+- Tests: `test_contracts` (+3 Prüfungen), `test_contracts_browser` (+5 Prüfungen: kündigen, neuer Entwurf, alter bleibt).
+
 ## 26.12.2026 – Heute: Kästchen „Letzte Mails“
 - Unten in der rechten Spalte von „Heute“ (am iPhone ganz unten) stehen die 3 neuesten Mails aus dem Posteingang mit Absender, Betreff und Uhrzeit. Ungelesene sind fett mit grünem Punkt, für Screenreader mit „Ungelesen:“. Ein Tipp öffnet die Mail, „Alle“ öffnet Mail.
 - Nur lesende Abfrage, die Mail wird dadurch nicht als gelesen markiert (erst beim Öffnen, wie bisher). Leer: „Noch keine Mails im Posteingang.“

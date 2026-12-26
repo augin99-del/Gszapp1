@@ -30,6 +30,14 @@ try{const c=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,heig
  await p.getByRole('button',{name:'Als versendet markieren'}).click();ok(await p.locator('.contract-head .pill',{hasText:'Versendet'}).count()===1,'sent');
  await p.getByRole('button',{name:/Unterschrieben – Vertrag aktiv/}).click();main=await p.textContent('main');ok(await p.locator('.contract-head .pill',{hasText:'Aktiv'}).count()===1&&main.includes('Kündigung möglich bis'),'active with notice date');
  if(shots)await p.screenshot({path:shots+'/vertrag-aktiv.png',fullPage:true});
+ // Kündigen → auf der Objektseite „Neuen Vertrag anlegen“ → neuer Entwurf, der gekündigte bleibt
+ const oldUrl=p.url();await p.locator('summary',{hasText:'Kündigung eintragen'}).click();await p.getByRole('button',{name:'Kündigung speichern'}).click();ok(await p.locator('.contract-head .pill',{hasText:'Gekündigt'}).count()===1,'cancelled');
+ await p.goto(base+'/objects.php?q=Ahornweg');await p.locator('a',{hasText:'Ahornweg 5'}).first().click();await p.waitForLoadState('load');
+ const nb=p.locator('#vertrag').getByRole('button',{name:'Neuen Vertrag anlegen'});ok(await nb.count()===1&&(await nb.boundingBox()).height>=44,'new-contract button on property (≥ 44 px)');
+ await nb.click();await p.waitForURL(/vertrag\.php\?id=\d+/);ok(p.url()!==oldUrl&&await p.locator('.contract-head .pill',{hasText:'Entwurf'}).count()===1,'new draft opened');
+ await p.goto(oldUrl);ok(await p.locator('.contract-head .pill',{hasText:'Gekündigt'}).count()===1,'old contract unchanged');
+ await p.goto(base+'/objects.php?q=Ahornweg');await p.locator('a',{hasText:'Ahornweg 5'}).first().click();await p.waitForLoadState('load');ok(await p.locator('#vertrag .pill',{hasText:'Entwurf'}).count()===1&&await p.locator('#vertrag').getByRole('button',{name:'Neuen Vertrag anlegen'}).count()===0,'property shows the new draft');
+ await p.goto(oldUrl);
  // Übersicht + Bereich + Suche
  await p.goto(base+'/vertraege.php');main=await p.textContent('main');ok(main.includes('Ahornweg 5')&&main.includes('189,00 €'),'listed');ok(/Objekte ohne Vertrag/.test(main),'without-contract counter');
  const before=await p.locator('.list > a').count();await p.getByRole('button',{name:/Entwürfe für .* ohne Vertrag anlegen/}).click();ok((await p.textContent('main')).includes('Vertragsentwürfe angelegt')||(await p.textContent('main')).includes('Vertragsentwurf angelegt'),'bulk drafts');ok(await p.locator('.list > a').count()>before,'more contracts');
