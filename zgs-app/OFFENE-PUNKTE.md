@@ -52,3 +52,4 @@ Diese Punkte konnten bei der Entwicklung nicht geprüft werden und werden hier n
     Statusleiste oben dunkel, Kacheln auf „Heute“ antippen. Seiten außer Heute/Woche sind nur umgefärbt, nicht neu gestaltet:
     bitte melden, wo etwas schwer lesbar ist. Ein an den Home-Bildschirm gehefteter Zentrale-Link zeigt die neue Farbe
     eventuell erst nach neuem Anheften. Entschieden (26.12.2026): kein Umschalter Hell/Dunkel.
+24. **Diagramme auf „Heute“ mit echten Zahlen ansehen** (MacBook/iPad quer): Stimmen „Erledigt diese Woche“ und der Monatsumsatz mit deinem Gefühl? Annahme: Aufgaben, die vor dem Einbau von „erledigt am“ abgehakt wurden, zählen am Fälligkeitstag.

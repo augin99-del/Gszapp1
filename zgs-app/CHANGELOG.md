@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.2026 – Heute: zwei kleine Diagramme in der rechten Spalte
+- „Erledigt diese Woche“: Säulen Mo–So mit der Zahl erledigter Aufgaben je Tag, heute hervorgehoben. Ein Satz vergleicht mit der letzten Woche bis zum gleichen Wochentag.
+- Schlüsseldienst: unter Umsatz und Einsätzen der Umsatz der letzten 6 Monate als Säulen, laufender Monat hervorgehoben. Wie die Zahlen-Kacheln nur ab 1024 px (am Handy ausgeblendet).
+- Nur lesende Abfragen auf vorhandene Spalten (`tasks.completed_on`, `lock_jobs`), kein neues Schema, keine Bibliothek: das SVG erzeugt PHP. Für Screenreader steht jede Zahl zusätzlich in einer versteckten Tabelle.
+- Neuer Test `test_heute_diagramme_browser` (4 Breiten); Testdaten um erfundene erledigte Aufgaben und Einsätze ergänzt.
+
 ## 24.12.2026 – Zentrale im dunklen Stil (Design v2, nur Darstellung)
 - Alle Seiten der Zentrale haben einen dunklen Hintergrund mit ruhigen Glasflächen; Leisten oben und unten als dunkles Glas.
 - „Heute“: farbige Kacheln für den Tag (offen/erledigt mit Fortschritt), neue Anfragen, offene Mieter-Meldungen und Aufgaben von Vortagen. Jede Kachel führt zur passenden Seite. Die Zahlen berechnete die Seite schon vorher.

@@ -1147,3 +1147,13 @@ nav.actions a[aria-current="page"],nav.actions a.active,.quick-note .chips input
   html{scroll-padding-bottom:120px}
   .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 }
+/* Kleine Säulendiagramme in der rechten Spalte (eine Reihe, Werte auf den Säulen, heute/laufender Monat hervorgehoben) */
+.mc-wrap{position:relative;padding:4px 16px 12px}.mc-wrap table.sr-only{display:block;padding:0;border:0;margin:-1px}
+.mc{display:block;width:100%;height:auto;max-height:150px;overflow:visible}
+.mc-base{stroke:var(--c-line-2);stroke-width:1}
+.mc-bar{fill:#538a48}.mc-bar.is-hi{fill:var(--c-accent)}
+.mc-val{fill:var(--c-ink-2);font:600 11px var(--font);font-variant-numeric:tabular-nums}.mc-val.is-hi{fill:var(--c-ink);font-weight:750}
+.mc-lab{fill:var(--c-muted);font:500 11px var(--font)}.mc-lab.is-hi{fill:var(--c-ink);font-weight:700}
+.w-lead{margin:0 16px 2px;color:var(--c-ink-2);font-size:var(--fs-s)}
+.w-kpis+.mc-wrap{border-top:1px solid var(--c-line);padding-top:10px}
+@media print{.mc-bar{fill:#9ab894}.mc-bar.is-hi{fill:#2f7a26}.mc-val,.mc-lab{fill:#333}}
