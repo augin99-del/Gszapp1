@@ -1194,3 +1194,13 @@ nav.actions a[aria-current="page"],nav.actions a.active,.quick-note .chips input
 .w-mail .w-main strong{font-weight:550;color:var(--c-ink-2)}
 .w-mail.is-unread .w-main strong{font-weight:750;color:var(--c-ink)}
 .w-mail.is-unread .w-main strong::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--c-accent);vertical-align:middle}
+/* Design v2: Anfragen, Merkliste, Immobilien – Tippflächen ≥ 44 px, Überschriften in normaler Schreibweise */
+:is(.p-leads,.p-notes) .seg-tabs a{min-height:44px}
+.p-leads .lead-actions :is(.btn,button),.p-leads .lead :is(button,summary),.p-leads details>summary{min-height:44px}
+.p-leads .lead-actions :is(.btn,button){display:inline-flex;align-items:center;justify-content:center}
+.p-notes .quick-note .date input,.p-notes :is(.note-edit,.move,.more)>summary,.p-notes main button{min-height:44px}
+.p-notes :is(.note-edit,.move,.more)>summary{display:flex;align-items:center}
+.p-immobilien .section-title{text-transform:none;letter-spacing:0;font-size:var(--fs-m,1rem)}
+.p-immobilien .menu-btn .menu a{min-height:44px}
+.p-leads :is(button.small,.btn.small){min-height:44px}
+.p-notes .quick-note details.more>summary{display:flex;align-items:center;min-height:44px}

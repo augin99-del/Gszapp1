@@ -1,5 +1,10 @@
 # Changelog
 
+## 26.12.2026 – Design v2: Anfragen, Merkliste, Immobilien
+- Anfragen und Merkliste: Reiter, Knöpfe, aufklappbare Zeilen und das Datumsfeld sind jetzt mindestens 44 px hoch.
+- Immobilien: Die Hauskarten zeigen nur den Hausnamen, keine Adresse mit PLZ. „Häuser“ und „Zu erledigen“ stehen in normaler Schreibweise. Die Menüeinträge sind 44 px hoch.
+- Neuer Test `test_drei_seiten_design_browser` (104 Prüfungen, 4 Breiten). Funde stehen in `docs/reviews/anfragen-merkliste-immobilien-2026-12.md`.
+
 ## 26.12.2026 – Aushang „Mangel melden.“ nach Vorlage
 - Der QR-Aushang je Haus (Häuser → „Aushang (PDF)“, auch „Alle Aushänge“) hat den Aufbau aus der Vorlage des Inhabers: großes „Mangel melden.“, echter QR-Code mit Link darunter, drei Schritte, Hinweis „Dringend … 112“, dunkles Band „Türöffnung ab … €“ mit Telefon und Preisen.
 - Auf dem Aushang steht nur der Objektname, keine Adresse. Telefon, Türöffnungs-Preise und Freiradius kommen aus den Einstellungen. Ohne Telefon oder Preis entfällt das dunkle Band.
