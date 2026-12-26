@@ -1,5 +1,10 @@
 # Changelog
 
+## 26.12.2026 – Design v2: Anfragen, Merkliste, Immobilien
+- Anfragen und Merkliste: Reiter, Knöpfe, aufklappbare Zeilen und das Datumsfeld sind jetzt mindestens 44 px hoch.
+- Immobilien: Die Hauskarten zeigen nur den Hausnamen, keine Adresse mit PLZ. „Häuser“ und „Zu erledigen“ stehen in normaler Schreibweise. Die Menüeinträge sind 44 px hoch.
+- Neuer Test `test_drei_seiten_design_browser` (104 Prüfungen, 4 Breiten). Funde stehen in `docs/reviews/anfragen-merkliste-immobilien-2026-12.md`.
+
 ## 26.12.2026 – Aushang „Mangel melden.“ nach Vorlage
 - Der QR-Aushang je Haus (Häuser → „Aushang (PDF)“, auch „Alle Aushänge“) hat den Aufbau aus der Vorlage des Inhabers: großes „Mangel melden.“, echter QR-Code mit Link darunter, drei Schritte, Hinweis „Dringend … 112“, dunkles Band „Türöffnung ab … €“ mit Telefon und Preisen.
 - Auf dem Aushang steht nur der Objektname, keine Adresse. Telefon, Türöffnungs-Preise und Freiradius kommen aus den Einstellungen. Ohne Telefon oder Preis entfällt das dunkle Band.
@@ -40,6 +45,9 @@
 - Schlüsseldienst: unter Umsatz und Einsätzen der Umsatz der letzten 6 Monate als Säulen, laufender Monat hervorgehoben. Wie die Zahlen-Kacheln nur ab 1024 px (am Handy ausgeblendet).
 - Nur lesende Abfragen auf vorhandene Spalten (`tasks.completed_on`, `lock_jobs`), kein neues Schema, keine Bibliothek: das SVG erzeugt PHP. Für Screenreader steht jede Zahl zusätzlich in einer versteckten Tabelle.
 - Neuer Test `test_heute_diagramme_browser` (4 Breiten); Testdaten um erfundene erledigte Aufgaben und Einsätze ergänzt.
+
+## 26.12.2026 – Test Geo-Grid nicht mehr vom Datum abhängig (nur Test)
+- `test_seo_grid`: Die Prüfung „nach erreichter Monatsgrenze keine neue Messung“ vergleicht jetzt die Anzahl der Messungen vorher und nachher. Vorher verglich sie die echte Datenbank-Uhrzeit mit einem gespielten Datum und schlug seit dem 10.12.2026 immer fehl. Programm unverändert.
 
 ## 24.12.2026 – Zentrale im dunklen Stil (Design v2, nur Darstellung)
 - Alle Seiten der Zentrale haben einen dunklen Hintergrund mit ruhigen Glasflächen; Leisten oben und unten als dunkles Glas.

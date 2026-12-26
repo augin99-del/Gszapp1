@@ -12,6 +12,7 @@ Nichts davon ist ein Test auf STRATO, auf echten Geräten oder mit echten Bank-/
 | Portal Mieter/Hausverwaltung | melden.php, portal.php, aussen.js, aussen.css | **Design-System v1** (12/2026); lokal geprüft in 390/820/1180/1440 px, kein Gerätetest |
 | Helfer-App (Mitarbeiter) | helfer.php, helfer.js, aussen.css | **Design-System v1** (12/2026); lokal geprüft in 390/820/1180/1440 px, kein Gerätetest |
 | Zentrale gesamt (Farben) | zentrale.css, layout.php, manifest.json | **Design v2 dunkel** (24.12.2026): alle Zentrale-Seiten dunkel; Seiten ohne eigene Überarbeitung nur umgefärbt; lokal geprüft in 390/820/1180/1440 px, kein Gerätetest |
+| Anfragen, Merkliste, Immobilien | leads.php, notes.php, immobilien.php | **Design v2** (26.12.2026): Tippflächen ≥ 44 px, Hauskarten ohne Adresse, Überschriften normal geschrieben; Test `test_drei_seiten_design_browser` |
 | Abfall360 | waste.php, waste_setup.php, waste_export.php (neu) | **geändert:** ein Block je Objekt/Tag/Richtung, ICS/CSV-Export; lokal geprüft. Echte Anbieterabrufe nicht real geprüft; **Design v2** (26.12.2026): ruhige Überschrift, „Tonnen raus heute …“, Tippflächen ≥ 44 px, Einrichtung ohne Objekt mit Hinweis statt Fachtext |
 | Mail | mail.php, compose.php, connections.php | **geändert:** Passwort einmal (Vault), Schutzschaltung, neue Liste; **Design v2** (26.12.2026): Filter und Cc/Bcc ≥ 44 px, Abstand unter dem Postfach-Hinweis; lokal geprüft ohne echtes Postfach |
 | Eigene Immobilien | estate.php, estate_settlements.php | unverändert; lokal geprüft |
