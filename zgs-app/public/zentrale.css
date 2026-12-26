@@ -1136,3 +1136,14 @@ nav.actions a[aria-current="page"],nav.actions a.active,.quick-note .chips input
   body{background:#fff}.tile{box-shadow:none;border:1px solid #ccc;background:#fff!important;color:#000!important}
 }
 .seg-tabs a[aria-current="page"] .count,.segmented a[aria-current="page"] .count,nav.actions a[aria-current="page"] .count{color:#dfe7e1}
+/* Untere Leiste (iPhone, iPad hoch): schwebende Leiste wie ein Dock, aktiver Punkt als helle Pille */
+@media (max-width:1023px){
+  .tabbar{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto;padding:6px;gap:2px;border:1px solid var(--c-line-2);border-radius:28px;background:rgba(22,27,24,.9);box-shadow:0 14px 36px rgba(0,0,0,.5);grid-template-columns:repeat(6,minmax(0,1fr))}
+  .tabbar a{min-height:52px;border-radius:22px;color:var(--c-muted)}
+  .tabbar a[aria-current="page"]{background:var(--c-dark);color:#fff}
+  .tabbar a[aria-current="page"] svg{stroke:var(--c-accent-text)}
+  .tabbar .badge{transform:translate(12px,-14px);box-shadow:0 0 0 2px rgba(22,27,24,.9)}
+  .content{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+  html{scroll-padding-bottom:120px}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+}

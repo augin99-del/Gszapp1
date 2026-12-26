@@ -6,6 +6,7 @@
 - Grüne Hauptknöpfe mit weißer Schrift (5,3:1); Texte auf dunklem Grund mindestens 4,5:1. Ausdrucke bleiben hell.
 - Helfer-App und Mieter-Portal bleiben hell (eigenes Stylesheet). Logo unverändert auf weißem Grund.
 - iPhone-Statusleiste und App-Symbol-Start dunkel (theme-color, manifest.json).
+- iPhone und iPad hoch: untere Leiste schwebt als abgerundete Leiste, der aktive Bereich ist hell hervorgehoben.
 
 ## 05.12.2026 – Woche, Tag, Route und Termine nach Design-System v1 (nur Darstellung)
 - Woche: vergangene freie Tage in einer Zeile, farbiger Punkt je Art (Reinigung, Abfall, Außenanlage, Winter, Termin) wie auf „Heute“.

@@ -27,6 +27,8 @@ try{const c=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,heig
   ok(tiles.some(t=>t.c.includes('t-leads')&&t.href==='leads.php')&&tiles.some(t=>t.c.includes('t-late')),'leads and late tiles with fixture data at '+w);
   const rows=await x.locator('.tiles .tile').evaluateAll(t=>[...new Set(t.map(e=>Math.round(e.getBoundingClientRect().top)))].length);
   ok(w<700?rows>=2:(w>=1024?rows===1:rows<=2),'tile rows at '+w+': '+rows);
+  if(w<1024){const tb=await x.evaluate(()=>{const t=document.querySelector('.tabbar'),r=t.getBoundingClientRect(),c=document.querySelector('.content');return {gap:innerHeight-r.bottom,side:r.left,rad:parseFloat(getComputedStyle(t).borderTopLeftRadius),h:r.height,pad:parseFloat(getComputedStyle(c).paddingBottom),cur:getComputedStyle(t.querySelector('a[aria-current=page]')).backgroundColor}});
+   ok(tb.gap>=8&&tb.side>=8&&tb.rad>=20,'floating tab bar at '+w+': '+JSON.stringify(tb));ok(tb.pad>=tb.h+tb.gap,'content clears the tab bar at '+w);ok(tb.cur!=='rgba(0, 0, 0, 0)','active tab highlighted at '+w);}
   await v.close();}
  // Drucken bleibt hell
  await p.goto(base+'/index.php');await p.emulateMedia({media:'print'});
