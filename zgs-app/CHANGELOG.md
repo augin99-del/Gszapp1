@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.2026 – Aushang „Mangel melden.“ nach Vorlage
+- Der QR-Aushang je Haus (Häuser → „Aushang (PDF)“, auch „Alle Aushänge“) hat den Aufbau aus der Vorlage des Inhabers: großes „Mangel melden.“, echter QR-Code mit Link darunter, drei Schritte, Hinweis „Dringend … 112“, dunkles Band „Türöffnung ab … €“ mit Telefon und Preisen.
+- Auf dem Aushang steht nur der Objektname, keine Adresse. Telefon, Türöffnungs-Preise und Freiradius kommen aus den Einstellungen. Ohne Telefon oder Preis entfällt das dunkle Band.
+- Weggefallen gegenüber dem alten Aushang: Zeile auf Englisch/Türkisch, Beispiel-Liste, Firmenzeile im Fuß.
+- Logo unverändert. Keine neue Schrift (Fettdruck über Kontur der vorhandenen DejaVu-Schrift).
+- Test: `test_service` (+1 Prüfung: ohne Telefon/Preise, langer Objektname).
+
 ## 26.12.2026 – Verträge: neuer Vertrag nach Kündigung
 - Fehler behoben: Nach einem gekündigten oder beendeten Vertrag öffnete „Neuer Vertrag“ (auch aus einem angenommenen Angebot) wieder den alten Vertrag. Jetzt entsteht ein neuer Entwurf, der alte bleibt unverändert erhalten. Ein laufender Vertrag (Entwurf, versendet, aktiv) wird wie bisher wiederverwendet, es entstehen keine Doppelten.
 - Objektseite: Bei gekündigtem oder beendetem Vertrag gibt es den Knopf „Neuen Vertrag anlegen“.
