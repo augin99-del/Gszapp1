@@ -57,9 +57,43 @@ function gszSearch(PDO $pdo,string $q):array {
 }
 
 /** Rechte Spalte auf „Heute“ (Computer): die wichtigsten Zahlen und Listen aus allen Bereichen. */
+/** Kleines Säulendiagramm als SVG (eine Reihe, ohne Bibliothek). $pts: [[Beschriftung, Wert, Anzeigetext, hervorheben], …].
+ *  Werte stehen auf den Säulen (außer 0), eine versteckte Tabelle trägt alle Werte für Screenreader. */
+function gszColumnsSvg(array $pts,string $caption):string {
+ $n=max(1,count($pts));$W=320;$H=128;$top=18;$base=100;$band=$W/$n;$bw=min(24,$band*.56);$max=max(1,max(array_map(fn($p)=>(float)$p[1],$pts)));
+ $svg='<svg class="mc" viewBox="0 0 '.$W.' '.$H.'" role="img" aria-label="'.e($caption).'" preserveAspectRatio="xMidYMid meet"><line class="mc-base" x1="0" y1="'.$base.'" x2="'.$W.'" y2="'.$base.'"/>';
+ $rows='';
+ foreach(array_values($pts) as $i=>[$label,$val,$shown,$hi]){
+  $cx=$band*$i+$band/2;$x=$cx-$bw/2;$h=$val>0?max(4,($base-$top)*(float)$val/$max):0;$y=$base-$h;$r=min(4,$h/2,$bw/2);
+  if($h>0)$svg.='<path class="mc-bar'.($hi?' is-hi':'').'" d="M'.round($x,1).' '.$base.'V'.round($y+$r,1).'Q'.round($x,1).' '.round($y,1).' '.round($x+$r,1).' '.round($y,1).'H'.round($x+$bw-$r,1).'Q'.round($x+$bw,1).' '.round($y,1).' '.round($x+$bw,1).' '.round($y+$r,1).'V'.$base.'Z"><title>'.e($label.': '.$shown).'</title></path>';
+  if($val>0)$svg.='<text class="mc-val'.($hi?' is-hi':'').'" x="'.round($cx,1).'" y="'.round($y-5,1).'" text-anchor="middle">'.e($shown).'</text>';
+  $svg.='<text class="mc-lab'.($hi?' is-hi':'').'" x="'.round($cx,1).'" y="'.($base+18).'" text-anchor="middle">'.e($label).'</text>';
+  $rows.='<tr><th scope="row">'.e($label).'</th><td>'.e($shown).'</td></tr>';
+ }
+ return '<div class="mc-wrap">'.$svg.'</svg><table class="sr-only"><caption>'.e($caption).'</caption>'.$rows.'</table></div>';
+}
+/** Erledigte Aufgaben je Tag dieser Woche (Mo–So) und Summe der Vorwoche bis zum gleichen Wochentag (fairer Vergleich). Erledigt-Tag: completed_on, sonst Fälligkeitstag. */
+function gszWeekDone(PDO $pdo,DateTimeZone $tz):array {
+ $today=new DateTimeImmutable('today',$tz);$mon=$today->modify('monday this week');$prev=$mon->modify('-7 days');
+ $q=$pdo->prepare('SELECT COALESCE(completed_on,due_date) d,COUNT(*) n FROM tasks WHERE done=1 AND COALESCE(completed_on,due_date) BETWEEN ? AND ? GROUP BY d');$q->execute([$prev->format('Y-m-d'),$mon->modify('+6 days')->format('Y-m-d')]);
+ $by=[];foreach($q->fetchAll(PDO::FETCH_ASSOC) as $r)$by[$r['d']]=(int)$r['n'];
+ $days=[];$sum=0;$last=0;for($i=0;$i<7;$i++){$d=$mon->modify("+$i days")->format('Y-m-d');$days[]=[$d,$by[$d]??0];$sum+=$by[$d]??0;if($mon->modify("+$i days")<=$today)$last+=$by[$prev->modify("+$i days")->format('Y-m-d')]??0;}
+ return ['days'=>$days,'sum'=>$sum,'last'=>$last,'today'=>$today->format('Y-m-d')];
+}
+/** Schlüsseldienst-Umsatz der letzten $n Monate (ältester zuerst), in Cent. */
+function gszLockMonths(PDO $pdo,DateTimeZone $tz,int $n=6):array {
+ $first=(new DateTimeImmutable('first day of this month',$tz))->modify('-'.($n-1).' months');
+ $q=$pdo->prepare("SELECT DATE_FORMAT(job_date,'%Y-%m') m,COALESCE(SUM(amount_cents),0) c FROM lock_jobs WHERE job_date>=? GROUP BY m");$q->execute([$first->format('Y-m-01')]);
+ $by=[];foreach($q->fetchAll(PDO::FETCH_ASSOC) as $r)$by[$r['m']]=(int)$r['c'];
+ $out=[];for($i=0;$i<$n;$i++){$m=$first->modify("+$i months")->format('Y-m');$out[]=[$m,$by[$m]??0];}return $out;
+}
 function gszCockpitRail(PDO $pdo):string {
  $h='';$w=function(string $title,string $link,string $linkText,string $body)use(&$h){$h.='<section class="widget"><div class="w-head"><h2>'.e($title).'</h2><a href="'.e($link).'">'.e($linkText).'</a></div>'.$body.'</section>';};
  $tz=new DateTimeZone('Europe/Berlin');$ago=function(string $ts)use($tz):string{$d=(new DateTimeImmutable($ts.' UTC'))->setTimezone($tz);$m=(int)round((time()-$d->getTimestamp())/60);return $m<60?'vor '.max(1,$m).' Min.':($m<1440?'vor '.intdiv($m,60).' Std.':$d->format('d.m.'));};
+ try{$wd=gszWeekDone($pdo,$tz);$short=['Mo','Di','Mi','Do','Fr','Sa','So'];$pts=[];foreach($wd['days'] as $i=>[$d,$v])$pts[]=[$short[$i],$v,(string)$v,$d===$wd['today']];
+  $diff=$wd['sum']-$wd['last'];$wdName=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'][(int)(new DateTimeImmutable($wd['today']))->format('N')-1];
+  $cmp=$wd['last']===0&&$wd['sum']===0?'Diese Woche noch nichts erledigt.':($wd['sum']===1?'1 Aufgabe erledigt':$wd['sum'].' Aufgaben erledigt').($diff===0?', so viele wie letzte Woche bis '.$wdName.'.':', '.abs($diff).($diff>0?' mehr':' weniger').' als letzte Woche bis '.$wdName.'.');
+  $w('Erledigt diese Woche','planner.php?view=week','Woche','<p class="w-lead">'.e($cmp).'</p>'.gszColumnsSvg($pts,'Erledigte Aufgaben je Tag dieser Woche'));}catch(Throwable $e){}
  try{$rows=$pdo->query("SELECT id,name,company,service,place,status,created_at FROM leads WHERE note<>'[gelöscht]' AND status IN ('neu','kontaktiert','angebot') ORDER BY FIELD(status,'neu','kontaktiert','angebot'),created_at DESC LIMIT 4")->fetchAll(PDO::FETCH_ASSOC);
   $b='';foreach($rows as $r)$b.='<a class="w-row" href="leads.php#anfrage-'.(int)$r['id'].'"><span class="w-main"><strong>'.e(($r['name']?:$r['company'])?:'Anfrage').'</strong><small>'.e(trim(($r['service']?:'Anfrage').' · '.$r['place'],' ·')).'</small></span><span class="w-side"><span class="st st-'.e($r['status']).'">'.e(['neu'=>'Neu','kontaktiert'=>'Kontaktiert','angebot'=>'Angebot'][$r['status']]).'</span><small>'.e($ago((string)$r['created_at'])).'</small></span></a>';
   $w('Offene Anfragen','leads.php','Alle',$b?:'<p class="w-empty">Keine offenen Anfragen.</p>');}catch(Throwable $e){}
@@ -69,7 +103,8 @@ function gszCockpitRail(PDO $pdo):string {
  try{$m=(new DateTimeImmutable('first day of this month',$tz))->format('Y-m-01');$pm=(new DateTimeImmutable('first day of last month',$tz))->format('Y-m-01');
   $q=$pdo->prepare('SELECT COUNT(*) n,COALESCE(SUM(amount_cents),0) c FROM lock_jobs WHERE job_date BETWEEN ? AND LAST_DAY(?)');$q->execute([$m,$m]);$a=$q->fetch(PDO::FETCH_ASSOC);$q->execute([$pm,$pm]);$b2=$q->fetch(PDO::FETCH_ASSOC);
   $diff=(int)$b2['c']?(int)round(((int)$a['c']-(int)$b2['c'])/(int)$b2['c']*100):null;
-  $w('Schlüsseldienst · '.['','Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][(int)substr($m,5,2)],'einsaetze.php','Details','<div class="w-kpis"><div><strong>'.number_format((int)$a['c']/100,0,',','.').' €</strong><small>Umsatz'.($diff!==null?' · <span class="'.($diff>=0?'up':'down').'">'.($diff>=0?'+':'').$diff.' % zum Vormonat</span>':'').'</small></div><div><strong>'.(int)$a['n'].'</strong><small>Einsätze</small></div></div>');}catch(Throwable $e){}
+  $mon=['','Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];$lm=gszLockMonths($pdo,$tz);$lpts=[];foreach($lm as $k=>[$ym,$c])$lpts[]=[$mon[(int)substr($ym,5,2)],$c,number_format($c/100,0,',','.').' €',$k===count($lm)-1];
+  $w('Schlüsseldienst · '.['','Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][(int)substr($m,5,2)],'einsaetze.php','Details','<div class="w-kpis"><div><strong>'.number_format((int)$a['c']/100,0,',','.').' €</strong><small>Umsatz'.($diff!==null?' · <span class="'.($diff>=0?'up':'down').'">'.($diff>=0?'+':'').$diff.' % zum Vormonat</span>':'').'</small></div><div><strong>'.(int)$a['n'].'</strong><small>Einsätze</small></div></div>'.gszColumnsSvg($lpts,'Schlüsseldienst-Umsatz der letzten 6 Monate'));}catch(Throwable $e){}
  try{require_once __DIR__.'/leads.php';$s=gszWebStats($pdo,7);$t=$s['totals'];$k=$t['call']+$t['whatsapp']+$t['form'];
   $w('Website · 7 Tage','website.php','Details','<div class="w-kpis"><div><strong>'.number_format($t['view'],0,',','.').'</strong><small>Aufrufe</small></div><div><strong>'.$k.'</strong><small>Kontakte (Anruf, WhatsApp, Formular)</small></div></div>');}catch(Throwable $e){}
  try{$rows=$pdo->query("SELECT * FROM push_events WHERE kind NOT IN ('test','day') ORDER BY created_at DESC LIMIT 4")->fetchAll(PDO::FETCH_ASSOC);if($rows){require_once __DIR__.'/push.php';

@@ -45,4 +45,11 @@ foreach($tx as $i=>[$a,$day,$amt,$pur,$cp]){$day=min($day,$today->format('Y-m-d'
 $p->exec("INSERT INTO estate_payments(bank_transaction_id,paid_on,amount_cents,description,request_key,created_by) SELECT id,booked_on,amount_cents,'Miete Anna Beispiel','".str_repeat('a',64)."',1 FROM estate_bank_transactions WHERE external_id='fx0'");
 $pay=(int)$p->lastInsertId();foreach([['rent',52000],['operating',11000],['heating',6000]] as $k=>[$comp,$amt])$p->prepare('INSERT INTO estate_allocations(payment_id,lease_id,charge_id,component,amount_cents,allocation_from,allocation_to,request_key,created_by) VALUES(?,?,?,?,?,?,?,?,1)')->execute([$pay,1,1,$comp,$amt,$comp==='rent'?null:$month,$comp==='rent'?null:$today->format('Y-m-t'),hash('sha256','fa'.$k)]);
 if(is_file($root.'/private/waste_blocks.php')){require_once $root.'/private/waste_blocks.php';$p->beginTransaction();wasteMergeOpenBlocks($p,1);$p->commit();}
+// Erfundene Zahlen für die Diagramme auf „Heute“: erledigte Aufgaben dieser und letzter Woche, Schlüsseldienst-Einsätze der letzten Monate
+try{$mon=$today->modify('monday this week');$ins=$p->prepare('INSERT INTO tasks(title,due_date,done,completed_on) VALUES(?,?,1,?)');
+ foreach([0=>3,1=>2,2=>4,3=>1,4=>2,5=>0,6=>0] as $i=>$n){$dd=$mon->modify("+$i days");if($dd>$today)continue;for($k=0;$k<$n;$k++)$ins->execute(['Erledigt (Beispiel)',$dd->format('Y-m-d'),$dd->format('Y-m-d')]);}
+ foreach([0=>2,1=>3,2=>2,3=>3,4=>1] as $i=>$n){$dd=$mon->modify('-7 days')->modify("+$i days")->format('Y-m-d');for($k=0;$k<$n;$k++)$ins->execute(['Erledigt (Beispiel)',$dd,$dd]);}
+ $lj=$p->prepare("INSERT INTO lock_jobs(job_date,place,kind,amount_cents,payment) VALUES(?,'Gütersloh','zugefallen',?,'bar')");$first=$today->modify('first day of this month');
+ foreach([5=>[9000,12000],4=>[8900,9500,11000],3=>[12000,15000,9000,8900],2=>[9900],1=>[11000,14000,8900],0=>[9500,12500]] as $back=>$amts)foreach($amts as $k=>$a)$lj->execute([$first->modify("-$back months")->modify('+'.min(27,$k*3).' days')->format('Y-m-d'),$a]);
+}catch(Throwable $e){}
 echo "Screen fixture ready.\n";
