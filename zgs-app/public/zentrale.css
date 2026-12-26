@@ -1190,3 +1190,7 @@ nav.actions a[aria-current="page"],nav.actions a.active,.quick-note .chips input
 .p-waste details>summary{display:flex;align-items:center;min-height:44px}
 .p-waste .pager a{display:inline-flex;align-items:center;min-height:44px}
 .p-waste .pager{flex-wrap:wrap}.p-waste .pager a{white-space:nowrap}
+/* Heute: Widget „Letzte Mails“ – gelesene Absender ruhiger, ungelesene fett mit grünem Punkt */
+.w-mail .w-main strong{font-weight:550;color:var(--c-ink-2)}
+.w-mail.is-unread .w-main strong{font-weight:750;color:var(--c-ink)}
+.w-mail.is-unread .w-main strong::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--c-accent);vertical-align:middle}

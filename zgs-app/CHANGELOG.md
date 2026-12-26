@@ -1,5 +1,10 @@
 # Changelog
 
+## 26.12.2026 – Heute: Kästchen „Letzte Mails“
+- Unten in der rechten Spalte von „Heute“ (am iPhone ganz unten) stehen die 3 neuesten Mails aus dem Posteingang mit Absender, Betreff und Uhrzeit. Ungelesene sind fett mit grünem Punkt, für Screenreader mit „Ungelesen:“. Ein Tipp öffnet die Mail, „Alle“ öffnet Mail.
+- Nur lesende Abfrage, die Mail wird dadurch nicht als gelesen markiert (erst beim Öffnen, wie bisher). Leer: „Noch keine Mails im Posteingang.“
+- Neuer Test `test_heute_mail_browser` (44 Prüfungen, 4 Breiten).
+
 ## 26.12.2026 – Abfall im Design v2
 - Überschrift „Nächste Abholungen“ normal statt in Großbuchstaben, Objektauswahl breiter, alle Bedienelemente am iPhone ≥ 44 px.
 - Unter jeder Abholung steht „Tonnen raus heute, 26.12. · rein morgen, 27.12.“, vorher „Raus Heute, 26.12. · rein Morgen“.

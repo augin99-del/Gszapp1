@@ -48,6 +48,7 @@ Diese Punkte konnten bei der Entwicklung nicht geprüft werden und werden hier n
 22. **Woche/Route am Gerät ansehen** (iPhone, iPad, MacBook). Offen: Die Routen-Vorschau zeigt noch Begriffe aus der Berechnung
     („Offline-Heuristik / Schätzpuffer“) – Umbenennen braucht eine Änderung an der Logik-Datei und kommt in einem eigenen Schritt.
 
+22a. **GSZ-UPDATE-542 hochgeladen (26.12.2026):** läuft laut Inhaber („passt, das funktioniert“). Server-Stand: Programm 542, Datenbank 540. Pull Requests #5–#15 bitte noch der Reihe nach übernehmen, damit GitHub zum Server passt.
 23. **Dunkle Zentrale am Gerät ansehen** (iPhone Safari und Home-Bildschirm, iPad, MacBook): Lesbarkeit draußen bei Sonne,
     Statusleiste oben dunkel, Kacheln auf „Heute“ antippen. Seiten außer Heute/Woche sind nur umgefärbt, nicht neu gestaltet:
     bitte melden, wo etwas schwer lesbar ist. Ein an den Home-Bildschirm gehefteter Zentrale-Link zeigt die neue Farbe
