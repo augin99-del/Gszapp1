@@ -46,6 +46,9 @@
 - Nur lesende Abfragen auf vorhandene Spalten (`tasks.completed_on`, `lock_jobs`), kein neues Schema, keine Bibliothek: das SVG erzeugt PHP. Für Screenreader steht jede Zahl zusätzlich in einer versteckten Tabelle.
 - Neuer Test `test_heute_diagramme_browser` (4 Breiten); Testdaten um erfundene erledigte Aufgaben und Einsätze ergänzt.
 
+## 26.12.2026 – Test Geo-Grid nicht mehr vom Datum abhängig (nur Test)
+- `test_seo_grid`: Die Prüfung „nach erreichter Monatsgrenze keine neue Messung“ vergleicht jetzt die Anzahl der Messungen vorher und nachher. Vorher verglich sie die echte Datenbank-Uhrzeit mit einem gespielten Datum und schlug seit dem 10.12.2026 immer fehl. Programm unverändert.
+
 ## 24.12.2026 – Zentrale im dunklen Stil (Design v2, nur Darstellung)
 - Alle Seiten der Zentrale haben einen dunklen Hintergrund mit ruhigen Glasflächen; Leisten oben und unten als dunkles Glas.
 - „Heute“: farbige Kacheln für den Tag (offen/erledigt mit Fortschritt), neue Anfragen, offene Mieter-Meldungen und Aufgaben von Vortagen. Jede Kachel führt zur passenden Seite. Die Zahlen berechnete die Seite schon vorher.
