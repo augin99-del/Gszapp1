@@ -5,7 +5,7 @@
 - Objektseite: Überschriften normal geschrieben statt in Großbuchstaben, alle Knöpfe und Links am iPhone mindestens 44 px hoch.
 - Objekte: oben nur „+ Neuer Kunde mit Objekt“ und „+ Objekt“. „Häuser: QR-Meldung & Portal“, „Mieter-Meldungen“ und „Bestandsobjekte übernehmen“ stehen als Links unter der Liste.
 - Kunden: Seite heißt „Kunden“ und ist aufgebaut wie die Objektliste. Kontaktzeile ohne lose Trennpunkte, „Archiviert“ als Schild, leere Suche erklärt sich. Beim Kunden stehen seine Objekte nur mit Namen. „Letzte Änderungen“ ist eingeklappt und zeigt deutsche Ortszeit statt UTC.
-- Neuer Test `test_objekte_design_browser` (106 Prüfungen, 4 Breiten). Keine Logik und kein Schema geändert.
+- Neuer Test `test_objekte_design_browser` (110 Prüfungen, 4 Breiten). Keine Logik und kein Schema geändert.
 
 ## 26.12.2026 – Heute: zwei kleine Diagramme in der rechten Spalte
 - „Erledigt diese Woche“: Säulen Mo–So mit der Zahl erledigter Aufgaben je Tag, heute hervorgehoben. Ein Satz vergleicht mit der letzten Woche bis zum gleichen Wochentag.

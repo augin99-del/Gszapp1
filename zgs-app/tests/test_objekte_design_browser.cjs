@@ -15,6 +15,7 @@ try{const c=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,heig
    ok(await x.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal scroll '+name+' at '+w);
    const head=await x.evaluate(()=>[...document.querySelectorAll('main h1, main h1 + p, main .page-sub, main .sub, main .list a, main .cus-list a')].map(e=>e.innerText).join(' | '));
    ok(!PLZ.test(head),'no address with postcode in header/lists on '+name+' at '+w+': '+(head.match(PLZ)||[''])[0]);
+   if(name==='kunden'){const cb=await x.locator('.cus-search input[type=checkbox]').boundingBox();ok(cb&&cb.x>=8&&cb.width>=16,'archive checkbox fully visible at '+w+': '+JSON.stringify(cb));}
    const caps=await x.evaluate(()=>[...document.querySelectorAll('main h2,main h3,main .section-title')].filter(e=>e.offsetParent&&getComputedStyle(e).textTransform==='uppercase').map(e=>e.textContent.trim()));
    ok(!caps.length,'no all-caps headings on '+name+' at '+w+': '+caps.join('|'));
    const small=await x.evaluate(()=>[...document.querySelectorAll('main a[href],main button,main summary,main select,main input:not([type=hidden]):not([type=checkbox]):not([type=radio])')].filter(e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height)return false;if(e.closest('p,li,small,.hint,.muted,td')&&e.tagName==='A'&&getComputedStyle(e).display==='inline')return false;return r.height<43.5}).map(e=>e.tagName+'.'+e.className+' '+(e.textContent||e.name||e.type).trim().slice(0,40)+' '+Math.round(e.getBoundingClientRect().height)));

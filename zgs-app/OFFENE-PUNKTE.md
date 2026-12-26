@@ -53,3 +53,4 @@ Diese Punkte konnten bei der Entwicklung nicht geprüft werden und werden hier n
     bitte melden, wo etwas schwer lesbar ist. Ein an den Home-Bildschirm gehefteter Zentrale-Link zeigt die neue Farbe
     eventuell erst nach neuem Anheften. Entschieden (26.12.2026): kein Umschalter Hell/Dunkel.
 24. **Diagramme auf „Heute“ mit echten Zahlen ansehen** (MacBook/iPad quer): Stimmen „Erledigt diese Woche“ und der Monatsumsatz mit deinem Gefühl? Annahme: Aufgaben, die vor dem Einbau von „erledigt am“ abgehakt wurden, zählen am Fälligkeitstag.
+25. **Fund aus dem Code-Review (älter, nicht aus dem Design-Umbau):** „Neuer Vertrag“ legt keinen neuen Entwurf an, wenn der Vertrag des Objekts schon gekündigt oder beendet ist. Man landet wieder beim alten Vertrag (`private/contracts.php`, `gszContractCreate`). Vorschlag: eigener kleiner Pull Request, der nur laufende Verträge (Entwurf, versendet, aktiv) wiederverwendet. Ändert Logik, deshalb nicht im Design-PR.
