@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require __DIR__.'/bootstrap.php';if(empty($_SESSION['admin_id']))redirect('index.php');
 require_once dirname(__DIR__).'/private/waste_connections.php';
-$id=filter_var($_GET['id']??0,FILTER_VALIDATE_INT);if(!$id||!wasteAutoReady($pdo)){http_response_code(400);exit('Objekt und Migration360 erforderlich.');}$q=$pdo->prepare('SELECT * FROM properties WHERE id=?');$q->execute([$id]);$property=$q->fetch();if(!$property){http_response_code(404);exit('Objekt fehlt.');}
+$id=filter_var($_GET['id']??0,FILTER_VALIDATE_INT);if(!$id||!wasteAutoReady($pdo)){$_SESSION['app_error']=!$id?'Bitte zuerst ein Objekt wählen: Abfallkalender richtest du beim Objekt ein.':'Der Abfallkalender ist noch nicht bereit. Bitte unter Einstellungen das Update abschließen.';redirect('waste.php');}$q=$pdo->prepare('SELECT * FROM properties WHERE id=?');$q->execute([$id]);$property=$q->fetch();if(!$property){http_response_code(404);exit('Objekt fehlt.');}
 $error=$_SESSION['waste_setup_error']??'';$notice=$_SESSION['waste_setup_notice']??'';unset($_SESSION['waste_setup_error'],$_SESSION['waste_setup_notice']);
 if($_SERVER['REQUEST_METHOD']==='POST'){checkCsrf();try{$admin=(int)$_SESSION['admin_id'];$action=(string)($_POST['action']??'');
  if($action==='configure'){wasteConfigure($pdo,$admin,$id,$_POST);if(!empty($_POST['waste_service_enabled']))wasteDiscover($pdo,$admin,$id);$_SESSION['waste_setup_notice']='Einstellungen gespeichert. Bestehende Aufgaben bleiben erhalten.';}
