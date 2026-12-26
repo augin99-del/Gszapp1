@@ -1,5 +1,9 @@
 # Changelog
 
+## 26.12.2026 – Mail im Design v2 (kleiner Schritt)
+- Die Mail-Seiten waren schon neu gestaltet und sind im dunklen Stil gut lesbar. Geändert wurde nur, was die Prüfung fand: Die Filter „Alle / Ungelesen / Wichtig“ und „Cc / Bcc“ waren am iPhone 36 px hoch und sind jetzt 44 px. „Postfach einrichten“ klebt nicht mehr an der Ordner-Überschrift.
+- Neuer Test `test_mail_design_browser` (127 Prüfungen; Liste, Nachricht, Neue Mail, Gesendet, leere Suche; 4 Breiten). Keine Logik geändert.
+
 ## 26.12.2026 – Objekte, Objektseite und Kunden im Design v2
 - Objektseite: Unter dem Objektnamen steht nur noch der Kunde, keine Adresse mit Postleitzahl mehr. Für „Route“ wird die Adresse weiter genutzt.
 - Objektseite: Überschriften normal geschrieben statt in Großbuchstaben, alle Knöpfe und Links am iPhone mindestens 44 px hoch.
