@@ -101,6 +101,7 @@ wurden durch benannte Werte ersetzt.
 | --c-danger / -warn / -info (+ -soft) | #ff9182 / #f5ab64 / #9dbcff | Hinweise, je ≥ 6,8:1 auf ihrem Grund |
 | --t-plum / --t-sky / --t-amber / --t-moss | Kacheln „Heute“ | Tag (weiß), Anfragen (dunkelblau), Meldungen (dunkelbraun), Vortage (weiß); je ≥ 5,9:1 |
 
+Kein Umschalter Hell/Dunkel (Entscheidung des Inhabers, 26.12.2026).
 Regeln: Kacheln nur für Zahlen, die zu einer Handlung führen, und jede Kachel ist ein Link. Höchstens vier Kacheln.
 Ausdruck ist hell. Das Logo bleibt auf weißem Grund.
 

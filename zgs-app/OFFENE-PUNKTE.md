@@ -51,4 +51,4 @@ Diese Punkte konnten bei der Entwicklung nicht geprüft werden und werden hier n
 23. **Dunkle Zentrale am Gerät ansehen** (iPhone Safari und Home-Bildschirm, iPad, MacBook): Lesbarkeit draußen bei Sonne,
     Statusleiste oben dunkel, Kacheln auf „Heute“ antippen. Seiten außer Heute/Woche sind nur umgefärbt, nicht neu gestaltet:
     bitte melden, wo etwas schwer lesbar ist. Ein an den Home-Bildschirm gehefteter Zentrale-Link zeigt die neue Farbe
-    eventuell erst nach neuem Anheften. Annahme: Ein Umschalter Hell/Dunkel wird nicht gebraucht.
+    eventuell erst nach neuem Anheften. Entschieden (26.12.2026): kein Umschalter Hell/Dunkel.
