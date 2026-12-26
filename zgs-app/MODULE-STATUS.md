@@ -13,7 +13,7 @@ Nichts davon ist ein Test auf STRATO, auf echten Geräten oder mit echten Bank-/
 | Helfer-App (Mitarbeiter) | helfer.php, helfer.js, aussen.css | **Design-System v1** (12/2026); lokal geprüft in 390/820/1180/1440 px, kein Gerätetest |
 | Zentrale gesamt (Farben) | zentrale.css, layout.php, manifest.json | **Design v2 dunkel** (24.12.2026): alle Zentrale-Seiten dunkel; Seiten ohne eigene Überarbeitung nur umgefärbt; lokal geprüft in 390/820/1180/1440 px, kein Gerätetest |
 | Abfall360 | waste.php, waste_setup.php, waste_export.php (neu) | **geändert:** ein Block je Objekt/Tag/Richtung, ICS/CSV-Export; lokal geprüft. Echte Anbieterabrufe nicht real geprüft |
-| Mail | mail.php, compose.php, connections.php | **geändert:** Passwort einmal (Vault), Schutzschaltung, neue Liste; lokal geprüft ohne echtes Postfach |
+| Mail | mail.php, compose.php, connections.php | **geändert:** Passwort einmal (Vault), Schutzschaltung, neue Liste; **Design v2** (26.12.2026): Filter und Cc/Bcc ≥ 44 px, Abstand unter dem Postfach-Hinweis; lokal geprüft ohne echtes Postfach |
 | Eigene Immobilien | estate.php, estate_settlements.php | unverändert; lokal geprüft |
 | Mietabgleich (Volksbank) | estate_bank.php | **neu gestaltet:** Konto = Haus, Upload, Dubletten, Monatsübersicht, Zuordnen, Kosten; lokal geprüft ohne echten Export |
 | Dokumente | documents.php, document_download.php | unverändert; lokal geprüft |
