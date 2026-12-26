@@ -34,7 +34,9 @@ function gszContractSourceData(PDO $pdo,int $property):array {
 }
 /** Legt einen Entwurf an (oder gibt den vorhandenen zurück). $auto=true beim automatischen Anlegen mit dem Objekt. */
 function gszContractCreate(PDO $pdo,?int $admin,int $property,bool $auto=false):int {
- if($existing=gszContractForProperty($pdo,$property))return (int)$existing['id'];
+ // Nur laufende Verträge wiederverwenden; nach Kündigung oder Ende entsteht ein neuer Entwurf (OFFENE-PUNKTE 25).
+ $q=$pdo->prepare("SELECT id FROM property_contracts WHERE property_id=? AND status IN('entwurf','versendet','aktiv') ORDER BY FIELD(status,'aktiv','versendet','entwurf'),id DESC LIMIT 1");$q->execute([$property]);
+ if($existing=$q->fetchColumn())return (int)$existing;
  $d=gszContractSourceData($pdo,$property);$consumer=$d['customer_kind']==='consumer';
  $term=max(1,min(60,(int)gszSetting($pdo,'contract_term')?:12));if($consumer)$term=min($term,24);
  $notice=$consumer?1:max(1,min(12,(int)gszSetting($pdo,'contract_notice')?:3));$vat=in_array(gszSetting($pdo,'contract_vat'),['zzgl','inkl','none'],true)?gszSetting($pdo,'contract_vat'):'zzgl';if($consumer&&$vat==='zzgl')$vat='inkl';

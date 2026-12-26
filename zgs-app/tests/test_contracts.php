@@ -50,6 +50,11 @@ $att=gszContractAttention($p,new DateTimeImmutable('2026-08-15'));ct(count($att)
 ct(gszContractAttention($p,new DateTimeImmutable('2026-05-01'))===[],'no reminder too early');
 gszContractStatus($p,$a,(int)$id,'gekuendigt',['date'=>'2026-09-01']);$c=gszContractGet($p,(int)$id);ct($c['status']==='gekuendigt'&&$c['ends_on']==='2026-12-31','cancellation ends at period end');
 gszContractStatus($p,$a,(int)$id,'beendet');ct(gszContractGet($p,(int)$id)['status']==='beendet','ended');
+// Punkt 25: nach Kündigung/Ende legt „Neuer Vertrag“ einen neuen Entwurf an; laufende Verträge werden wiederverwendet
+$new1=gszContractCreate($p,$a,1);ct($new1!==(int)$id&&gszContractGet($p,$new1)['status']==='entwurf'&&gszContractGet($p,(int)$id)['status']==='beendet','new draft after ended contract');
+ct(gszContractCreate($p,$a,1)===$new1&&(int)gszContractForProperty($p,1)['id']===$new1,'running draft reused, shown first');
+$p->prepare("UPDATE property_contracts SET status='gekuendigt' WHERE id=?")->execute([$new1]);$new2=gszContractCreate($p,$a,1);ct($new2!==$new1&&gszContractGet($p,$new2)['status']==='entwurf','new draft after cancelled contract');
+foreach(['versendet','aktiv'] as $st){$p->prepare('UPDATE property_contracts SET status=? WHERE id=?')->execute([$st,$new2]);ct(gszContractCreate($p,$a,1)===$new2,"running contract ($st) reused");}
 // Entwurf neu übernehmen + löschen; Objekt löschen lässt Vertrag bestehen
 $d3=(int)gszContractForProperty($p,3)['id'];$p->exec("UPDATE properties SET customer_id=3 WHERE id=3");gszContractRefresh($p,$a,$d3);ct(gszContractGet($p,$d3)['client_name']==='Max Muster','refresh draft from property');
 gszContractDelete($p,$a,$d3);ct(gszContractGet($p,$d3)===null,'draft deleted');

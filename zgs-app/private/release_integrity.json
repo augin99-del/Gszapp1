@@ -14,7 +14,7 @@
         "private/config_loader.php": "aafe24e26257414643e85d08ce43393bb9c10c82e889baeb62d79e3f26bd42f6",
         "private/config_security.php": "bcefd17e55b334bab58056622783d85ada58bb69ef0eb0eb1545554a6affb82d",
         "private/connection_diagnostics.php": "eaa0ea9be62af13552f3c9bafbfc76b8489790009f5b0f0d39b86027c523a9e8",
-        "private/contracts.php": "a4cce4a67e8bf97ae0682a33b28e008f97ace055ff5755f275ce68f0c836f626",
+        "private/contracts.php": "193e1710008bfdda1119221ad2d1b96be2ce6ebbbe721701e14f08342e45d7e7",
         "private/control.php": "244ebf32cb7687371f749c64e0fe8f3bf3a8e8f89e8e0deb3a2a70834d532462",
         "private/cron_gesamt.php": "d4ba4d28686df1694fa74fc4f3a5090975183247b451339744b4e8501e644aad",
         "private/cron_mail.php": "7e480d1a26976985e903f1194219c378a1c660f4976b1ffdcc75d608d2e35638",
