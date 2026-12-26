@@ -110,5 +110,9 @@ function gszCockpitRail(PDO $pdo):string {
  try{$rows=$pdo->query("SELECT * FROM push_events WHERE kind NOT IN ('test','day') ORDER BY created_at DESC LIMIT 4")->fetchAll(PDO::FETCH_ASSOC);if($rows){require_once __DIR__.'/push.php';
   $b='';foreach($rows as $r)$b.='<a class="w-row" href="'.e($r['url']).'"><span class="w-ico" aria-hidden="true">'.e(GSZ_PUSH_KINDS[$r['kind']][2]??'•').'</span><span class="w-main"><strong>'.e($r['title']).'</strong><small>'.e(mb_strimwidth((string)$r['body'],0,60,'…')).'</small></span><span class="w-side"><small>'.e($ago((string)$r['created_at'])).'</small></span></a>';
   $w('Zuletzt benachrichtigt','benachrichtigungen.php#verlauf','Alle',$b);}}catch(Throwable $e){}
+ // Letzte 3 Mails aus dem Posteingang (nur lesen, öffnet die Mail in der Zentrale; ungelesene fett)
+ try{require_once __DIR__.'/mail_ui.php';$rows=$pdo->query("SELECT m.id,m.sender,m.subject,m.sent_at,m.seen FROM mail_messages m JOIN mail_folders f ON f.id=m.folder_id WHERE f.name='INBOX' AND m.active=1 ORDER BY COALESCE(m.sent_at,m.created_at) DESC,m.id DESC LIMIT 3")->fetchAll(PDO::FETCH_ASSOC);
+  $b='';foreach($rows as $r)$b.='<a class="w-row w-mail'.($r['seen']?'':' is-unread').'" href="mail.php?id='.(int)$r['id'].'"><span class="w-main"><strong>'.($r['seen']?'':'<span class="sr-only">Ungelesen: </span>').e(gszMailName((string)$r['sender'])).'</strong><small>'.e(mb_strimwidth((string)$r['subject']!==''?(string)$r['subject']:'(ohne Betreff)',0,60,'…')).'</small></span><span class="w-side"><small>'.e(gszMailWhen($r['sent_at'])).'</small></span></a>';
+  $w('Letzte Mails','mail.php','Alle',$b?:'<p class="w-empty">Noch keine Mails im Posteingang.</p>');}catch(Throwable $e){}
  return $h;
 }
