@@ -4,9 +4,14 @@ function gszAudit(PDO $pdo,?int $admin,string $action,array $detail=[]):void {
  $own=!$pdo->inTransaction();if($own)$pdo->beginTransaction();try{$pdo->query('SELECT id FROM app_mutex WHERE id=1 FOR UPDATE')->fetch();$prev=$pdo->query('SELECT entry_hash FROM app_audit ORDER BY id DESC LIMIT 1 FOR UPDATE')->fetchColumn()?:str_repeat('0',64);$json=json_encode($detail,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);$hash=hash('sha256',$prev.'|'.$admin.'|'.$action.'|'.$json);$pdo->prepare('INSERT INTO app_audit(admin_id,action,detail,previous_hash,entry_hash) VALUES(?,?,?,?,?)')->execute([$admin,$action,$json,$prev,$hash]);if($own)$pdo->commit();}catch(Throwable $e){if($own&&$pdo->inTransaction())$pdo->rollBack();throw $e;}
 }
 /** Persisted local limiter; stores hashes/counts only, works before schema migrations. */
+// Anmeldebremse: höchstens 5 Versuche je E-Mail und IP in 15 Minuten und zusätzlich höchstens 20 je E-Mail in einer Stunde,
+// egal von welcher IP (gegen Raten über viele Adressen). Erfolgreiche Anmeldung ($reset) setzt beide Zähler zurück.
 function gszLoginAttempt(string $email,string $ip,bool $reset=false,?string $directory=null):bool {
  $directory??=__DIR__.'/uploads/security';if(!is_dir($directory)&&!mkdir($directory,0700,true)&&!is_dir($directory))throw new RuntimeException('Zugangsbremse nicht verfügbar.');
- $key=hash('sha256',mb_strtolower(trim($email)).'|'.$ip);$f=fopen($directory.'/'.$key,'c+');if(!$f||!flock($f,LOCK_EX))throw new RuntimeException('Zugangsbremse nicht verfügbar.');try{$row=json_decode(stream_get_contents($f),true)?:['since'=>time(),'count'=>0];if($reset||time()-(int)$row['since']>=900)$row=['since'=>time(),'count'=>0];$allowed=$row['count']<5;if(!$reset)$row['count']++;ftruncate($f,0);rewind($f);fwrite($f,json_encode($row));fflush($f);@chmod($directory.'/'.$key,0600);return $allowed;}finally{flock($f,LOCK_UN);fclose($f);}
+ $mail=mb_strtolower(trim($email));$perIp=gszLimiterHit($directory,hash('sha256',$mail.'|'.$ip),5,900,$reset);$perMail=gszLimiterHit($directory,hash('sha256',$mail.'|*'),20,3600,$reset);return $perIp&&$perMail;
+}
+function gszLimiterHit(string $directory,string $key,int $max,int $window,bool $reset):bool {
+ $f=fopen($directory.'/'.$key,'c+');if(!$f||!flock($f,LOCK_EX))throw new RuntimeException('Zugangsbremse nicht verfügbar.');try{$row=json_decode(stream_get_contents($f),true)?:['since'=>time(),'count'=>0];if($reset||time()-(int)$row['since']>=$window)$row=['since'=>time(),'count'=>0];$allowed=$row['count']<$max;if(!$reset)$row['count']++;ftruncate($f,0);rewind($f);fwrite($f,json_encode($row));fflush($f);@chmod($directory.'/'.$key,0600);return $allowed;}finally{flock($f,LOCK_UN);fclose($f);}
 }
 function gszSafeStorage(string $area):string {
  if(!in_array($area,['mail','estate'],true))throw new InvalidArgumentException('Speicherbereich ungültig.');$p=__DIR__.'/uploads/'.$area;if(!is_dir($p)&&!mkdir($p,0700,true)&&!is_dir($p))throw new RuntimeException('Privater Speicher nicht verfügbar.');return realpath($p)?:throw new RuntimeException('Speicher fehlt.');
