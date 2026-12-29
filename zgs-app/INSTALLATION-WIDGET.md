@@ -1,4 +1,6 @@
-# Update „iPhone-Widget“ (19.12.2026, Schema bleibt 540)
+# Claude-Verbindung (früher „iPhone-Widget“, 19.12.2026, Schema bleibt 540)
+
+Aktuelle Anleitung mit Eintragen: LIESMICH im Paket GSZ-UPDATE-544. Dieser Text beschreibt den ersten Stand (nur lesen).
 
 Für eine laufende Zentrale mit Stand 540. Die Datenbank wird nicht geändert. Dauer etwa 15 Minuten.
 
@@ -19,12 +21,12 @@ Für eine laufende Zentrale mit Stand 540. Die Datenbank wird nicht geändert. D
 3. `https://gszintern.de/.well-known/oauth-authorization-server` öffnen. Richtig ist eine Textzeile, in der `issuer` steht. Bei „404“ fehlt die neue `.htaccess`.
 
 ## 4. Claude verbinden
-1. Einstellungen → **iPhone-Widget** → Zentrale-Passwort eingeben → „Verbinden freigeben“ (gilt 15 Minuten).
+1. Einstellungen → **Claude-Verbindung** → Zentrale-Passwort eingeben → „Verbinden freigeben“ (gilt 15 Minuten).
 2. In Claude einen eigenen Connector hinzufügen: Name `GSZ-Zentrale`, Adresse `https://gszintern.de/mcp.php`.
 3. Auf der Seite der Zentrale anmelden und „Verbinden“ tippen. Das Passwort nie in einen Chat schreiben.
-4. Nach dem ersten Abruf steht unter Einstellungen → iPhone-Widget „Zuletzt gelesen“.
+4. Nach dem ersten Abruf steht unter Einstellungen → Claude-Verbindung „Zuletzt gelesen“.
 
 ## Zurück auf vorher
 - Zeigt die Zentrale nach dem Hochladen „Internal Server Error“: die alte `public/.htaccess` zurückkopieren. Die Zentrale läuft dann wieder, nur die Claude-Verbindung nicht.
 - Ganz zurück: die vier gesicherten Dateien zurückkopieren und löschen: `public/widget.php`, `public/mcp.php`, `public/mcp_authorize.php`, `public/mcp_token.php`, `public/mcp_register.php`, `public/mcp_meta.php`, `private/widget_api.php`, `private/secrets/claude-zugang.json`, `private/secrets/claude-zugang.lock`.
-- Nur die Verbindung beenden: Einstellungen → iPhone-Widget → „Verbindung trennen“.
+- Nur die Verbindung beenden: Einstellungen → Claude-Verbindung → „Verbindung trennen“.

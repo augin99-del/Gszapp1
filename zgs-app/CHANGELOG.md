@@ -1,5 +1,15 @@
 # Changelog
 
+## 29.12.2026 – Claude trägt Aufgaben und Notizen ein (Paket 544, Schema bleibt 540)
+- „Trag ein: Montag Amtsgericht anrufen.“ Claude legt die Aufgabe an diesem Tag an. Sie steht dann unter „Heute“ und bleibt fest auf dem Tag (der Planer verschiebt sie nicht). Ohne Tag landet der Text auf der Merkliste.
+- Zwei neue Werkzeuge: `aufgabe_anlegen` (Titel, Datum, optional Uhrzeit, Dauer, Notiz, Objekt) und `notiz_anlegen`. Antwort mit einem Satz und Link, z. B. „Eingetragen: Mo 4.1., Amtsgericht anrufen.“
+- Nur Neuanlegen. Ändern, Verschieben, Abhaken und Löschen gibt es nicht, auch keine Mails, Kunden, Preise, Verträge oder Finanzen.
+- Eigenes Recht `zentrale:aufgaben`, getrennt vom Lesen. Auf der Zustimmungsseite steht in Alltagssprache, was Claude darf, der Haken „Aufgaben und Notizen eintragen“ lässt sich abwählen. Bestehende Verbindungen dürfen weiter nur lesen.
+- Grenzen: Objektname muss eindeutig sein (sonst nichts angelegt, passende Namen kommen zurück). Datum von heute bis 12 Monate voraus, nach deutscher Zeit. Gleicher Eintrag innerhalb von 10 Minuten wird nicht doppelt angelegt. Höchstens 50 Einträge am Tag. Längen geprüft, Steuerzeichen entfernt.
+- Einstellungen → „Claude-Verbindung“ (vorher „iPhone-Widget“): Schalter „Eintragen ausschalten/einschalten“ (wirkt sofort) und die letzten 20 Einträge von Claude mit Zeit und Link. Im Verlauf der Aufgabe steht „von Claude eingetragen“.
+- Der Zweig mit dem Lese-Zugang (19.12.2026) ist jetzt mit dem aktuellen Stand zusammengeführt.
+- Tests: neu `test_widget_write` (115 Prüfungen) und `test_widget_write_browser` (43 Prüfungen, 4 Breiten), `test_widget_browser` angepasst.
+
 ## 29.12.2026 – Vertrieb: Reiter „Schlüsseldienst“
 - Startplan: legt auf Knopfdruck 6 Kontakte (Amtsgerichte, DRK Hausnotruf, Polizei, Feuerwehr, Kreis) und 7 Aufgaben ab dem gewählten Tag an, höchstens eine pro Arbeitstag. Geht genau einmal, alles oder nichts.
 - Eigene Kontaktliste, getrennt von den Hausverwaltungen. Fällige Wiedervorlagen stehen unter „Heute“.

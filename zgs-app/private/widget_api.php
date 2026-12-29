@@ -89,10 +89,10 @@ function gszApiRequestCheck(array $q,string $base):void {
  if(isset($q['state'])&&(!is_string($q['state'])||strlen($q['state'])>2000))throw new GszApiError('invalid_request','Ungültiger Status.');
  gszApiRequestedScopes($q);
 }
-/** Angefragte Rechte. Ohne Angabe: alle; Unbekanntes wird abgelehnt. Lesen ist immer dabei. */
+/** Angefragte Rechte. Ohne Angabe: alle; Unbekanntes (z. B. offline_access) wird nicht vergeben, aber nicht abgelehnt. Lesen ist immer dabei. */
 function gszApiRequestedScopes(array $q):array {
  if(!isset($q['scope']))return GSZ_API_SCOPES;if(!is_string($q['scope'])||strlen($q['scope'])>200)throw new GszApiError('invalid_scope','Unbekanntes Recht.');
- $asked=array_values(array_filter(explode(' ',$q['scope']),'strlen'));foreach($asked as $s)if(!in_array($s,GSZ_API_SCOPES,true))throw new GszApiError('invalid_scope','Unbekanntes Recht.');
+ $asked=array_values(array_filter(explode(' ',$q['scope']),'strlen'));
  return array_values(array_intersect(GSZ_API_SCOPES,[GSZ_API_SCOPE,...$asked]));
 }
 function gszApiRedirect(string $uri,array $params,array $q,string $base):string {
