@@ -14,7 +14,7 @@ function gszNoteQuickForm(PDO $pdo,string $csrf,string $return,string $kind='tod
  $id=fn(string $s)=>e($idPrefix.'-'.$s);
  $h='<form class="quick-note" method="post" action="notes.php" enctype="multipart/form-data">'.gszNoteHidden($csrf,'add',$return)
   .'<div class="seg" role="radiogroup" aria-label="Art"><label><input type="radio" name="kind" value="todo"'.($kind==='todo'?' checked':'').'><span>To-do</span></label><label><input type="radio" name="kind" value="invoice"'.($kind==='invoice'?' checked':'').'><span>Rechnung offen</span></label></div>'
-  .'<label for="'.$id('title').'" class="sr-only">Was?</label><input id="'.$id('title').'" name="title" maxlength="190" required autocomplete="off" placeholder="z. B. Loch in der Wand, Fontänenstraße">'
+  .'<label for="'.$id('title').'" class="sr-only">Was?</label><input id="'.$id('title').'" name="title" maxlength="190" required data-error="Bitte kurz aufschreiben, was zu tun ist." autocomplete="off" placeholder="z. B. Loch in der Wand, Fontänenstraße">'
   .'<fieldset class="chips when"><legend class="sr-only">Wann?</legend>';
  foreach([''=>'Irgendwann','today'=>'Heute','tomorrow'=>'Morgen','week'=>'Diese Woche'] as $v=>$l)$h.='<label><input type="radio" name="due" value="'.e($v).'"'.($v===''?' checked':'').'><span>'.e($l).'</span></label>';
  $h.='<label class="date"><span class="sr-only">Datum</span><input type="date" name="due_date" aria-label="Bestimmtes Datum"></label></fieldset>'

@@ -1207,3 +1207,57 @@ nav.actions a[aria-current="page"],nav.actions a.active,.quick-note .chips input
 /* Claude-Verbindung: Liste der Einträge von Claude */
 .claude-log{list-style:none;margin:0;padding:0}.claude-log li{padding:var(--s-2) 0;border-top:1px solid var(--c-line);overflow-wrap:anywhere}.claude-log li:first-child{border-top:0}.claude-log a{display:inline-flex;align-items:center;min-height:44px}
 .login-card .login-cancel a{display:inline-flex;align-items:center;min-height:44px}
+/* Bewegung (Design v2, 29.12.2026): sechs Bewegungen, jede bestätigt eine eigene Aktion. Nur transform und opacity, höchstens
+   300 ms, nichts fängt Tipps ab. Namen und Zweck in DESIGN-SYSTEM.md, Abschnitt „Bewegung“. Bei „Bewegung reduzieren“: sofortiger Wechsel. */
+:root{--m-out:140ms;--m-swap:180ms;--m-in:220ms;--m-check:250ms;--m-shake:280ms;--m-roll:240ms;--m-roll-step:30ms;--m-fade:300ms;--m-wait:200ms;
+  --ease-out:cubic-bezier(.2,.8,.2,1);--ease-in:cubic-bezier(.4,0,1,1);--ease-std:cubic-bezier(.4,0,.2,1)}
+/* 1 Abhaken: Kreis füllt sich (Scheibe wächst), Haken zeichnet sich von links nach rechts (Abdeckung schrumpft nach rechts weg) */
+.check{position:relative;isolation:isolate;overflow:hidden}
+.check::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--c-accent-fill);transform:scale(0);opacity:0;z-index:-1;pointer-events:none}
+.check::after{content:"";position:absolute;inset:25%;background:var(--c-accent-fill);opacity:0;transform-origin:100% 50%;pointer-events:none}
+.check svg{position:relative}
+.is-done .check,.block.is-done .check,.take-item.is-done .check{background:transparent}
+.is-done .check::before{transform:scale(1);opacity:1}
+.check.is-ticking::before{animation:gsz-disc var(--m-check) var(--ease-out) both}
+.check.is-ticking::after{animation:gsz-tick-cover var(--m-check) var(--ease-std) both}
+.check.is-ticking svg{animation:gsz-tick-show var(--m-check) linear both}
+.check.is-unticking,.block .check.is-unticking{color:#fff;border-color:var(--c-accent-fill)}
+.check.is-unticking svg{stroke:#fff}
+.check.is-unticking::before{animation:gsz-disc var(--m-check) var(--ease-in) reverse both}
+.check.is-unticking::after{animation:gsz-tick-cover var(--m-check) var(--ease-std) reverse both}
+.check.is-unticking svg{animation:gsz-tick-show var(--m-check) linear reverse both}
+@keyframes gsz-disc{0%{transform:scale(.3);opacity:0}60%,100%{transform:scale(1);opacity:1}}
+@keyframes gsz-tick-show{0%,44%{opacity:0}45%,100%{opacity:1}}
+@keyframes gsz-tick-cover{0%,44%{opacity:0;transform:scaleX(1)}45%{opacity:1;transform:scaleX(1)}100%{opacity:1;transform:scaleX(0)}}
+/* … danach wird die Karte ruhig blasser (Text bleibt ≥ 4,5 : 1) */
+.block>.what,.take-item .take-title,.take-item .take-sub{transition:opacity var(--m-fade) var(--ease-std)}
+.block.is-done>.what,.take-item.is-done .take-title,.take-item.is-done .take-sub{opacity:.8}
+/* 2 Zahlen auf den Kacheln: Ziffern rollen versetzt um, nur nach eigener Aktion */
+.roll{display:inline-block;overflow:hidden;height:1.3em;line-height:1.3em;vertical-align:top}
+.roll-col{display:flex;flex-direction:column;animation:gsz-roll-up var(--m-roll) var(--ease-out) var(--d,0ms) both}
+.roll-col.roll-down{animation-name:gsz-roll-down}
+@keyframes gsz-roll-up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes gsz-roll-down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.is-swap{animation:gsz-fade-in var(--m-swap) var(--ease-out) both}
+@keyframes gsz-fade-in{from{opacity:0}to{opacity:1}}
+/* 3 Hinweis unten: weich herein, schneller weg */
+.toast{transition:opacity var(--m-out) var(--ease-in),transform var(--m-out) var(--ease-in)}
+.toast.show{transition-duration:var(--m-in);transition-timing-function:var(--ease-out)}
+/* 4 Knopftext beim Absenden (Senden → Wird gesendet … → Gesendet) */
+button[data-send] .send-lbl{display:inline-block}
+button[data-send].is-sent{background:var(--c-accent-fill);border-color:var(--c-accent-fill);color:#fff}
+/* 5 Fehler im Formular: einmal wackeln (letzter Ausschlag kleiner), roter Rand, ein Satz darunter */
+[aria-invalid="true"]:is(input,select,textarea){border-color:var(--c-danger)!important;box-shadow:0 0 0 1px var(--c-danger)}
+.field-shake{animation:gsz-shake var(--m-shake) var(--ease-std)}
+@keyframes gsz-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}88%{transform:translateX(1px)}}
+.field-error{margin:var(--s-1) 0 var(--s-3);color:var(--c-danger);font-size:var(--fs-s);font-weight:600}
+/* 6 Platzhalter beim Laden: graue Zeilen, erst ab 200 ms Wartezeit, ohne Glanz */
+.skel{display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-3) var(--s-4);animation:gsz-fade-in var(--m-swap) var(--ease-out) both}
+.skel+.skel{border-top:1px solid var(--c-line)}
+.skel-line{display:block;height:12px;border-radius:var(--r-pill);background:var(--c-line-2);width:70%}
+.skel-line.short{width:38%}.skel-line.mid{width:55%}
+.mail-skel{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-m);overflow:hidden}
+@media (prefers-reduced-motion:reduce){
+  .check::before,.check::after,.check svg,.roll-col,.is-swap,.field-shake,.skel{animation:none!important}
+  .check.is-unticking::before{opacity:0}
+}

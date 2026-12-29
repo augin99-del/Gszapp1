@@ -1,5 +1,15 @@
 # Changelog
 
+## 29.12.2026 – Design: Bewegungen, die eine Aktion bestätigen (Paket 545, Schema bleibt 540)
+- Abhaken (Aufgaben, Merkliste, Einkaufsliste, Mängel): Der Kreis füllt sich grün, der Haken zeichnet sich von links nach rechts (250 ms), danach wird die Karte ruhig blasser. Rückgängig und Serverfehler laufen umgekehrt.
+- Kachel „Heute“: Nach dem Abhaken auf „Heute“ rollen die geänderten Ziffern kurz versetzt um („Noch 2 Aufgaben offen, 2 erledigt.“). Beim Öffnen der Seite stehen sie still. Vorher änderte sich die Kachel erst nach dem Neuladen.
+- Hinweis unten („… erledigt · Rückgängig“): kommt in 220 ms weich herein und geht in 140 ms weg.
+- Mail „Senden“: wird beim Absenden zu „Wird gesendet …“; ein zweites Tippen sendet nicht noch einmal. „Gesendet“ meldet der Server danach wie bisher als grüner Hinweis.
+- Fehler im Formular (Pflichtfeld leer, E-Mail unvollständig, zu lang …): roter Rand, ein Satz darunter, was zu tun ist, das erste Feld bekommt den Fokus und wackelt einmal. Ersetzt die kleine Browser-Sprechblase.
+- Platzhalter: graue Zeilen bei der Suche (⌘K) und beim Abrufen oder Durchsuchen der Mails, erst wenn es länger als 200 ms dauert.
+- Bei „Bewegung reduzieren“ am iPhone wechselt alles sofort, ohne Bewegung. Nur `transform` und `opacity`, keine Bibliothek. Namen und Dauern in DESIGN-SYSTEM.md, Abschnitt 4b „Bewegung“.
+- Keine Logik- und keine Datenbankänderung. Neuer Test `test_bewegung_browser` (390 Prüfungen, 4 Breiten, normal und reduziert, Doppeltippen, Serverfehler).
+
 ## 29.12.2026 – Claude trägt Aufgaben und Notizen ein (Paket 544, Schema bleibt 540)
 - „Trag ein: Montag Amtsgericht anrufen.“ Claude legt die Aufgabe an diesem Tag an. Sie steht dann unter „Heute“ und bleibt fest auf dem Tag (der Planer verschiebt sie nicht). Ohne Tag landet der Text auf der Merkliste.
 - Zwei neue Werkzeuge: `aufgabe_anlegen` (Titel, Datum, optional Uhrzeit, Dauer, Notiz, Objekt) und `notiz_anlegen`. Antwort mit einem Satz und Link, z. B. „Eingetragen: Mo 4.1., Amtsgericht anrufen.“
