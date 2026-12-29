@@ -1,5 +1,10 @@
 # Changelog
 
+## 29.12.2026 – Jede Sache einzeln abhaken (Paket 546, Schema bleibt 540)
+- Fehler: Hakte man auf „Heute“ einen Einsatz ab (z. B. Mülltonnen), sah das To-do am selben Objekt ebenfalls erledigt aus. Gespeichert war es weiter als offen.
+- Jedes To-do am selben Objekt ist jetzt eine eigene Karte direkt nach dem Einsatz, mit eigenem Haken. Ist der Einsatz erledigt, bleibt das offene To-do im Tag stehen, auch nach dem Neuladen.
+- Neuer Test `test_einzeln_abhaken_browser`, `test_notes_browser` angepasst. Keine Datenbankänderung, CSS und JavaScript unverändert.
+
 ## 29.12.2026 – Design: Bewegungen, die eine Aktion bestätigen (Paket 545, Schema bleibt 540)
 - Abhaken (Aufgaben, Merkliste, Einkaufsliste, Mängel): Der Kreis füllt sich grün, der Haken zeichnet sich von links nach rechts (250 ms), danach wird die Karte ruhig blasser. Rückgängig und Serverfehler laufen umgekehrt.
 - Kachel „Heute“: Nach dem Abhaken auf „Heute“ rollen die geänderten Ziffern kurz versetzt um („Noch 2 Aufgaben offen, 2 erledigt.“). Beim Öffnen der Seite stehen sie still. Vorher änderte sich die Kachel erst nach dem Neuladen.
