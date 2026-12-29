@@ -23,8 +23,8 @@ Die Startseite ist der heutige Tag: ein Block je Objekt und Tätigkeit, in der g
 - **Rechnung offen:** Umschalter auf „Rechnung offen“, z. B. „Fröbelstraße Beleuchtung“, Notiz „3 Std. + Material“.
   Die Rechnung schreibst du wie immer in Lexware und hakst den Eintrag danach ab.
 - Nach dem Abhaken einer einmaligen Arbeit fragt die Zentrale „Rechnung nötig?“ – „Rechnung merken“ antippen.
-- **Mitnehmen:** Hat ein Objekt einen Einsatz im Plan, stehen seine offenen To-dos direkt in diesem Block unter
-  „Mitnehmen“. Oben auf „Heute“ steht, welches Material du dafür einpacken musst.
+- **Mitnehmen:** Hat ein Objekt einen Einsatz im Plan, stehen seine offenen To-dos als eigene Karten direkt
+  darunter. Jede Sache hakst du einzeln ab. Oben auf „Heute“ steht, welches Material du dafür einpacken musst.
 - Erledigtes bleibt 30 Tage unter „Erledigt“ bzw. „Geschrieben“ sichtbar.
 
 ## Ferienwohnung (Airbnb / Booking.com)
@@ -32,7 +32,7 @@ Die Startseite ist der heutige Tag: ein Block je Objekt und Tätigkeit, in der g
 - Einmalig: Objekt öffnen → „Ferienwohnung“ → „Als Ferienwohnung einrichten“ (10:00 / 15:00 / 60 Min.), dann je
   Plattform den Link aus „Kalender exportieren“ einfügen → „Verbinden“.
 - Danach plant die Zentrale die Reinigung am Abreisetag um 10:00 selbst. „Neue Gäste 15:00“ heißt: Gästewechsel, bis
-  15 Uhr fertig sein. To-dos zur Wohnung stehen bei der Reinigung unter „Mitnehmen“.
+  15 Uhr fertig sein. To-dos zur Wohnung stehen als eigene Karten direkt unter der Reinigung.
 - Steht beim Kalender „Abruf fehlgeschlagen“, gilt weiter der letzte Stand. Bleibt der Fehler, Link neu kopieren.
 
 ## Bauprojekte (Mehr → Bauprojekte)
