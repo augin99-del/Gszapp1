@@ -59,3 +59,7 @@ Diese Punkte konnten bei der Entwicklung nicht geprüft werden und werden hier n
 26. **Aushang „Mangel melden.“ prüfen und drucken (26.12.2026):** Aufbau nach Vorlage (`docs/vorlagen/aushang-mangel-melden-entwurf.png`) umgesetzt, damit ist der frühere Punkt „Aushang nach Vorlage“ erledigt. Annahmen aus der Vorlage, bitte prüfen: „Rund um die Uhr erreichbar“, „Der Inhaber kommt selbst“, „Zahlung erst nach geöffneter Tür“. Probedruck A4 und QR-Scan mit iPhone durch den Inhaber.
 27. **Vertrieb → Schlüsseldienst (29.12.2026):** auf STRATO hochladen, Startplan übernehmen, einen Brief zur Probe drucken. Telefonnummern stammen aus öffentlichen Quellen und wurden nicht angerufen.
 28. **Zwei ältere Testfehler:** `test_phase3_database` („one matrix request cached“) und `test_service` (Meldegrenze je Haus) schlagen auch ohne die Änderung vom 29.12.2026 fehl. Ursache noch nicht untersucht.
+29. **iPhone-Widget – auf STRATO prüfen** (lokal nur mit nachgestelltem Claude getestet, auch über Apache mit PHP als CGI):
+    a) `https://gszintern.de/.well-known/oauth-authorization-server` muss Text mit „issuer“ zeigen, keine Fehlerseite.
+    b) Verbindung in Claude herstellen; danach muss unter Einstellungen → iPhone-Widget „Zuletzt gelesen“ erscheinen.
+    c) Blockt STRATO Anfragen von Claude (Adressbereich 160.79.104.0/21), scheitert a) nicht, aber b).
