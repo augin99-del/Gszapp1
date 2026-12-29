@@ -26,7 +26,7 @@
       var a=was.padStart(len,' '),b=part.padStart(len,' '),step=0;
       for(var k=0;k<len;k++){
         if(a[k]===b[k]){if(b[k]!==' ')vis.appendChild(document.createTextNode(b[k]));continue;}
-        var box=document.createElement('span');box.className='roll';var col=document.createElement('span');col.className='roll-col'+(up?'':' down');
+        var box=document.createElement('span');box.className='roll';var col=document.createElement('span');col.className='roll-col'+(up?'':' roll-down');
         col.style.setProperty('--d',Math.min(step++*30,60)+'ms');
         var x=document.createElement('span'),y=document.createElement('span');x.textContent=(up?a[k]:b[k]).trim()||'\u00a0';y.textContent=(up?b[k]:a[k]).trim()||'\u00a0';
         col.appendChild(x);col.appendChild(y);box.appendChild(col);vis.appendChild(box);

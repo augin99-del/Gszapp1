@@ -1235,7 +1235,7 @@ nav.actions a[aria-current="page"],nav.actions a.active,.quick-note .chips input
 /* 2 Zahlen auf den Kacheln: Ziffern rollen versetzt um, nur nach eigener Aktion */
 .roll{display:inline-block;overflow:hidden;height:1.3em;line-height:1.3em;vertical-align:top}
 .roll-col{display:flex;flex-direction:column;animation:gsz-roll-up var(--m-roll) var(--ease-out) var(--d,0ms) both}
-.roll-col.down{animation-name:gsz-roll-down}
+.roll-col.roll-down{animation-name:gsz-roll-down}
 @keyframes gsz-roll-up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 @keyframes gsz-roll-down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
 .is-swap{animation:gsz-fade-in var(--m-swap) var(--ease-out) both}
@@ -1254,7 +1254,7 @@ button[data-send].is-sent{background:var(--c-accent-fill);border-color:var(--c-a
 /* 6 Platzhalter beim Laden: graue Zeilen, erst ab 200 ms Wartezeit, ohne Glanz */
 .skel{display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-3) var(--s-4);animation:gsz-fade-in var(--m-swap) var(--ease-out) both}
 .skel+.skel{border-top:1px solid var(--c-line)}
-.skel-line{display:block;height:12px;border-radius:var(--r-pill);background:var(--c-surface-2);width:70%}
+.skel-line{display:block;height:12px;border-radius:var(--r-pill);background:var(--c-line-2);width:70%}
 .skel-line.short{width:38%}.skel-line.mid{width:55%}
 .mail-skel{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-m);overflow:hidden}
 @media (prefers-reduced-motion:reduce){

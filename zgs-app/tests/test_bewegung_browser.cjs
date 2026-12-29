@@ -28,10 +28,10 @@ try{const c=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,heig
   const blk2=x.locator('#tag .block:has(input[name=task_id][value="'+idx+'"])');
   await x.waitForFunction(n=>Number(document.querySelector('.tile.t-today').getAttribute('data-open'))===n,open0-1,{timeout:5000});
   ok(await blk2.evaluate(e=>e.classList.contains('is-done')),'block marked done '+tag);
-  const roll=await x.evaluate(()=>{const t=document.querySelector('.tile.t-today .tile-text');return {rolls:t.querySelectorAll('.roll').length,hidden:!!t.querySelector('[aria-hidden=true] .roll'),sr:(t.querySelector('.sr-only')||{}).textContent||'',text:t.textContent};});
+  const roll=await x.evaluate(()=>{const t=document.querySelector('.tile.t-today .tile-text');const cs=getComputedStyle(t);return {same:[...t.querySelectorAll('.roll-col')].every(e=>{const c=getComputedStyle(e);return c.fontSize===cs.fontSize&&c.color===cs.color;}),rolls:t.querySelectorAll('.roll').length,hidden:!!t.querySelector('[aria-hidden=true] .roll'),sr:(t.querySelector('.sr-only')||{}).textContent||'',text:t.textContent};});
   const want=(open0-1)===0?'Alles erledigt für heute.':((open0-1)===1?'Noch 1 Aufgabe offen':'Noch '+(open0-1)+' Aufgaben offen')+', '+(done0+1)+' erledigt.';
   if(reduce){ok(!st.ticking,'no tick animation with reduced motion '+tag);ok(roll.rolls===0&&roll.text===want,'number changes at once with reduced motion '+tag+': '+roll.text);}
-  else{ok(st.ticking,'tick animation runs '+tag);if((open0-1)>0){ok(roll.rolls>0&&roll.hidden,'changed digits roll, hidden from screen readers '+tag);ok(roll.sr===want,'screen reader gets the whole sentence '+tag+': '+roll.sr);}}
+  else{ok(st.ticking,'tick animation runs '+tag);if((open0-1)>0){ok(roll.rolls>0&&roll.hidden,'changed digits roll, hidden from screen readers '+tag);ok(roll.same,'rolling digits look like the sentence (size, colour) '+tag);ok(roll.sr===want,'screen reader gets the whole sentence '+tag+': '+roll.sr);}}
   await x.waitForTimeout(400);ok((await tile.locator('.tile-text').textContent())===want,'tile sentence after roll '+tag);
   ok(await x.evaluate(()=>!document.querySelector('.check.is-ticking,.check.is-unticking,.roll')),'animation classes cleaned up '+tag);
   ok(Number(await tile.locator('progress').getAttribute('value'))===done0+1,'progress follows '+tag);
@@ -59,11 +59,13 @@ try{const c=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,heig
   await x.unroute('**/planner.php');
   // Merkliste und Einkaufsliste
   for(const [u,label] of [['/notes.php','Merkliste'],['/notes.php?view=einkauf','Einkauf']]){await x.goto(base+u);await x.waitForLoadState('load');
-   const it=x.locator('main :is(.block,.take-item):not(.is-done):has(button.check)').first();if(!(await it.count()))continue;
-   await it.locator('button.check').click();const t=await x.evaluate(()=>!!document.querySelector('main .is-done .check.is-ticking'));ok(reduce?!t:t,label+': tick '+(reduce?'off':'on')+' '+tag);
+   let it=x.locator('main :is(.block,.take-item):not(.is-done):has(button.check)').first();
+   if(!(await it.count())&&label==='Merkliste'){await x.locator('main form.quick-note [name=title]').fill('Glühbirne Keller tauschen');await x.locator('main form.quick-note details.more>summary').click();await x.locator('main form.quick-note [name=material]').fill('Glühbirne E27');await x.locator('main form.quick-note').getByRole('button',{name:'Merken'}).click();await x.waitForLoadState('load');it=x.locator('main :is(.block,.take-item):not(.is-done):has(button.check)').first();}
+   ok(await it.count()===1,label+': open entry to tick '+tag);it=await it.elementHandle();
+   await (await it.$('button.check')).click();const t=await x.evaluate(()=>!!document.querySelector('main .is-done .check.is-ticking'));ok(reduce?!t:t,label+': tick '+(reduce?'off':'on')+' '+tag);
    await x.locator('#gsz-toast.show').waitFor();ok(await it.evaluate(e=>e.classList.contains('is-done')),label+': done '+tag);
    ok(await it.evaluate(e=>Number(getComputedStyle(e.querySelector('.what,.take-title')||e).opacity)>=.79),label+': calmer but readable '+tag);
-   await x.locator('#gsz-toast').getByRole('button',{name:'Rückgängig'}).click();await x.waitForFunction(e=>!e.classList.contains('is-done'),await it.elementHandle());}
+   await x.locator('#gsz-toast').getByRole('button',{name:'Rückgängig'}).click();await x.waitForFunction(e=>!e.classList.contains('is-done'),it);}
   // 5 Fehler im Formular: „+ Schnell notieren“ leer abschicken
   await x.goto(base+'/notes.php');await x.waitForLoadState('load');
   const qf=x.locator('main form.quick-note').first();ok(await qf.count()===1,'quick note form '+tag);

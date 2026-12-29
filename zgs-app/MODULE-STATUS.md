@@ -19,6 +19,7 @@ Nichts davon ist ein Test auf STRATO, auf echten Geräten oder mit echten Bank-/
 | Mietabgleich (Volksbank) | estate_bank.php | **neu gestaltet:** Konto = Haus, Upload, Dubletten, Monatsübersicht, Zuordnen, Kosten; lokal geprüft ohne echten Export |
 | Dokumente | documents.php, document_download.php | unverändert; lokal geprüft |
 | SEO | seo.php, seo_export.php, private/seo_grid.php, assets/seo-map.js | **540 Geo-Grid** (DataForSEO, Karte, Automatik, Kostenbremse) über der Search Console; lokal mit nachgestelltem Anbieter geprüft, **keine echte Messung** |
+| Bewegung (alle Seiten der Zentrale) | zentrale.css, zentrale.js | **neu** (29.12.2026, Paket 545): Abhaken, rollende Zahl auf „Heute“, Hinweis unten, „Wird gesendet …“, Formularfehler, Platzhalter; lokal geprüft in 390/820/1180/1440 px, normal und mit reduzierter Bewegung (`test_bewegung_browser`); **nicht** am echten iPhone geprüft |
 | Claude-Verbindung (früher iPhone-Widget) | widget.php, mcp*.php, private/widget_api.php, private/widget_write.php | Lesen; mit eigenem Recht Aufgaben und Merkliste-Punkte **neu anlegen** (29.12.2026, nichts ändern/löschen); lokal geprüft mit nachgestelltem Claude in 390/820/1180/1440 px, **kein echter Verbindungsaufbau, nicht auf STRATO** |
 | Einstellungen | more.php (neu), settings.php, connections.php, update.php, system_check.php | neu geordnet; lokal geprüft |
 | Sicherung/Update | update.php, backup_download.php (neu), private/db_backup.php, db_restore_cli.php | **neu**; Sicherung → Update → Rücksicherung lokal identisch nachgewiesen |
