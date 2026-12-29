@@ -1,5 +1,15 @@
 # Changelog
 
+## 29.12.2026 – Claude trägt Aufgaben und Notizen ein (Paket 544, Schema bleibt 540)
+- „Trag ein: Montag Amtsgericht anrufen.“ Claude legt die Aufgabe an diesem Tag an. Sie steht dann unter „Heute“ und bleibt fest auf dem Tag (der Planer verschiebt sie nicht). Ohne Tag landet der Text auf der Merkliste.
+- Zwei neue Werkzeuge: `aufgabe_anlegen` (Titel, Datum, optional Uhrzeit, Dauer, Notiz, Objekt) und `notiz_anlegen`. Antwort mit einem Satz und Link, z. B. „Eingetragen: Mo 4.1., Amtsgericht anrufen.“
+- Nur Neuanlegen. Ändern, Verschieben, Abhaken und Löschen gibt es nicht, auch keine Mails, Kunden, Preise, Verträge oder Finanzen.
+- Eigenes Recht `zentrale:aufgaben`, getrennt vom Lesen. Auf der Zustimmungsseite steht in Alltagssprache, was Claude darf, der Haken „Aufgaben und Notizen eintragen“ lässt sich abwählen. Bestehende Verbindungen dürfen weiter nur lesen.
+- Grenzen: Objektname muss eindeutig sein (sonst nichts angelegt, passende Namen kommen zurück). Datum von heute bis 12 Monate voraus, nach deutscher Zeit. Gleicher Eintrag innerhalb von 10 Minuten wird nicht doppelt angelegt. Höchstens 50 Einträge am Tag. Längen geprüft, Steuerzeichen entfernt.
+- Einstellungen → „Claude-Verbindung“ (vorher „iPhone-Widget“): Schalter „Eintragen ausschalten/einschalten“ (wirkt sofort) und die letzten 20 Einträge von Claude mit Zeit und Link. Im Verlauf der Aufgabe steht „von Claude eingetragen“.
+- Der Zweig mit dem Lese-Zugang (19.12.2026) ist jetzt mit dem aktuellen Stand zusammengeführt.
+- Tests: neu `test_widget_write` (115 Prüfungen) und `test_widget_write_browser` (43 Prüfungen, 4 Breiten), `test_widget_browser` angepasst.
+
 ## 29.12.2026 – Vertrieb: Reiter „Schlüsseldienst“
 - Startplan: legt auf Knopfdruck 6 Kontakte (Amtsgerichte, DRK Hausnotruf, Polizei, Feuerwehr, Kreis) und 7 Aufgaben ab dem gewählten Tag an, höchstens eine pro Arbeitstag. Geht genau einmal, alles oder nichts.
 - Eigene Kontaktliste, getrennt von den Hausverwaltungen. Fällige Wiedervorlagen stehen unter „Heute“.
@@ -55,6 +65,12 @@
 
 ## 26.12.2026 – Test Geo-Grid nicht mehr vom Datum abhängig (nur Test)
 - `test_seo_grid`: Die Prüfung „nach erreichter Monatsgrenze keine neue Messung“ vergleicht jetzt die Anzahl der Messungen vorher und nachher. Vorher verglich sie die echte Datenbank-Uhrzeit mit einem gespielten Datum und schlug seit dem 10.12.2026 immer fehl. Programm unverändert.
+
+## 19.12.2026 – Lese-Zugang für das iPhone-Widget (Schema bleibt 540, keine Migration)
+- Neue Seite Einstellungen → iPhone-Widget: Verbindung mit Claude für 15 Minuten freigeben, letzte Nutzung sehen, jederzeit trennen.
+- Claude liest über `mcp.php` nur: Tagesplan heute/morgen (Objektname, Tätigkeit, Uhrzeit), Zahl überfälliger Aufgaben und von ungelesenen Mails Absendername, Betreff, Zeit. Keine Adressen, Notizen, Mailtexte, Anhänge, Finanzen. Keine Schreibfunktion.
+- Nach einem Abruf laufen Mailabruf und Tagesaufgaben wie beim Öffnen der Zentrale nach (gleich gedrosselt), sofern der Server das nach der Antwort erlaubt (FastCGI); sonst bleibt es beim Wecker.
+- `.htaccess`: Anmelde-Schlüssel an PHP durchreichen, zwei Standard-Adressen unter `/.well-known/`.
 
 ## 24.12.2026 – Zentrale im dunklen Stil (Design v2, nur Darstellung)
 - Alle Seiten der Zentrale haben einen dunklen Hintergrund mit ruhigen Glasflächen; Leisten oben und unten als dunkles Glas.
