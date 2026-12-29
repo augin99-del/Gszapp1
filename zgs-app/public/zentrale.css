@@ -1204,3 +1204,6 @@ nav.actions a[aria-current="page"],nav.actions a.active,.quick-note .chips input
 .p-immobilien .menu-btn .menu a{min-height:44px}
 .p-leads :is(button.small,.btn.small){min-height:44px}
 .p-notes .quick-note details.more>summary{display:flex;align-items:center;min-height:44px}
+/* Claude-Verbindung: Liste der Einträge von Claude */
+.claude-log{list-style:none;margin:0;padding:0}.claude-log li{padding:var(--s-2) 0;border-top:1px solid var(--c-line);overflow-wrap:anywhere}.claude-log li:first-child{border-top:0}.claude-log a{display:inline-flex;align-items:center;min-height:44px}
+.login-card .login-cancel a{display:inline-flex;align-items:center;min-height:44px}

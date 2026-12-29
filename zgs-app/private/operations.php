@@ -62,9 +62,10 @@ function opsReminderState(array $a,DateTimeImmutable $now):string {
  if(!empty($a['cancelled_at']))return 'cancelled';$start=opsLocalAppointment($a['day'],$a['start_time']);$end=opsLocalAppointment($a['day'],$a['end_time']);$ts=$now->getTimestamp();if($ts>=$end->getTimestamp())return 'past';if($ts>=$start->getTimestamp())return 'ongoing';return $ts>=$start->getTimestamp()-(int)($a['reminder_minutes']??30)*60?'due':'upcoming';
 }
 function opsHistory(PDO $pdo,string $type,int $id):array {if(!in_array($type,['customer','property','task','appointment','worker'],true))throw new InvalidArgumentException('Historientyp ungültig.');$q=$pdo->prepare('SELECT id,action,changes_json,created_at FROM operations_events WHERE entity_type=? AND entity_id=? ORDER BY id DESC LIMIT 30');$q->execute([$type,$id]);return $q->fetchAll();}
-function opsSaveTask(PDO $pdo,int $admin,array $args,int $property,int $id,bool $unlock,?int $version):int {
- return opsTransaction($pdo,function()use($pdo,$admin,$args,$property,$id,$unlock,$version){$old=$id?opsLock($pdo,'tasks',$id,$version):[];if($property)opsLock($pdo,'properties',$property);
+/** $inside: optional, läuft mit der neuen/geänderten ID in derselben Transaktion (z. B. Vermerk „von Claude eingetragen“). */
+function opsSaveTask(PDO $pdo,int $admin,array $args,int $property,int $id,bool $unlock,?int $version,?callable $inside=null):int {
+ return opsTransaction($pdo,function()use($pdo,$admin,$args,$property,$id,$unlock,$version,$inside){$old=$id?opsLock($pdo,'tasks',$id,$version):[];if($property)opsLock($pdo,'properties',$property);
  $keys=['title','due_date','notes','duration_minutes','start_time','priority','sort_order','window_start','window_end'];$data=array_combine($keys,$args);$data['property_id']=$property?:null;$data['plan_locked']=$unlock?0:1;
  if($id)$pdo->prepare('UPDATE tasks SET title=?,due_date=?,notes=?,duration_minutes=?,start_time=?,priority=?,sort_order=?,window_start=?,window_end=?,property_id=?,plan_locked=?,row_version=row_version+1 WHERE id=?')->execute([...array_values($data),$id]);
- else{$pdo->prepare('INSERT INTO tasks(title,due_date,notes,duration_minutes,start_time,priority,sort_order,window_start,window_end,property_id,plan_locked) VALUES(?,?,?,?,?,?,?,?,?,?,?)')->execute(array_values($data));$id=(int)$pdo->lastInsertId();}opsEvent($pdo,$admin,'task',$id,$old?'updated':'created',$old,$data);return $id;});
+ else{$pdo->prepare('INSERT INTO tasks(title,due_date,notes,duration_minutes,start_time,priority,sort_order,window_start,window_end,property_id,plan_locked) VALUES(?,?,?,?,?,?,?,?,?,?,?)')->execute(array_values($data));$id=(int)$pdo->lastInsertId();}opsEvent($pdo,$admin,'task',$id,$old?'updated':'created',$old,$data);if($inside)$inside($id);return $id;});
 }

@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-// Zustimmung des Inhabers: Claude darf Tagesplan und Mail-Betreffs lesen. Eigene Anmeldung, ohne die laufende Sitzung zu berühren.
+// Zustimmung des Inhabers: Claude darf Tagesplan und Mail-Betreffs lesen und – abwählbar – Aufgaben/Notizen neu eintragen. Eigene Anmeldung, ohne die laufende Sitzung zu berühren.
 require dirname(__DIR__).'/private/web_public.php';require_once dirname(__DIR__).'/private/widget_api.php';date_default_timezone_set('Europe/Berlin');
 header('X-Frame-Options: DENY');header('Cache-Control: no-store');header('Content-Type: text/html; charset=utf-8');header('X-Robots-Tag: noindex');header('Strict-Transport-Security: max-age=31536000');
 header("Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'self' https://claude.ai https://claude.com; base-uri 'none'; frame-ancestors 'none'");
@@ -15,16 +15,19 @@ $pdo=gszWebPdo();if(!$pdo)$page('Gerade nicht erreichbar','<p>Bitte später erne
 try{$open=gszApiWindowOpen();}catch(Throwable $e){error_log('GSZ widget authorize: '.get_class($e));$page('Gerade nicht erreichbar','<p>Die geschützte Ablage ist nicht lesbar. Bitte Systemstatus prüfen.</p>',503);}
 if($open&&($_SERVER['REQUEST_METHOD']??'')==='POST'){
  try{
-  $code=gszApiApprove($pdo,$q,$base,is_string($_POST['email']??null)?$_POST['email']:'',is_string($_POST['password']??null)?$_POST['password']:'',(string)($_SERVER['REMOTE_ADDR']??''));
-  try{gszAudit($pdo,null,'widget_connected',['client'=>'claude']);}catch(Throwable $e){error_log('GSZ_AUDIT_UNAVAILABLE');}
+  $write=($_POST['eintragen']??'')==='1';$code=gszApiApprove($pdo,$q,$base,is_string($_POST['email']??null)?$_POST['email']:'',is_string($_POST['password']??null)?$_POST['password']:'',(string)($_SERVER['REMOTE_ADDR']??''),null,$write);
+  try{gszAudit($pdo,null,'widget_connected',['client'=>'claude','eintragen'=>$write]);}catch(Throwable $e){error_log('GSZ_AUDIT_UNAVAILABLE');}
   header('Location: '.gszApiRedirect($redirect,['code'=>$code],$q,$base),true,303);exit;
  }catch(PDOException $e){$error='Datenbank nicht bereit.';}
  catch(RuntimeException $e){$error=str_starts_with($e->getMessage(),'GSZ_')?'Die geschützte Ablage ist nicht beschreibbar.':$e->getMessage();}
  $open=gszApiWindowOpen();
 }
-if(!$open)$page('Erst freigeben',($error!==''?'<p class="error" role="alert">'.$h($error).'</p>':'').'<p>Öffne in der Zentrale <strong>Einstellungen → iPhone-Widget</strong> und tippe auf „Verbinden freigeben“. Starte die Verbindung danach in Claude noch einmal.</p>',403);
+if(!$open)$page('Erst freigeben',($error!==''?'<p class="error" role="alert">'.$h($error).'</p>':'').'<p>Öffne in der Zentrale <strong>Einstellungen → Claude-Verbindung</strong> und tippe auf „Verbinden freigeben“. Starte die Verbindung danach in Claude noch einmal.</p>',403);
+$askWrite=in_array(GSZ_API_SCOPE_WRITE,gszApiRequestedScopes($q),true);
 $page('Claude verbinden',($error!==''?'<p class="error" role="alert">'.$h($error).'</p>':'')
- .'<p>Claude darf dann <strong>nur lesen</strong>: den Tagesplan und von ungelesenen Mails Absender, Betreff und Uhrzeit. Mailtexte, Anhänge, Adressen und Finanzen bleiben in der Zentrale.</p>'
+ .'<p>Claude darf dann <strong>lesen</strong>: den Tagesplan und von ungelesenen Mails Absender, Betreff und Uhrzeit. Mailtexte, Anhänge, Adressen und Finanzen bleiben in der Zentrale.</p>'
  .'<p class="hint">Rückgabe an: <strong>'.$h((string)parse_url($redirect,PHP_URL_HOST)).'</strong>. Nur fortfahren, wenn du die Verbindung gerade selbst in Claude gestartet hast.</p>'
- .'<form method="post"><label>E-Mail-Adresse<input type="email" name="email" autocomplete="username" required></label><label>Zentrale-Passwort<input type="password" name="password" autocomplete="current-password" required></label><button class="primary">Verbinden</button></form>'
- .'<p><a href="'.$h(gszApiRedirect($redirect,['error'=>'access_denied'],$q,$base)).'">Abbrechen</a></p>');
+ .'<form method="post"><label>E-Mail-Adresse<input type="email" name="email" autocomplete="username" required></label><label>Zentrale-Passwort<input type="password" name="password" autocomplete="current-password" required></label>'
+ .($askWrite?'<label><input type="checkbox" name="eintragen" value="1" checked> <span><strong>Aufgaben und Notizen eintragen</strong><br><span class="hint">Claude darf auf deinen Wunsch neue Aufgaben an einem Tag und Punkte auf der Merkliste anlegen. Claude kann nichts ändern, verschieben, abhaken oder löschen und keine Mails senden. Höchstens 50 am Tag. Ohne Haken darf Claude nur lesen.</span></span></label>':'')
+ .'<button class="primary">Verbinden</button></form>'
+ .'<p class="login-cancel"><a href="'.$h(gszApiRedirect($redirect,['error'=>'access_denied'],$q,$base)).'">Abbrechen</a></p>');
