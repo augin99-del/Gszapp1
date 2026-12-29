@@ -105,6 +105,42 @@ Kein Umschalter Hell/Dunkel (Entscheidung des Inhabers, 26.12.2026).
 Regeln: Kacheln nur für Zahlen, die zu einer Handlung führen, und jede Kachel ist ein Link. Höchstens vier Kacheln.
 Ausdruck ist hell. Das Logo bleibt auf weißem Grund.
 
+## 4b. Bewegung (Design v2, 29.12.2026)
+Jede Bewegung bestätigt etwas, das man gerade getan hat. Keine Bewegung als Schmuck, keine beim Seitenstart. Bewegt werden nur
+`transform` und `opacity`, nie länger als 300 ms, und nichts fängt das nächste Tippen ab. Werte im letzten Abschnitt von
+`zentrale.css` („Bewegung“), Verhalten in `zentrale.js` (`tick`, `rollText`, `toast`, `send`, `setState` und der Block „Bewegung 4–6“).
+
+| Name | Wert | Wofür |
+|---|---|---|
+| `--m-out` | 140 ms | Hinweis unten geht weg |
+| `--m-swap` | 180 ms | weicher Wechsel von Text (Knopftext, Satz auf der Kachel, Platzhalter erscheinen) |
+| `--m-in` | 220 ms | Hinweis unten kommt herein |
+| `--m-check` | 250 ms | Abhaken: Kreis füllt sich, Haken zeichnet sich von links nach rechts; rückgängig umgekehrt |
+| `--m-shake` | 280 ms | Fehler im Formular: Feld wackelt einmal, letzter Ausschlag kleiner (−6, +5, −3, +1 px) |
+| `--m-roll` / `--m-roll-step` | 240 ms / 30 ms | Ziffern rollen um, jede weitere Ziffer 30 ms später (zusammen höchstens 300 ms) |
+| `--m-fade` | 300 ms | erledigte Karte wird blasser (Deckkraft 0,8, Text bleibt ≥ 4,5 : 1) |
+| `--m-wait` | 200 ms | Wartezeit, ab der Platzhalter (graue Zeilen) erscheinen; keine Dauer einer Bewegung |
+| `--ease-out` | `cubic-bezier(.2,.8,.2,1)` | alles, was hereinkommt oder erscheint |
+| `--ease-in` | `cubic-bezier(.4,0,1,1)` | alles, was weggeht |
+| `--ease-std` | `cubic-bezier(.4,0,.2,1)` | Bewegung auf der Stelle (Haken, Wackeln, Blasserwerden) |
+
+Die sechs Bewegungen:
+1. **Abhaken** (Aufgaben, Merkliste, Einkaufsliste, Mängel): grüne Scheibe wächst, eine Abdeckung über dem Haken schrumpft nach rechts weg.
+   Der Zustand (`is-done`) steht sofort fest; die Bewegung läuft nur darüber. Serverfehler: Bewegung läuft rückwärts, Hinweis unten.
+2. **Zahlen auf Kacheln**: nur nach eigener Aktion (Kachel „Heute“ nach Abhaken auf „Heute“). Beim Öffnen stehen sie still.
+   Vorlesehilfen hören den fertigen Satz (`.sr-only`), die rollenden Ziffern sind `aria-hidden`.
+3. **Hinweis unten** (`toast`, `role="status"`): 220 ms herein, 140 ms weg.
+4. **Knopftext beim Absenden** (`button[data-send]`, bisher „Senden“ beim Mailen): „Wird gesendet …“ mit `aria-busy`; ein zweites
+   Tippen sendet nicht erneut. „Gesendet“ steht erst da, wenn der Server es bestätigt hat: als grüner Hinweis auf der nächsten Seite
+   (die Seite wechselt nach dem Senden), der dann weich erscheint.
+5. **Fehler im Formular** (Pflichtfeld, Format, Länge): roter Rand, `aria-invalid="true"`, ein Satz darunter (über `aria-describedby`),
+   das erste falsche Feld bekommt den Fokus und wackelt. Eigener Satz je Feld über `data-error`. Ohne JavaScript prüft der Browser wie bisher.
+6. **Platzhalter beim Laden**: graue Zeilen ohne Glanz, nur bei der Suche (⌘K) und beim Abrufen/Durchsuchen der Mails, erst ab 200 ms,
+   mit `aria-busy="true"`.
+
+**Bewegung reduzieren** (iPhone: Bedienungshilfen → Bewegung): alles wechselt sofort, ohne Bewegung, mit derselben Information.
+**Bewusst nicht:** 3D-Kippen, Konfetti, Glanzeffekte, Kartenstapel, Herz-Knopf, Effekte nur für den Mauszeiger, Text-Einblendung beim Seitenstart.
+
 ## 5. Offen
 
 - `aussen.css` (Helfer-App, Portal, Meldung) auf dieselben Namen umstellen – Phase 3, Seiten 1 und 2.

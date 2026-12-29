@@ -50,7 +50,7 @@ gszPageStart($title);?>
  <label>Text<textarea name="body" rows="14" maxlength="150000"><?=e($form['body'])?></textarea></label>
  <?php if($attachments):?><div class="mail-files"><?php foreach($attachments as $a):?><span class="file"><span><?=e($a['original_name'])?></span><span class="muted"><?=max(1,(int)round($a['size_bytes']/1024))?> KB</span></span><?php endforeach?></div><?php endif?>
  <label>Anhang hinzufügen<input type="file" name="attachments[]" multiple></label>
- <div class="compose-actions"><button class="primary" name="action" value="send" onclick="return confirm('Mail jetzt senden an '+(this.form.to_address.value||'?')+'?')">Senden</button><button name="action" value="save">Als Entwurf sichern</button></div>
+ <div class="compose-actions"><button class="primary" name="action" value="send" data-send data-sending="Wird gesendet …" data-sent="Gesendet" onclick="return confirm('Mail jetzt senden an '+(this.form.to_address.value||'?')+'?')">Senden</button><button name="action" value="save">Als Entwurf sichern</button></div>
  <?php if(!$sendAllowed):?><p class="hint">Senden ist auf dem Server noch nicht freigeschaltet (Einstellungen → E-Mail einrichten).</p><?php endif?>
 </form>
 <?php else:?>
