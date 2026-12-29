@@ -19,7 +19,7 @@ $connect=function(bool $write,?string $scope=null)use($p,$pk,$req,$base,$mail,$p
  return gszApiToken(['grant_type'=>'authorization_code','client_id'=>GSZ_API_CLIENT,'redirect_uri'=>$cb,'resource'=>$base.'/mcp.php','code'=>$code,'code_verifier'=>$v],$base);};
 $grantOf=fn(array $t)=>gszApiGrant($p,'Bearer '.$t['access_token']);
 // ---------- Rechte ----------
-wi(gszApiServerMeta($base)['scopes_supported']===['zentrale:lesen','zentrale:aufgaben','zentrale:konto']&&gszApiResourceMeta($base)['scopes_supported']===GSZ_API_SCOPES,'both scopes announced');
+wi(gszApiServerMeta($base)['scopes_supported']===['zentrale:lesen','zentrale:aufgaben','zentrale:kalender','zentrale:konto','zentrale:nebenkosten','zentrale:bau','zentrale:vertrieb']&&gszApiResourceMeta($base)['scopes_supported']===GSZ_API_SCOPES,'both scopes announced');
 wi(gszApiGrantScopes([])===['zentrale:lesen']&&gszApiGrantScopes(['scope'=>'zentrale:lesen'])===['zentrale:lesen'],'old connections without scope: read only');
 wi(gszApiRequestedScopes(['scope'=>'zentrale:lesen offline_access zentrale:alles'])===['zentrale:lesen'],'unknown scopes are not granted');wiBad(fn()=>gszApiRequestCheck(['scope'=>['x']]+$req(str_repeat('a',43)),$base),'malformed scope refused','invalid_scope');
 wi(gszApiRequestedScopes(['scope'=>'zentrale:aufgaben'])===['zentrale:lesen','zentrale:aufgaben']&&gszApiRequestedScopes([])===GSZ_API_SCOPES&&gszApiRequestedScopes(['scope'=>'zentrale:lesen'])===['zentrale:lesen'],'requested scopes');

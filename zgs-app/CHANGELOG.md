@@ -1,10 +1,12 @@
 # Changelog
 
-## 29.12.2026 – Kontoauszüge über Claude einreichen (Paket 547, Schema bleibt 540)
-- Neues Werkzeug `kontoauszug_einreichen` (`private/widget_bank.php`): CSV- oder CAMT-Export eines Vermieterkontos, gleicher Weg wie „Kontoauszug hochladen“, mit Prüfsumme gegen veränderte Inhalte.
-- Eigenes Recht `zentrale:konto`, beim Verbinden ausdrücklich anzukreuzen. Bestehende Verbindungen bekommen es nicht.
-- Direkte Übernahme nur bei bereits bestätigter Konto-IBAN ohne Auffälligkeiten, sonst Vorschau zum Prüfen. Claude erhält nur Haus, Zeitraum und Anzahl. Höchstens 20 am Tag.
-- Neuer Test `test_widget_bank`, `test_widget_write_browser` erweitert.
+## 29.12.2026 – Mehr mit Claude: fünf weitere Rechte (Paket 548, enthält 547, Schema bleibt 540)
+- Kalender (`zentrale:kalender`): `kalender_lesen` bis 62 Tage, `aufgabe_aendern` (verschieben, abhaken, wieder öffnen, Notiz). Schutz vor Überschreiben über den Versionsstand.
+- Kontoauszüge (`zentrale:konto`): `kontoauszug_einreichen`, gleicher Weg wie „Kontoauszug hochladen“. Direkt nur bei bestätigter IBAN ohne Auffälligkeiten, sonst Vorschau.
+- Nebenkosten (`zentrale:nebenkosten`): Grundlagen lesen, Beleg ablegen, Kostenposition als ungeprüfter Entwurf, Abrechnung als Vorschau. Freigeben und abschließen kann nur der Inhaber.
+- Baustelle (`zentrale:bau`) und Vertrieb/Schlüsseldienst (`zentrale:vertrieb`): lesen und eintragen, ohne Kosten, Mails und Löschen.
+- Jedes Recht hat auf der Zustimmungsseite einen eigenen Haken, anfangs leer. Bestehende Verbindungen bekommen nichts dazu. Höchstens 100 Änderungen am Tag, Liste „Zuletzt von Claude geändert“ in den Einstellungen, Vermerk im Prüfprotokoll und in der Aufgabe.
+- Neue Tests `test_widget_tools`, `test_widget_bank`; `test_widget_write_browser` erweitert.
 
 ## 29.12.2026 – Jede Sache einzeln abhaken (Paket 546, Schema bleibt 540)
 - Fehler: Hakte man auf „Heute“ einen Einsatz ab (z. B. Mülltonnen), sah das To-do am selben Objekt ebenfalls erledigt aus. Gespeichert war es weiter als offen.

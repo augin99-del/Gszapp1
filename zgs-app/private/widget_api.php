@@ -2,7 +2,7 @@
 declare(strict_types=1);
 /**
  * Claude-Verbindung (früher „iPhone-Widget“). Lesen, dazu mit eigenem Recht nur Neuanlegen von Aufgaben/Notizen
- * (private/widget_write.php) und Einreichen von Kontoauszügen (private/widget_bank.php). Keine Datenbankänderung, keine Migration:
+ * (private/widget_write.php) und je Bereich weitere Rechte (private/widget_tools.php). Keine Datenbankänderung, keine Migration:
  * - Verbindungen liegen als Hash-Werte in private/secrets/claude-zugang.json (0600), nie im Klartext.
  * - Anmeldung nach OAuth 2.1 (Authorization Code + PKCE S256), Rückgabe ausschließlich an die Claude-Adressen unten.
  * - Verbinden geht nur, solange der Inhaber das Zeitfenster in der Zentrale geöffnet hat (widget.php).
@@ -15,8 +15,15 @@ const GSZ_API_REDIRECTS=['https://claude.ai/api/mcp/auth_callback','https://clau
 const GSZ_API_ORIGINS=['https://claude.ai','https://claude.com'];
 const GSZ_API_SCOPE='zentrale:lesen';
 const GSZ_API_SCOPE_WRITE='zentrale:aufgaben'; // nur neu anlegen; getrennt vom Lesen, auf der Zustimmungsseite abwählbar
-const GSZ_API_SCOPE_BANK='zentrale:konto'; // Kontoauszüge der Vermieterkonten einreichen; beim Verbinden ausdrücklich anzukreuzen
-const GSZ_API_SCOPES=[GSZ_API_SCOPE,GSZ_API_SCOPE_WRITE,GSZ_API_SCOPE_BANK];
+/** Weitere Rechte, beim Verbinden einzeln anzukreuzen: Recht → [Feldname, Kurztext, Erklärung]. */
+const GSZ_API_EXTRA=[
+ 'zentrale:kalender'=>['kalender','Kalender lesen und Aufgaben ändern','Claude sieht Aufgaben und Termine jedes Tages und darf auf deinen Wunsch Aufgaben verschieben, abhaken, wieder öffnen und Notizen ergänzen. Nichts löschen.'],
+ 'zentrale:konto'=>['konto','Kontoauszüge einreichen','Claude darf den CSV-Export deiner Vermieterkonten hochladen, den du im Chat schickst. Umsätze zuordnen, ändern oder löschen kann es nicht.'],
+ 'zentrale:nebenkosten'=>['nebenkosten','Nebenkosten vorbereiten','Claude sieht Mieternamen, Wohnungen, Vorauszahlungen und Kosten deiner Häuser. Es darf Belege ablegen, Kosten als Entwurf anlegen und eine Vorschau berechnen. Prüfen und abschließen kannst nur du.'],
+ 'zentrale:bau'=>['bau','Baustelle','Claude sieht Gewerke, Termine, To-dos und Mängel deiner Bauprojekte und darf sie eintragen. Keine Kosten und Rechnungen.'],
+ 'zentrale:vertrieb'=>['vertrieb','Vertrieb und Schlüsseldienst','Claude sieht deine Kontakte mit Telefon und Notizen, legt neue an und hält Gespräche mit Wiedervorlage fest. Es verschickt nichts.'],
+];
+const GSZ_API_SCOPES=[GSZ_API_SCOPE,GSZ_API_SCOPE_WRITE,'zentrale:kalender','zentrale:konto','zentrale:nebenkosten','zentrale:bau','zentrale:vertrieb'];
 const GSZ_API_WINDOW=900;          // Zeitfenster zum Verbinden
 const GSZ_API_CODE_TTL=300;
 const GSZ_API_ACCESS_TTL=3600;
@@ -99,8 +106,8 @@ function gszApiRequestedScopes(array $q):array {
 function gszApiRedirect(string $uri,array $params,array $q,string $base):string {
  if(is_string($q['state']??null)&&strlen($q['state'])<=2000)$params['state']=$q['state'];$params['iss']=$base;return $uri.'?'.http_build_query($params,'','&',PHP_QUERY_RFC3986);
 }
-/** Anmeldung des Inhabers auf der Zustimmungsseite. Gibt den einmaligen Code zurück. $write: Haken „Eintragen erlauben“. */
-function gszApiApprove(PDO $pdo,array $q,string $base,string $email,string $password,string $ip,?int $now=null,bool $write=false,bool $bank=false):string {
+/** Anmeldung des Inhabers auf der Zustimmungsseite. Gibt den einmaligen Code zurück. $write: Haken „Eintragen erlauben“, $extra: angekreuzte weitere Rechte. */
+function gszApiApprove(PDO $pdo,array $q,string $base,string $email,string $password,string $ip,?int $now=null,bool $write=false,array $extra=[]):string {
  $now??=time();$redirect=gszApiClientCheck($q);gszApiRequestCheck($q,$base);$email=trim($email);
  if(!gszApiWindowOpen($now))throw new RuntimeException('Das Zeitfenster ist abgelaufen. Bitte in der Zentrale erneut freigeben.');
  $allowed=gszLoginAttempt('widget:'.$email,$ip);$st=$pdo->prepare('SELECT id,email,password_hash FROM admins WHERE email=?');$st->execute([$email]);$owner=$st->fetch(PDO::FETCH_ASSOC);
@@ -110,7 +117,7 @@ function gszApiApprove(PDO $pdo,array $q,string $base,string $email,string $pass
   throw new RuntimeException($allowed?'E-Mail oder Passwort stimmt nicht.':'Zu viele Versuche. Bitte 15 Minuten warten.');
  }
  gszLoginAttempt('widget:'.$email,$ip,true);$code=gszApiSecret();
- $scopes=array_values(array_filter(gszApiRequestedScopes($q),fn($s)=>match($s){GSZ_API_SCOPE_WRITE=>$write,GSZ_API_SCOPE_BANK=>$bank,default=>true}));
+ $scopes=array_values(array_filter(gszApiRequestedScopes($q),fn($s)=>match($s){GSZ_API_SCOPE_WRITE=>$write,GSZ_API_SCOPE=>true,default=>in_array($s,$extra,true)}));
  $ok=gszApiStore(function(array &$s)use($code,$q,$redirect,$owner,$now,$scopes):bool{
   if($s['pairing_until']<=$now)return false;$s['pairing_until']=0;$s['fails']=0;
   $s['codes']=[gszApiHash($code)=>['exp'=>$now+GSZ_API_CODE_TTL,'challenge'=>$q['code_challenge'],'redirect'=>$redirect,'admin'=>(int)$owner['id'],'pw'=>gszApiHash($owner['password_hash']),'scope'=>implode(' ',$scopes)]];return true;},$now);
@@ -198,9 +205,9 @@ function gszMcpTool():array {
 /**
  * Antwort auf eine Nachricht; null = Benachrichtigung ohne Antwort.
  * $write: nur gesetzt, wenn die Verbindung das Recht zentrale:aufgaben hat; fn(string $tool,array $args):array (Text, Daten, Fehler?).
- * $bank: ebenso für zentrale:konto; fn(array $args):array.
+ * $extra: Werkzeuge der weiteren Rechte in $scopes; fn(string $tool,array $args):array.
  */
-function gszMcpHandle(mixed $msg,callable $overview,?callable $write=null,?callable $bank=null):?array {
+function gszMcpHandle(mixed $msg,callable $overview,?callable $write=null,?callable $extra=null,array $scopes=[]):?array {
  $err=fn(mixed $id,int $code,string $text)=>['jsonrpc'=>'2.0','id'=>$id,'error'=>['code'=>$code,'message'=>$text]];
  if(!is_array($msg)||array_is_list($msg)||($msg['jsonrpc']??'')!=='2.0')return $err(null,-32600,'Invalid Request');
  $id=$msg['id']??null;$method=$msg['method']??null;if(!is_string($method))return isset($msg['result'])||isset($msg['error'])?null:$err(null,-32600,'Invalid Request');
@@ -209,16 +216,16 @@ function gszMcpHandle(mixed $msg,callable $overview,?callable $write=null,?calla
  switch($method){
   case 'initialize':$v=$params['protocolVersion']??'';return $ok(['protocolVersion'=>in_array($v,GSZ_MCP_VERSIONS,true)?$v:GSZ_MCP_VERSIONS[0],'capabilities'=>['tools'=>(object)[]],'serverInfo'=>['name'=>'gsz-zentrale','title'=>'GSZ-Zentrale','version'=>'1.0.0']]);
   case 'ping':return $ok((object)[]);
-  case 'tools/list':require_once __DIR__.'/widget_bank.php';return $ok(['tools'=>[gszMcpTool(),...($write?gszClaudeWriteTools():[]),...($bank?[gszClaudeBankTool()]:[])]]);
+  case 'tools/list':require_once __DIR__.'/widget_tools.php';return $ok(['tools'=>[gszMcpTool(),...($write?gszClaudeWriteTools():[]),...($extra?gszClaudeExtraTools($scopes):[])]]);
   case 'tools/call':
-   $name=$params['name']??'';require_once __DIR__.'/widget_bank.php';
-   if(is_string($name)&&in_array($name,[...GSZ_CLAUDE_WRITE_TOOLS,GSZ_CLAUDE_BANK_TOOL],true)){
-    $isBank=$name===GSZ_CLAUDE_BANK_TOOL;
+   $name=$params['name']??'';require_once __DIR__.'/widget_tools.php';
+   if(is_string($name)&&(in_array($name,GSZ_CLAUDE_WRITE_TOOLS,true)||isset(GSZ_CLAUDE_EXTRA_TOOLS[$name]))){
+    $need=GSZ_CLAUDE_EXTRA_TOOLS[$name][0]??null;
     // Ohne Recht wird nie geschrieben; die Antwort sagt, wie man es freigibt.
-    if($isBank&&!$bank)return $ok(['content'=>[['type'=>'text','text'=>'Diese Verbindung darf keine Kontoauszüge einreichen. Erlauben: in der Zentrale unter Einstellungen → Claude-Verbindung neu verbinden und den Haken „Kontoauszüge einreichen“ setzen.']],'isError'=>true]);
-    if(!$isBank&&!$write)return $ok(['content'=>[['type'=>'text','text'=>'Diese Verbindung darf nur lesen. Eintragen erlauben: in der Zentrale unter Einstellungen → Claude-Verbindung neu verbinden und den Haken „Aufgaben und Notizen eintragen“ setzen.']],'isError'=>true]);
+    if($need!==null&&(!$extra||!in_array($need,$scopes,true)))return $ok(['content'=>[['type'=>'text','text'=>'Diese Verbindung hat dafür kein Recht. Erlauben: in der Zentrale unter Einstellungen → Claude-Verbindung neu verbinden und den Haken „'.GSZ_API_EXTRA[$need][1].'“ setzen.']],'isError'=>true]);
+    if($need===null&&!$write)return $ok(['content'=>[['type'=>'text','text'=>'Diese Verbindung darf nur lesen. Eintragen erlauben: in der Zentrale unter Einstellungen → Claude-Verbindung neu verbinden und den Haken „Aufgaben und Notizen eintragen“ setzen.']],'isError'=>true]);
     $args=is_array($params['arguments']??null)?$params['arguments']:[];
-    try{$r=$isBank?$bank($args):$write($name,$args);}catch(Throwable $e){error_log('GSZ claude write: '.get_class($e).' '.basename($e->getFile()).':'.$e->getLine());$r=['text'=>'Die Zentrale konnte gerade nichts eintragen. Bitte später noch einmal versuchen.','error'=>true];}
+    try{$r=$need!==null?$extra($name,$args):$write($name,$args);}catch(Throwable $e){error_log('GSZ claude write: '.get_class($e).' '.basename($e->getFile()).':'.$e->getLine());$r=['text'=>'Die Zentrale konnte gerade nichts eintragen. Bitte später noch einmal versuchen.','error'=>true];}
     $out=['content'=>[['type'=>'text','text'=>$r['text']]],'isError'=>(bool)($r['error']??false)];if(isset($r['data']))$out['structuredContent']=$r['data'];return $ok($out);
    }
    if($name!=='tagesueberblick')return $err($id,-32602,'Unknown tool');
