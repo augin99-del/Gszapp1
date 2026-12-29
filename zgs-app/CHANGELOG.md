@@ -1,5 +1,11 @@
 # Changelog
 
+## 29.12.2026 – Kontoauszüge über Claude einreichen (Paket 547, Schema bleibt 540)
+- Neues Werkzeug `kontoauszug_einreichen` (`private/widget_bank.php`): CSV- oder CAMT-Export eines Vermieterkontos, gleicher Weg wie „Kontoauszug hochladen“, mit Prüfsumme gegen veränderte Inhalte.
+- Eigenes Recht `zentrale:konto`, beim Verbinden ausdrücklich anzukreuzen. Bestehende Verbindungen bekommen es nicht.
+- Direkte Übernahme nur bei bereits bestätigter Konto-IBAN ohne Auffälligkeiten, sonst Vorschau zum Prüfen. Claude erhält nur Haus, Zeitraum und Anzahl. Höchstens 20 am Tag.
+- Neuer Test `test_widget_bank`, `test_widget_write_browser` erweitert.
+
 ## 29.12.2026 – Jede Sache einzeln abhaken (Paket 546, Schema bleibt 540)
 - Fehler: Hakte man auf „Heute“ einen Einsatz ab (z. B. Mülltonnen), sah das To-do am selben Objekt ebenfalls erledigt aus. Gespeichert war es weiter als offen.
 - Jedes To-do am selben Objekt ist jetzt eine eigene Karte direkt nach dem Einsatz, mit eigenem Haken. Ist der Einsatz erledigt, bleibt das offene To-do im Tag stehen, auch nach dem Neuladen.

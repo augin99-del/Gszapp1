@@ -10,10 +10,10 @@ try{
  const fits=async(label)=>{for(const w of widths){await p.setViewportSize({width:w,height:900});ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+' fits '+w);
   const small=await p.evaluate(()=>[...document.querySelectorAll('main button, main a, main input:not([type=hidden]):not([type=checkbox])')].filter(x=>x.offsetParent&&x.getBoundingClientRect().height<44&&!x.closest('details:not([open])')&&!x.closest('pre')).map(x=>x.textContent.trim()||x.name).slice(0,3));ok(small.length===0,label+' touch targets ≥ 44px at '+w+': '+small.join('|'));
   if(shots)await p.screenshot({path:`${shots}/${label}-${w}.png`,fullPage:true});}await p.setViewportSize({width:390,height:844});};
- const as=await (await api.get(base+'/mcp_meta.php?d=server')).json();ok(as.scopes_supported.join(' ')==='zentrale:lesen zentrale:aufgaben','both rights announced');
- const un=await api.post(base+'/mcp.php',{data:{}});ok(un.headers()['www-authenticate'].includes('scope="zentrale:lesen zentrale:aufgaben"'),'401 names both rights');
+ const as=await (await api.get(base+'/mcp_meta.php?d=server')).json();ok(as.scopes_supported.join(' ')==='zentrale:lesen zentrale:aufgaben zentrale:konto','both rights announced');
+ const un=await api.post(base+'/mcp.php',{data:{}});ok(un.headers()['www-authenticate'].includes('scope="zentrale:lesen zentrale:aufgaben zentrale:konto"'),'401 names both rights');
  await p.goto(base+'/index.php');await p.locator('[name=email]').fill('owner@example.invalid');await p.locator('[name=password]').fill(pass);await p.getByRole('button',{name:/^Anmelden$/}).click();
- const connect=async(tick)=>{
+ const connect=async(tick,konto=false)=>{
   await p.goto(base+'/widget.php');if(!await p.locator('[name=owner_password]').isVisible())await p.locator('summary',{hasText:/verbinden/i}).first().click();await p.locator('[name=owner_password]').fill(pass);await p.getByRole('button',{name:'Verbinden freigeben'}).click();
   const verifier=crypto.randomBytes(40).toString('base64url'),challenge=crypto.createHash('sha256').update(verifier).digest('base64url');
   const auth=as.authorization_endpoint+'?'+new URLSearchParams({response_type:'code',client_id:'gsz-claude',redirect_uri:cb,code_challenge:challenge,code_challenge_method:'S256',state:'st',resource:base+'/mcp.php'});
@@ -21,6 +21,7 @@ try{
   await p.goto(auth);const box=p.locator('[name=eintragen]');ok(await box.count()===1&&await box.isChecked(),'write box shown and ticked by default');
   ok(/nichts ändern, verschieben, abhaken oder löschen/.test(await p.textContent('main')),'consent in plain words');
   if(tick==='shots')await fits('zustimmung');
+  const kb=p.locator('[name=konto]');ok(await kb.count()===1&&!await kb.isChecked(),'bank box shown, not ticked by default');if(konto)await kb.check();
   if(!tick)await box.uncheck();
   await p.locator('[name=email]').fill('owner@example.invalid');await p.locator('[name=password]').fill(pass);await p.getByRole('button',{name:'Verbinden'}).click();for(let i=0;i<50&&!landed;i++)await p.waitForTimeout(100);p.off('request',h);
   const code=new URL(landed).searchParams.get('code');const t=await (await api.post(as.token_endpoint,{form:{grant_type:'authorization_code',code,client_id:'gsz-claude',redirect_uri:cb,code_verifier:verifier,resource:base+'/mcp.php'}})).json();return t;};
@@ -50,5 +51,9 @@ try{
  const ro=await connect(false);ok(ro.scope==='zentrale:lesen','unticked: read only');ok((await rpc(ro,'tools/list',{})).tools.length===1,'read only: one tool');
  const deny=await rpc(ro,'tools/call',{name:'aufgabe_anlegen',arguments:{titel:'Darf nicht',datum:today}});ok(deny.isError===true&&deny.content[0].text.includes('nur lesen'),'read only cannot write');
  await p.goto(base+'/widget.php');ok((await p.textContent('main')).includes('nur lesen'),'read-only connection labelled');
+ // Kontoauszug: nur mit eigenem Haken
+ const kt=await connect(false,true);ok(kt.scope==='zentrale:lesen zentrale:konto','bank right alone');ok((await rpc(kt,'tools/list',{})).tools.map(x=>x.name).join()==='tagesueberblick,kontoauszug_einreichen','bank tool only');
+ const big='x'.repeat(100000);const kr=await rpc(kt,'tools/call',{name:'kontoauszug_einreichen',arguments:{text:big,sha256:crypto.createHash('sha256').update(big).digest('hex')}});ok(kr.isError===true&&kr.content[0].text.includes('Nichts übernommen'),'100 KB body reaches the tool: '+JSON.stringify(kr));
+ await p.goto(base+'/widget.php');ok((await p.textContent('main')).includes('reicht Kontoauszüge ein'),'bank right labelled');
  ok(errors.length===0,'JS errors '+errors.join());console.log(`PASS test_widget_write_browser :: ${n} checks (390/820/1180/1440, synthetic data, Claude simulated)`);
 }finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});

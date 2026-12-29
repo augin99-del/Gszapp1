@@ -19,13 +19,13 @@ $connect=function(bool $write,?string $scope=null)use($p,$pk,$req,$base,$mail,$p
  return gszApiToken(['grant_type'=>'authorization_code','client_id'=>GSZ_API_CLIENT,'redirect_uri'=>$cb,'resource'=>$base.'/mcp.php','code'=>$code,'code_verifier'=>$v],$base);};
 $grantOf=fn(array $t)=>gszApiGrant($p,'Bearer '.$t['access_token']);
 // ---------- Rechte ----------
-wi(gszApiServerMeta($base)['scopes_supported']===['zentrale:lesen','zentrale:aufgaben']&&gszApiResourceMeta($base)['scopes_supported']===GSZ_API_SCOPES,'both scopes announced');
+wi(gszApiServerMeta($base)['scopes_supported']===['zentrale:lesen','zentrale:aufgaben','zentrale:konto']&&gszApiResourceMeta($base)['scopes_supported']===GSZ_API_SCOPES,'both scopes announced');
 wi(gszApiGrantScopes([])===['zentrale:lesen']&&gszApiGrantScopes(['scope'=>'zentrale:lesen'])===['zentrale:lesen'],'old connections without scope: read only');
 wi(gszApiRequestedScopes(['scope'=>'zentrale:lesen offline_access zentrale:alles'])===['zentrale:lesen'],'unknown scopes are not granted');wiBad(fn()=>gszApiRequestCheck(['scope'=>['x']]+$req(str_repeat('a',43)),$base),'malformed scope refused','invalid_scope');
-wi(gszApiRequestedScopes(['scope'=>'zentrale:aufgaben'])===GSZ_API_SCOPES&&gszApiRequestedScopes([])===GSZ_API_SCOPES&&gszApiRequestedScopes(['scope'=>'zentrale:lesen'])===['zentrale:lesen'],'requested scopes');
+wi(gszApiRequestedScopes(['scope'=>'zentrale:aufgaben'])===['zentrale:lesen','zentrale:aufgaben']&&gszApiRequestedScopes([])===GSZ_API_SCOPES&&gszApiRequestedScopes(['scope'=>'zentrale:lesen'])===['zentrale:lesen'],'requested scopes');
 $ro=$connect(false);wi($ro['scope']==='zentrale:lesen'&&$grantOf($ro)['scopes']===['zentrale:lesen'],'box unticked → read only');
 $ro2=$connect(true,'zentrale:lesen');wi($ro2['scope']==='zentrale:lesen','only reading requested → no write even with box');
-$rw=$connect(true);wi($rw['scope']==='zentrale:lesen zentrale:aufgaben'&&$grantOf($rw)['scopes']===GSZ_API_SCOPES,'box ticked → read and write');
+$rw=$connect(true);wi($rw['scope']==='zentrale:lesen zentrale:aufgaben'&&$grantOf($rw)['scopes']===['zentrale:lesen','zentrale:aufgaben'],'box ticked → read and write');
 $rf=gszApiToken(['grant_type'=>'refresh_token','refresh_token'=>$rw['refresh_token'],'client_id'=>GSZ_API_CLIENT],$base);wi($rf['scope']===$rw['scope'],'refresh keeps rights');$rw=$rf;
 $G=$grantOf($rw);$R=$grantOf($ro);wi($G['admin']===$adminId,'grant admin');
 $count=fn(string $t)=>(int)$p->query('SELECT COUNT(*) FROM '.$t)->fetchColumn();
