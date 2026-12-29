@@ -123,6 +123,7 @@ function gszLockAttention(PDO $pdo):array {$o=[];$tz=gszLockTz();foreach(gszLock
 function gszLockSettingsSave(PDO $pdo,int $admin,array $in):void {
  foreach(['day','evening','night','weekend'] as $t)if(isset($in['price_'.$t]))gszSettingSet($pdo,'lock_price_'.$t,(string)gszEuroCents((string)$in['price_'.$t]));
  if(isset($in['free_km']))gszSettingSet($pdo,'lock_free_km',(string)max(0,min(100,(int)$in['free_km'])));if(isset($in['km_price']))gszSettingSet($pdo,'lock_km_cents',(string)min(2000,gszEuroCents((string)$in['km_price'])));
+ if(isset($in['callout']))gszSettingSet($pdo,'lock_callout_cents',(string)gszEuroCents((string)$in['callout']));
  if(isset($in['distances'])){$lines=[];foreach(preg_split('/\r?\n/',(string)$in['distances'])?:[] as $l)if(preg_match('/^\s*([^:]{2,60}):\s*(\d{1,3})\s*$/u',$l,$m))$lines[]=trim($m[1]).':'.(int)$m[2];gszSettingSet($pdo,'lock_distances',implode("\n",array_slice($lines,0,80)));}
  gszAudit($pdo,$admin,'lock_settings_saved',[]);
 }

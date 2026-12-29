@@ -1,5 +1,12 @@
 # Changelog
 
+## 29.12.2026 – Vertrieb: Reiter „Schlüsseldienst“
+- Startplan: legt auf Knopfdruck 6 Kontakte (Amtsgerichte, DRK Hausnotruf, Polizei, Feuerwehr, Kreis) und 7 Aufgaben ab dem gewählten Tag an, höchstens eine pro Arbeitstag. Geht genau einmal, alles oder nichts.
+- Eigene Kontaktliste, getrennt von den Hausverwaltungen. Fällige Wiedervorlagen stehen unter „Heute“.
+- Anschreiben an Gerichtsvollzieher als Mail-Entwurf und als Brief (PDF), einzeln oder alle offenen zusammen. Preise kommen aus den Türöffnungs-Einstellungen, dort neu: „Anfahrt ohne Öffnung“ (40 €).
+- Kein Datenbank-Update nötig (Schema bleibt 540). Erkennung über das Feld „Woher bekannt“ („Schlüsseldienst: …“).
+- Tests: neu `test_lock_outreach` (21 Prüfungen), `test_sales_browser` erweitert (28).
+
 ## 26.12.2026 – Design v2: Anfragen, Merkliste, Immobilien
 - Anfragen und Merkliste: Reiter, Knöpfe, aufklappbare Zeilen und das Datumsfeld sind jetzt mindestens 44 px hoch.
 - Immobilien: Die Hauskarten zeigen nur den Hausnamen, keine Adresse mit PLZ. „Häuser“ und „Zu erledigen“ stehen in normaler Schreibweise. Die Menüeinträge sind 44 px hoch.

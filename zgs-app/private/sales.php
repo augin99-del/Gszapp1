@@ -9,7 +9,7 @@ require_once __DIR__.'/leads.php';require_once __DIR__.'/money.php';
 const GSZ_PROSPECT_STATUS=['neu'=>['Neu','part'],'kontaktiert'=>['Kontaktiert','wait'],'gespraech'=>['Gespräch','wait'],'angebot'=>['Angebot','wait'],'kunde'=>['Kunde','ok'],'kein_interesse'=>['Kein Interesse','bad']];
 const GSZ_PROSPECT_KIND=['hv'=>'Hausverwaltung','eigentuemer'=>'Eigentümer','gewerbe'=>'Gewerbe','sonstiges'=>'Sonstiges'];
 const GSZ_PROSPECT_EVENT=['anruf'=>'Anruf','mail'=>'Mail','besuch'=>'Besuch','notiz'=>'Notiz','status'=>'Status'];
-const GSZ_SALES_TEMPLATES=['vorstellung'=>'Vorstellung','nachfassen'=>'Nachfassen','gespraech'=>'Nach dem Gespräch'];
+const GSZ_SALES_TEMPLATES=['vorstellung'=>'Vorstellung','nachfassen'=>'Nachfassen','gespraech'=>'Nach dem Gespräch','tueroeffnung'=>'Türöffnung (Gerichtsvollzieher)'];
 
 function gszSalesReady(PDO $pdo):bool {try{return (bool)$pdo->query("SELECT COUNT(*) FROM app_migrations WHERE version='520_vertrieb'")->fetchColumn();}catch(Throwable $e){return false;}}
 function gszSalesToday():DateTimeImmutable {return new DateTimeImmutable('today',new DateTimeZone('Europe/Berlin'));}
@@ -21,12 +21,12 @@ function gszProspect(PDO $pdo,int $id):array {$q=$pdo->prepare('SELECT * FROM pr
 /** Angenommene Angebote machen den Interessenten zum Kunden. */
 function gszProspectSync(PDO $pdo):void {try{$pdo->exec("UPDATE prospects p JOIN offers o ON o.id=p.offer_id SET p.status='kunde',p.customer_id=COALESCE(p.customer_id,o.customer_id),p.next_on=NULL WHERE o.status='angenommen' AND p.status<>'kunde'");}catch(Throwable $e){}}
 function gszProspects(PDO $pdo,?string $status=null,string $q=''):array {
- gszProspectSync($pdo);$sql='SELECT p.*,(SELECT COUNT(*) FROM prospect_events e WHERE e.prospect_id=p.id) events FROM prospects p WHERE 1';$a=[];
+ gszProspectSync($pdo);$sql="SELECT p.*,(SELECT COUNT(*) FROM prospect_events e WHERE e.prospect_id=p.id) events FROM prospects p WHERE p.source NOT LIKE 'Schlüsseldienst%'";$a=[];
  if($status!==null&&$status!==''){if($status==='offen'){$sql.=" AND p.status NOT IN('kunde','kein_interesse')";}else{$sql.=' AND p.status=?';$a[]=$status;}}
  if(($q=trim($q))!==''){$sql.=' AND (p.name LIKE ? OR p.contact_name LIKE ? OR p.place LIKE ?)';array_push($a,"%$q%","%$q%","%$q%");}
  $sql.=" ORDER BY p.status IN('kunde','kein_interesse'),p.next_on IS NULL,p.next_on,p.units IS NULL,p.units DESC,p.name LIMIT 500";$s=$pdo->prepare($sql);$s->execute($a);return $s->fetchAll(PDO::FETCH_ASSOC);
 }
-function gszProspectCounts(PDO $pdo):array {$r=array_column($pdo->query('SELECT status,COUNT(*) n FROM prospects GROUP BY status')->fetchAll(PDO::FETCH_ASSOC),'n','status');return array_map('intval',array_merge(array_fill_keys(array_keys(GSZ_PROSPECT_STATUS),0),$r));}
+function gszProspectCounts(PDO $pdo):array {$r=array_column($pdo->query('SELECT status,COUNT(*) n FROM prospects WHERE source NOT LIKE "Schlüsseldienst%" GROUP BY status')->fetchAll(PDO::FETCH_ASSOC),'n','status');return array_map('intval',array_merge(array_fill_keys(array_keys(GSZ_PROSPECT_STATUS),0),$r));}
 function gszProspectSave(PDO $pdo,int $admin,array $in,?int $id=null):int {
  $name=gszLText($in['name']??'',190);if($name==='')throw new InvalidArgumentException('Name fehlt.');$email=gszLText($in['email']??'',190);if($email!==''&&!filter_var($email,FILTER_VALIDATE_EMAIL))throw new InvalidArgumentException('E-Mail-Adresse ungültig.');
  $kind=(string)($in['kind']??'hv');if(!isset(GSZ_PROSPECT_KIND[$kind]))$kind='hv';$units=trim((string)($in['units']??''));$units=$units===''?null:max(0,min(100000,(int)$units));
@@ -69,6 +69,8 @@ function gszProspectMailText(PDO $pdo,array $p,string $kind):array {
   'vorstellung'=>['Hausmeister- und Reinigungsservice für Ihre Objekte – '.$co,$hi."wir sind ein Gebäudeservice aus dem Kreis Gütersloh und betreuen Wohnanlagen für Hausverwaltungen: Treppenhausreinigung, Hausmeisterdienst, Außenanlagen, Winterdienst und Mülltonnen-Service – dazu Schließtechnik und 24/7-Schlüsselnotdienst für Ihre Mieter aus einer Hand.\n\nWas Verwaltungen bei uns schätzen:\n• ein fester Ansprechpartner, kurze Wege\n• lückenloser Nachweis: Monatsbericht mit Zeiten, Fotos und Streuprotokoll\n• Mieter melden Schäden per QR-Code im Treppenhaus – Sie sehen den Stand im Verwaltungs-Portal\n\nGern sehe ich mir ein oder zwei Ihrer Objekte unverbindlich an und mache Ihnen ein Festpreis-Angebot. Wann passt Ihnen ein kurzes Telefonat?".(gszSetting($pdo,'google_profile_url')!==''?"\n\nUnsere Bewertungen bei Google: ".gszSetting($pdo,'google_profile_url'):'').$bye],
   'nachfassen'=>['Kurze Nachfrage – Gebäudeservice für Ihre Objekte',$hi."ich hatte mich vor einiger Zeit bei Ihnen vorgestellt und wollte kurz nachfragen, ob für eines Ihrer Objekte gerade Bedarf besteht – etwa bei einem Dienstleisterwechsel, für den Winterdienst oder bei Mieterwechseln (Endreinigung, Zylindertausch, Übergabeprotokoll).\n\nEin Anruf oder eine kurze Antwort genügt, dann melde ich mich.".$bye],
   'gespraech'=>['Vielen Dank für das Gespräch',$hi."vielen Dank für das freundliche Gespräch. Wie besprochen erstelle ich Ihnen ein Angebot und melde mich in den nächsten Tagen. Wenn Sie vorab Unterlagen (Objektliste, Leistungsverzeichnis) haben, schicken Sie sie gern per Mail.".$bye],
+  // Preise aus den Türöffnungs-Einstellungen (Endpreise inkl. MwSt.)
+  'tueroeffnung'=>['Türöffnung und Schlosstausch für Ihre Vollstreckungstermine',$hi."wenn bei einem Vollstreckungstermin niemand öffnet, brauchen Sie jemanden, der pünktlich da ist und die Tür zügig aufbekommt. Genau das biete ich Ihnen für Ihren Bezirk an.\n\nIch bin ".($own!==''?$own.', ':'')."Inhaber von ".$co." hier im Kreis Gütersloh. Die Türöffnungen mache ich selbst, Sie haben also immer denselben Ansprechpartner.\n\nDas übernehme ich für Sie:\n• Türöffnung zum vereinbarten Termin, möglichst ohne Schäden\n• Austausch des Schließzylinders direkt vor Ort\n• Rechnung mit allen Angaben, die Sie für Ihre Akte brauchen\n\nMeine Preise tagsüber, inkl. MwSt. und Anfahrt bis ".(int)gszSetting($pdo,'lock_free_km')." km:\n• Türöffnung: ".moneyDisplay((int)gszSetting($pdo,'lock_price_day'))."\n• Anfahrt ohne Öffnung, etwa weil der Schuldner selbst öffnet oder der Termin kurzfristig ausfällt: pauschal ".moneyDisplay((int)gszSetting($pdo,'lock_callout_cents'))."\n\nKosten für einen neuen Zylinder oder eine weitere Anfahrt nenne ich Ihnen vorab.\n\nFalls Sie schon einen festen Betrieb haben, springe ich auch gern ein, wenn dieser verhindert ist.\n\nDarf ich mich in Ihrer nächsten Sprechstunde kurz vorstellen?".($ph!==''?' Sie erreichen mich unter '.$ph.'.':'').$bye],
   default=>throw new InvalidArgumentException('Vorlage unbekannt.')};
 }
 function gszProspectMailDraft(PDO $pdo,int $admin,int $id,string $kind):int {
@@ -87,7 +89,7 @@ function gszProspectOffer(PDO $pdo,int $admin,int $id):int {
 /** Diese Woche dran: fällige Wiedervorlagen zuerst, dann noch nie kontaktierte (größte zuerst). */
 function gszSalesWeek(PDO $pdo,int $limit=3,?DateTimeImmutable $today=null):array {
  if(!gszSalesReady($pdo))return [];$today??=gszSalesToday();gszProspectSync($pdo);
- $q=$pdo->prepare("SELECT * FROM prospects WHERE status NOT IN('kunde','kein_interesse') AND ((next_on IS NOT NULL AND next_on<=?) OR (next_on IS NULL AND status='neu'))
+ $q=$pdo->prepare("SELECT * FROM prospects WHERE source NOT LIKE 'Schlüsseldienst%' AND status NOT IN('kunde','kein_interesse') AND ((next_on IS NOT NULL AND next_on<=?) OR (next_on IS NULL AND status='neu'))
   ORDER BY next_on IS NULL,next_on,units IS NULL,units DESC,id LIMIT ".max(1,min(10,$limit)));$q->execute([$today->modify('sunday this week')->format('Y-m-d')]);return $q->fetchAll(PDO::FETCH_ASSOC);
 }
 
@@ -185,6 +187,7 @@ function gszReferrerRanking(PDO $pdo):array {return $pdo->query('SELECT referrer
 function gszSalesAttention(PDO $pdo,?DateTimeImmutable $today=null):array {
  if(!gszSalesReady($pdo))return [];$today??=gszSalesToday();$o=[];
  $w=gszSalesWeek($pdo,3,$today);if($w)$o[]=['vertrieb.php','Vertrieb diese Woche: '.implode(', ',array_map(fn($p)=>$p['name'],$w))];
+ $k=$pdo->prepare("SELECT name FROM prospects WHERE source LIKE 'Schlüsseldienst%' AND status NOT IN('kunde','kein_interesse') AND next_on<=? ORDER BY next_on,id LIMIT 3");$k->execute([$today->format('Y-m-d')]);if($n=$k->fetchAll(PDO::FETCH_COLUMN))$o[]=['vertrieb.php?tab=schluesseldienst','Schlüsseldienst nachfassen: '.implode(', ',$n)];
  $r=gszReviewDue($pdo,$today);if($r)$o[]=['vertrieb.php?tab=bewertungen',count($r)===1?'Bewertung erbitten: '.$r[0]['client_name'].' (Vertrag läuft seit 4 Wochen)':count($r).' Kunden um eine Bewertung bitten'];
  $n=(int)$pdo->query('SELECT COUNT(*) FROM referrals WHERE thanked_on IS NULL')->fetchColumn();if($n)$o[]=['vertrieb.php?tab=empfehlungen',$n===1?'1 Empfehlung – Danke sagen':$n.' Empfehlungen – Danke sagen'];
  $m=count(gszReferralOpenLeads($pdo));if($m)$o[]=['vertrieb.php?tab=empfehlungen',$m===1?'1 Anfrage über Empfehlung – wer hat empfohlen?':$m.' Anfragen über Empfehlung – wer hat empfohlen?'];

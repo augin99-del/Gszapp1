@@ -23,7 +23,7 @@ const GSZ_SETTING_DEFAULTS=['geogrid_zones'=>'','geogrid_done'=>'','review_url'=
  // 480: Winterdienst muss bis … erledigt sein; Leistungsnachweise am Monatsersten als Mail-Entwurf vorbereiten
  'winter_deadline'=>'06:00','proof_auto'=>'1',
  // 490: Türöffnung – Preise wie auf der Website (Cent), Anfahrt außerhalb des Freiradius, Entfernungen ab Gütersloh (Richtwerte, bitte prüfen)
- 'lock_price_day'=>'8000','lock_price_evening'=>'12000','lock_price_night'=>'15000','lock_price_weekend'=>'15000','lock_free_km'=>'15','lock_km_cents'=>'100',
+ 'lock_price_day'=>'8000','lock_price_evening'=>'12000','lock_price_night'=>'15000','lock_price_weekend'=>'15000','lock_free_km'=>'15','lock_km_cents'=>'100','lock_callout_cents'=>'4000','lock_outreach_started'=>'',
  'mw_price_cleaning'=>'24900','mw_price_cylinder'=>'11900','mw_price_handover'=>'5900','lock_dealer'=>'BKS direkt (Hersteller)','control_min_rate'=>'','control_travel_min'=>'15','control_default_min'=>'30','control_week_hours'=>'40','oncall_office_from'=>'08:00','oncall_office_to'=>'17:00','oncall_sat_from'=>'09:00','oncall_sat_to'=>'12:00',
  'lock_distances'=>"Gütersloh:0\nRheda-Wiedenbrück:12\nVerl:10\nHarsewinkel:14\nHerzebrock-Clarholz:15\nSteinhagen:15\nHalle (Westf.):20\nRietberg:16\nSchloß Holte-Stukenbrock:18\nVersmold:22\nWerther:22\nBorgholzhausen:24\nLangenberg:22\nBielefeld:20\nOelde:25\nHerford:35\nBeckum:35\nPaderborn:45"];
 
